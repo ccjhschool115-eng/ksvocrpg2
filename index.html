@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>單字勇者大冒險｜國中英語 RPG 闖關挑戰</title>
+<style>
+  :root {
+    --bg-top: #e0f2fe;
+    --bg-bottom: #fef9c3;
+    --card-bg: #ffffff;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --accent: #f59e0b;
+    --danger: #ef4444;
+    --success: #10b981;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", Roboto, sans-serif;
+    background: linear-gradient(135deg, var(--bg-top) 0%, #f0fdf4 50%, var(--bg-bottom) 100%);
+    min-height: 100vh;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 12px 18px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+    border: 2px solid #fff;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    font-size: 28px;
+    background: linear-gradient(135deg, #fde68a, #f59e0b);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 #d97706;
+  }
+
+  .brand h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #1e1b4b;
+    letter-spacing: 0.5px;
+  }
+
+  .brand p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .user-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #eef2ff;
+    color: #3730a3;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: 1px solid #c7d2fe;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+
+  .btn:active {
+    transform: translateY(2px);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 0 #312e81;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-secondary {
+    background: var(--secondary);
+    color: #fff;
+    box-shadow: 0 4px 0 #0369a1;
+  }
+  .btn-secondary:hover { background: #0284c7; }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 0 #b45309;
+  }
+  .btn-accent:hover { background: #d97706; }
+
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+    box-shadow: 0 4px 0 #047857;
+  }
+  .btn-success:hover { background: #059669; }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+    box-shadow: 0 3px 0 #991b1b;
+  }
+  .btn-danger:hover { background: #dc2626; }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--text-main);
+    border: 2px solid var(--border);
+  }
+  .btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    border-radius: 9px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 2px solid rgba(255,255,255,0.9);
+    margin-bottom: 16px;
+  }
+
+  .screen {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Form Elements */
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+    color: #334155;
+  }
+
+  .form-input, .form-select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #f8fafc;
+    transition: border-color 0.15s;
+  }
+
+  .form-input:focus, .form-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+  }
+
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+
+  .auth-tab {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+
+  .auth-tab.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  /* Grade Tabs */
+  .grade-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 560px) {
+    .grade-tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .grade-btn {
+    padding: 11px 8px;
+    border: 2px solid #e2e8f0;
+    border-radius: 13px;
+    background: #f8fafc;
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .grade-btn.active {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+    border-color: #4338ca;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+  }
+
+  .bank-selector-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+
+  .bank-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Answer Type Selector */
+  .answer-type-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .type-btn {
+    padding: 12px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    background: #fff;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .type-btn.active {
+    border-color: #0ea5e9;
+    background: #f0f9ff;
+    color: #0369a1;
+    box-shadow: 0 4px 10px rgba(14, 165, 233, 0.18);
+  }
+
+  .type-btn small {
+    font-size: 0.76rem;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .mode-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mode-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: left;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mode-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(79, 70, 229, 0.12);
+  }
+
+  .mode-card .mode-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #1e1b4b;
+  }
+
+  .mode-card .mode-desc {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .online-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-top: 4px;
+    width: fit-content;
+  }
+
+  .online-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+  }
+
+  /* Wrong Notebook Card in Lobby */
+  .notebook-banner {
+    background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%);
+    border: 2px solid #fecdd3;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Battle Arena */
+  .battle-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .stage-pill {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.88rem;
+  }
+
+  .hearts-box {
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+  }
+
+  .score-pill {
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.88rem;
+  }
+
+  .rival-bar {
+    background: linear-gradient(90deg, #fff1f2, #ffe4e6);
+    border: 1.5px solid #fecdd3;
+    border-radius: 12px;
+    padding: 8px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #9f1239;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .rival-tag {
+    font-size: 0.74rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 800;
+    margin-left: 6px;
+  }
+
+  .rival-tag.player {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+
+  .rival-tag.bot {
+    background: #e2e8f0;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+
+  .monster-stage {
+    background: linear-gradient(180deg, #eef2ff 0%, #e0f2fe 100%);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    position: relative;
+    border: 2px solid #c7d2fe;
+    margin-bottom: 14px;
+  }
+
+  .monster-name {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #1e1b4b;
+    margin-bottom: 6px;
+  }
+
+  .monster-hp-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .hp-pip {
+    width: 38px;
+    height: 12px;
+    border-radius: 999px;
+    background: #ef4444;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    transition: all 0.25s;
+  }
+
+  .hp-pip.lost {
+    background: #cbd5e1;
+    transform: scale(0.9);
+  }
+
+  .monster-avatar {
+    font-size: 68px;
+    line-height: 1.1;
+    display: inline-block;
+    user-select: none;
+    transition: transform 0.2s;
+  }
+
+  .combo-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.85rem;
+    padding: 5px 11px;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.35);
+    animation: popIn 0.25s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.6); }
+    80% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes hitShake {
+    0%, 100% { transform: translateX(0) scale(1); filter: brightness(1); }
+    20% { transform: translateX(-10px) rotate(-6deg); filter: brightness(1.8); }
+    40% { transform: translateX(10px) rotate(6deg); }
+    60% { transform: translateX(-8px); }
+    80% { transform: translateX(8px); }
+  }
+
+  @keyframes screenShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+
+  .monster-hit {
+    animation: hitShake 0.4s ease;
+  }
+
+  .arena-shake {
+    animation: screenShake 0.35s ease;
+  }
+
+  .timer-wrap {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #10b981, #3b82f6);
+    transition: width 0.1s linear, background-color 0.2s;
+  }
+
+  .timer-fill.warning {
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+  }
+
+  .question-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px 16px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .question-hint {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .question-zh {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .speak-btn {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1.5px solid #7dd3fc;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .speak-btn:hover {
+    background: #bae6fd;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .options-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .option-btn {
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.12s;
+    box-shadow: 0 3px 0 #cbd5e1;
+    font-family: inherit;
+    word-break: break-word;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+
+  .option-btn.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+    box-shadow: 0 3px 0 #16a34a;
+  }
+
+  .option-btn.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+    box-shadow: 0 3px 0 #dc2626;
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  /* Typing Mode Box */
+  .typing-area {
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .typing-letter-hint {
+    font-size: 0.88rem;
+    color: #475569;
+    margin-bottom: 10px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .typing-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .typing-row {
+      flex-direction: column;
+    }
+  }
+
+  .typing-input {
+    flex: 1;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 2px solid #94a3b8;
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+  }
+
+  .typing-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  }
+
+  .typing-feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: none;
+  }
+
+  .typing-feedback.correct {
+    display: block;
+    background: #dcfce7;
+    color: #14532d;
+    border: 1px solid #86efac;
+  }
+
+  .typing-feedback.wrong {
+    display: block;
+    background: #fee2e2;
+    color: #7f1d1d;
+    border: 1px solid #fca5a5;
+  }
+
+  /* Leaderboard & Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1.5px solid #e2e8f0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+
+  th, td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  th {
+    background: #f8fafc;
+    font-weight: 800;
+    color: #475569;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Wrong list */
+  .wrong-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+
+  .modal-backdrop.active {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+
+  .modal-sm {
+    max-width: 400px;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid #f1f5f9;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: all 0.25s ease;
+    z-index: 2000;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .preview-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    max-height: 130px;
+    overflow-y: auto;
+    padding: 4px;
+  }
+
+  .word-chip {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 0.8rem;
+    color: #334155;
+  }
+
+  .badge-count {
+    background: #ef4444;
+    color: #fff;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">⚔️</div>
+      <div>
+        <h1>單字勇者大冒險</h1>
+        <p>康軒國中英語＆2000單 RPG 闖關挑戰</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div id="headerUserBadge" class="user-badge" style="display:none;">
+        <span>🧙‍♂️</span>
+        <span id="headerUsername">勇者</span>
+        <span>｜</span>
+        <span id="headerUserScore">0 分</span>
+      </div>
+      <button id="headerNotebookBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="openWrongNotebook()">
+        📕 錯題本 <span id="headerNotebookCount" class="badge-count">0</span>
+      </button>
+      <button class="btn btn-outline btn-sm" onclick="openLeaderboard()">🏆 積分榜</button>
+      <button id="logoutBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="logoutUser()">切換帳號</button>
+      <button class="btn btn-outline btn-sm" onclick="openAdminAuth()">🔧 老師後台</button>
+    </div>
+  </header>
+
+  <!-- Screen 1: Auth -->
+  <section id="screenAuth" class="screen active">
+    <div class="card" style="max-width: 460px; margin: 20px auto;">
+      <h2 style="text-align:center; margin-bottom: 6px; font-size: 1.4rem;">🛡️ 勇者報到處</h2>
+      <p style="text-align:center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
+        輸入自訂勇者名稱與 4 位數密碼，累積積分與專屬錯題本！
+      </p>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">已有帳號登入</button>
+        <button id="tabRegister" class="auth-tab" onclick="switchAuthTab('register')">新勇者註冊</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="authName">勇者名稱（班級座號或暱稱）</label>
+        <input type="text" id="authName" class="form-input" placeholder="例如：70105王小明" maxlength="20">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="authPin">4 位數密碼（數字）</label>
+        <input type="password" id="authPin" class="form-input" placeholder="請輸入 4 位數密碼" maxlength="4" inputmode="numeric" onkeydown="if(event.key==='Enter') handleAuthSubmit()">
+      </div>
+
+      <button id="authSubmitBtn" class="btn btn-primary" style="width:100%; padding: 13px; font-size: 1.05rem;" onclick="handleAuthSubmit()">
+        🚀 登入冒險
+      </button>
+    </div>
+  </section>
+
+  <!-- Screen 2: Lobby & Bank Selection -->
+  <section id="screenLobby" class="screen">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+        <h2 style="font-size:1.25rem;">📚 選擇挑戰字庫</h2>
+        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">內建全冊課本＋2000單字題庫</span>
+      </div>
+
+      <!-- Grade / Category Tabs -->
+      <div class="grade-tabs" id="gradeTabs">
+        <button class="grade-btn active" data-grade="grade1" onclick="selectGrade('grade1')">📘 一年級（國一）</button>
+        <button class="grade-btn" data-grade="grade2" onclick="selectGrade('grade2')">📗 二年級（國二）</button>
+        <button class="grade-btn" data-grade="grade3" onclick="selectGrade('grade3')">📙 三年級（國三）</button>
+        <button class="grade-btn" data-grade="vocab2000" onclick="selectGrade('vocab2000')">📕 2000 單字區</button>
+      </div>
+
+      <!-- Unit / Bank Dropdown -->
+      <div class="bank-selector-box">
+        <label class="form-label" for="bankSelect">選擇單元／字庫範圍：</label>
+        <select id="bankSelect" class="form-select" onchange="onBankChange()"></select>
+        <div class="bank-meta">
+          <span id="bankWordCount">共 0 個單字</span>
+          <button class="btn btn-outline btn-sm" onclick="toggleWordPreview()">👁️ 預覽本庫單字</button>
+        </div>
+        <div id="wordPreviewBox" class="preview-chip-list" style="display:none;"></div>
+      </div>
+
+      <!-- Answer Type Selection (Choice vs Typing) -->
+      <h3 style="font-size:1.05rem; margin-bottom:8px;">✍️ 選擇作答方式</h3>
+      <div class="answer-type-tabs">
+        <button id="ansTypeChoice" class="type-btn active" onclick="selectAnswerType('choice')">
+          <span>🔤 四選一選擇題</span>
+          <small>看中文選出正確英文單字（限時 10 秒）</small>
+        </button>
+        <button id="ansTypeTyping" class="type-btn" onclick="selectAnswerType('typing')">
+          <span>⌨️ 打字拼寫模式</span>
+          <small>給中文打英文，拼對加倍積分（限時 20 秒）</small>
+        </button>
+      </div>
+
+      <!-- Battle Mode Selection -->
+      <h3 style="font-size:1.05rem; margin-bottom:6px;">⚔️ 選擇對戰模式</h3>
+      <div class="mode-grid">
+        <button class="mode-card" onclick="startGame('match')">
+          <span class="mode-title">1. ⚡ 線上 PK 匹配對戰</span>
+          <span class="mode-desc">優先配對目前在線上的真實玩家同場 PK；若無其他玩家在線，則由電腦勇者代為出戰！</span>
+          <span class="online-pill"><span class="online-dot"></span><span id="lobbyOnlineStatus">偵測在線玩家中...</span></span>
+        </button>
+        <button class="mode-card" onclick="startGame('solo')">
+          <span class="mode-title">2. 🗡️ 個人單人闖關</span>
+          <span class="mode-desc">單人專注闖關討伐 5 大魔物，穩紮穩打累積勇者積分與最高連擊紀錄。</span>
+        </button>
+      </div>
+
+      <!-- Wrong Notebook Quick Entry -->
+      <div class="notebook-banner">
+        <div>
+          <strong style="color:#9f1239; font-size:1rem;">📕 專屬錯題本（目前累積 <span id="lobbyNotebookCount">0</span> 題）</strong>
+          <div style="font-size:0.82rem; color:#64748b; margin-top:2px;">凡答錯或超時的單字皆會自動收錄，可隨時開啟複習或進行錯題特訓！</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="openWrongNotebook()">📖 查看錯題本</button>
+          <button class="btn btn-accent btn-sm" onclick="startWrongNotebookDrill()">🔥 錯題本特訓</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: Battle Arena -->
+  <section id="screenBattle" class="screen">
+    <div id="battleCard" class="card">
+      <div class="battle-top-bar">
+        <span id="stageLabel" class="stage-pill">第 1 / 5 關</span>
+        <div id="playerHearts" class="hearts-box">❤️❤️❤️</div>
+        <span id="battleScoreLabel" class="score-pill">本局積分：0</span>
+      </div>
+
+      <!-- Rival Bar (Match Mode Only) -->
+      <div id="rivalBar" class="rival-bar" style="display:none;">
+        <div>
+          <span>🆚 對手：<strong id="rivalName">疾風劍士</strong></span>
+          <span id="rivalTypeBadge" class="rival-tag bot">🤖 電腦代打</span>
+        </div>
+        <span>進度：<strong id="rivalStage">第 1 關</strong>｜分數：<strong id="rivalScore">0</strong></span>
+      </div>
+
+      <!-- Monster Display -->
+      <div class="monster-stage">
+        <div id="comboBadge" class="combo-badge" style="display:none;">🔥 3 Combo 爆擊！</div>
+        <div id="monsterName" class="monster-name">史萊姆 (LV.1)</div>
+        <div id="monsterHpBar" class="monster-hp-bar">
+          <div class="hp-pip"></div>
+          <div class="hp-pip"></div>
+          <div class="hp-pip"></div>
+        </div>
+        <div id="monsterAvatar" class="monster-avatar">🟢</div>
+      </div>
+
+      <!-- Timer -->
+      <div class="timer-wrap">
+        <div id="timerFill" class="timer-fill"></div>
+      </div>
+
+      <!-- Question -->
+      <div class="question-box">
+        <div id="questionHint" class="question-hint">請選出對應的英文單字（限時 10 秒）</div>
+        <div id="questionZh" class="question-zh">家人；家庭</div>
+        <button class="speak-btn" onclick="speakCurrentWord()">🔊 點擊聽發音</button>
+      </div>
+
+      <!-- 4 Options (Choice Mode) -->
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <!-- Typing Input (Typing Mode) -->
+      <div id="typingArea" class="typing-area" style="display:none;">
+        <div class="typing-letter-hint">
+          <span id="typingHintText">字數提示：_ _ _ _ _</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="revealFirstLetter()">💡 提示首字母</button>
+        </div>
+        <div class="typing-row">
+          <input type="text" id="typingInput" class="typing-input" placeholder="請輸入英文單字..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') submitTypingAnswer()">
+          <button type="button" class="btn btn-primary" onclick="submitTypingAnswer()">✅ 送出答案</button>
+        </div>
+        <div id="typingFeedback" class="typing-feedback"></div>
+      </div>
+
+      <div style="margin-top:16px; text-align:right;">
+        <button class="btn btn-outline btn-sm" onclick="abortGame()">🏳️ 放棄本局返回</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 4: Result & Wrong Words Review -->
+  <section id="screenResult" class="screen">
+    <div class="card" style="text-align:center;">
+      <div id="resultIcon" style="font-size:64px; margin-bottom:8px;">🏆</div>
+      <h2 id="resultTitle" style="font-size:1.6rem; margin-bottom:6px;">討伐成功！全破通關！</h2>
+      <p id="resultSubtitle" style="color:var(--text-muted); margin-bottom:18px;">你成功擊敗了所有魔物！</p>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; background:#f8fafc; padding:16px; border-radius:16px; border:1.5px solid #e2e8f0; margin-bottom:20px;">
+        <div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">本局獲得積分</div>
+          <div id="resGainedScore" style="font-size:1.4rem; font-weight:900; color:var(--primary);">+0</div>
+        </div>
+        <div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">最高連擊 Combo</div>
+          <div id="resMaxCombo" style="font-size:1.4rem; font-weight:900; color:var(--accent);">0</div>
+        </div>
+        <div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">累計總積分</div>
+          <div id="resTotalScore" style="font-size:1.4rem; font-weight:900; color:var(--success);">0</div>
+        </div>
+      </div>
+
+      <div id="wrongReviewSection" style="text-align:left; margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+          <h3 style="font-size:1.05rem; color:#9f1239;">📝 本次答錯／超時單字（已自動加入錯題本）</h3>
+          <button class="btn btn-outline btn-sm" onclick="openWrongNotebook()">📕 開啟完整錯題本</button>
+        </div>
+        <div id="wrongListContainer"></div>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="restartSameBank()">🔄 再挑戰一次</button>
+        <button class="btn btn-outline" onclick="backToLobby()">📚 返回大廳</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Modal: Wrong Notebook -->
+<div id="modalWrongNotebook" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>📕 我的專屬錯題本</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modalWrongNotebook')">✕ 關閉</button>
+    </div>
+    <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">
+      遊戲中答錯或超時的單字會自動收錄於此。熟練後可點擊「已熟練移除」，或直接進行錯題特訓！
+    </p>
+    <div style="display:flex; gap:8px; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap;">
+      <span id="notebookModalCount" style="font-weight:800; color:#9f1239;">共 0 題待複習</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-accent btn-sm" onclick="closeModal('modalWrongNotebook'); startWrongNotebookDrill();">🔥 開始錯題特訓</button>
+        <button class="btn btn-danger btn-sm" onclick="clearUserWrongNotebook()">🗑️ 清空錯題本</button>
+      </div>
+    </div>
+    <div id="notebookListBody"></div>
+  </div>
+</div>
+
+<!-- Modal: Leaderboard -->
+<div id="modalLeaderboard" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🏆 勇者積分排行榜</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modalLeaderboard')">✕ 關閉</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:60px;">名次</th>
+            <th>勇者名稱</th>
+            <th>累計總積分</th>
+            <th>通關勝場</th>
+            <th>最高連擊</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Admin Auth (No Password Hint) -->
+<div id="modalAdminAuth" class="modal-backdrop">
+  <div class="modal-box modal-sm">
+    <div class="modal-header">
+      <h3>🔐 老師管理驗證</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modalAdminAuth')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="adminPassInput">請輸入管理密碼：</label>
+      <input type="password" id="adminPassInput" class="form-input" inputmode="numeric" onkeydown="if(event.key==='Enter') verifyAdminPass()">
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="verifyAdminPass()">確認進入</button>
+  </div>
+</div>
+
+<!-- Modal: Admin Panel (User Data Management Only) -->
+<div id="modalAdminPanel" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>👥 使用者資料管理</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modalAdminPanel')">✕ 關閉</button>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; justify-content:space-between; align-items:center;">
+      <input type="text" id="adminUserSearch" class="form-input" style="max-width:260px; padding:8px 12px;" placeholder="🔍 搜尋勇者名稱..." oninput="renderAdminUsers()">
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span id="adminUserCount" style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">共 0 位使用者</span>
+        <button class="btn btn-danger btn-sm" onclick="confirmClearAllUsers()">🗑️ 清空全部使用者</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>勇者名稱</th>
+            <th>PIN 碼</th>
+            <th>累計積分</th>
+            <th>勝場</th>
+            <th>最高連擊</th>
+            <th style="width:85px;">操作</th>
+          </tr>
+        </thead>
+        <tbody id="adminUsersBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ==================== 內建完整題庫資料（國一～國三＋2000單字區） ====================
+const WORD_BANKS = {"grade1":{"label":"一年級（國一）","banks":[{"name":"上學期 Lesson 1","words":[{"en":"family","zh":"家人；家庭"},{"en":"husband","zh":"丈夫"},{"en":"wife","zh":"妻子"},{"en":"uncle","zh":"叔（伯）父；姑（姨）丈；舅舅"},{"en":"aunt","zh":"嬸嬸；伯母；姑（姨）媽；舅媽"},{"en":"cousin","zh":"堂（表）兄弟姐妹"},{"en":"son","zh":"兒子"},{"en":"daughter","zh":"女兒"},{"en":"parent","zh":"雙親之一"},{"en":"child / children","zh":"孩子"},{"en":"young","zh":"年輕的"},{"en":"man / men","zh":"男人"},{"en":"handsome","zh":"英俊的"},{"en":"our","zh":"我們的"},{"en":"PE","zh":"體育"},{"en":"really","zh":"真地"},{"en":"classroom","zh":"教室"},{"en":"same","zh":"一樣的"},{"en":"class","zh":"班級；課程"},{"en":"again","zh":"再一次"},{"en":"Nice to meet you.","zh":"很高興認識你。"},{"en":"too","zh":"也；太"},{"en":"news","zh":"消息；新聞"},{"en":"problem","zh":"問題"},{"en":"strict","zh":"嚴格的"},{"en":"junior high school","zh":"國民中學"},{"en":"warm","zh":"溫暖的"},{"en":"farmer","zh":"農夫"},{"en":"cook","zh":"廚師；煮"},{"en":"nurse","zh":"護理師；護士"},{"en":"beautiful","zh":"漂亮的；美麗的"},{"en":"woman / women","zh":"女人"},{"en":"doctor","zh":"醫生"},{"en":"senior high school","zh":"高級中學"},{"en":"pet","zh":"寵物"},{"en":"cute","zh":"可愛的"},{"en":"nice","zh":"好的；好心的"}]},{"name":"上學期 Lesson 2","words":[{"en":"monkey","zh":"猴子"},{"en":"fox","zh":"狐狸"},{"en":"sheep","zh":"綿羊"},{"en":"tiger","zh":"老虎"},{"en":"zebra","zh":"斑馬"},{"en":"lion","zh":"獅子"},{"en":"mouse / mice","zh":"老鼠"},{"en":"bear","zh":"熊"},{"en":"movie theater","zh":"電影院"},{"en":"Chinese","zh":"中國的；中國人；中文"},{"en":"animal","zh":"動物"},{"en":"sign","zh":"符號"},{"en":"rat","zh":"大老鼠"},{"en":"ox / oxen","zh":"（公）牛"},{"en":"rabbit","zh":"兔子"},{"en":"dragon","zh":"龍"},{"en":"snake","zh":"蛇"},{"en":"horse","zh":"馬"},{"en":"goat","zh":"山羊"},{"en":"rooster","zh":"公雞"},{"en":"smart","zh":"聰明的"},{"en":"energetic","zh":"充滿活力的"},{"en":"true","zh":"真的；真實的"},{"en":"no wonder","zh":"難怪"},{"en":"people","zh":"人們"},{"en":"What about…?","zh":"……怎麼樣？"},{"en":"people person","zh":"人緣好的人"},{"en":"picture","zh":"照片；圖畫"},{"en":"elephant","zh":"大象"},{"en":"or","zh":"或者"},{"en":"size","zh":"尺寸"},{"en":"different","zh":"不同的"},{"en":"very","zh":"很；非常"},{"en":"their","zh":"牠們的；他們的"},{"en":"meter","zh":"公尺"},{"en":"but","zh":"但是"},{"en":"only","zh":"僅僅；只"},{"en":"lifespan","zh":"壽命"}]},{"name":"上學期 Review 1","words":[{"en":"handsome","zh":"英俊的"},{"en":"junior high school","zh":"國民中學"},{"en":"movie theater","zh":"電影院"},{"en":"their","zh":"牠們的；他們的"},{"en":"our","zh":"我們的"},{"en":"warm","zh":"溫暖的"},{"en":"monkey","zh":"猴子"},{"en":"Nice to meet you.","zh":"很高興認識你。"},{"en":"elephant","zh":"大象"},{"en":"problem","zh":"問題"},{"en":"but","zh":"但是"},{"en":"again","zh":"再一次"},{"en":"cook","zh":"廚師；煮"},{"en":"different","zh":"不同的"},{"en":"beautiful","zh":"漂亮的；美麗的"},{"en":"only","zh":"僅僅；只"},{"en":"picture","zh":"照片；圖畫"},{"en":"husband","zh":"丈夫"},{"en":"What about…?","zh":"……怎麼樣？"},{"en":"size","zh":"尺寸"},{"en":"smart","zh":"聰明的"},{"en":"classroom","zh":"教室"},{"en":"bear","zh":"熊"},{"en":"very","zh":"很；非常"},{"en":"pet","zh":"寵物"},{"en":"really","zh":"真地"},{"en":"rabbit","zh":"兔子"},{"en":"Chinese","zh":"中國的；中國人；中文"},{"en":"family","zh":"家人；家庭"},{"en":"true","zh":"真的；真實的"},{"en":"mouse / mice","zh":"老鼠"},{"en":"doctor","zh":"醫生"},{"en":"young","zh":"年輕的"},{"en":"people","zh":"人們"},{"en":"news","zh":"消息；新聞"},{"en":"or","zh":"或者"},{"en":"wife","zh":"妻子"},{"en":"child / children","zh":"孩子"},{"en":"snake","zh":"蛇"},{"en":"parent","zh":"雙親之一"},{"en":"animal","zh":"動物"},{"en":"rat","zh":"大老鼠"},{"en":"aunt","zh":"嬸嬸；伯母；姑（姨）媽；舅媽"},{"en":"sheep","zh":"綿羊"},{"en":"daughter","zh":"女兒"},{"en":"senior high school","zh":"高級中學"},{"en":"goat","zh":"山羊"},{"en":"cute","zh":"可愛的"},{"en":"nice","zh":"好的；好心的"},{"en":"people person","zh":"人緣好的人"}]},{"name":"上學期 Lesson 3","words":[{"en":"living room","zh":"客廳"},{"en":"bedroom","zh":"臥室"},{"en":"bathroom","zh":"浴室"},{"en":"dining room","zh":"飯廳"},{"en":"behind","zh":"在……後面"},{"en":"in front of","zh":"在……前面"},{"en":"between","zh":"在……中間"},{"en":"next to","zh":"在……旁邊"},{"en":"near","zh":"在……附近"},{"en":"please","zh":"請"},{"en":"house","zh":"房子"},{"en":"quiet","zh":"安靜的"},{"en":"style","zh":"風格；款式"},{"en":"idea","zh":"想法；點子"},{"en":"s...","zh":"我們一起……吧 let’"},{"en":"get","zh":"獲得"},{"en":"some","zh":"一些的；一些"},{"en":"tool","zh":"工具"},{"en":"smartphone","zh":"智慧型手機"},{"en":"step","zh":"步驟；一步"},{"en":"upload","zh":"上傳"},{"en":"photo","zh":"相片"},{"en":"choose","zh":"選擇"},{"en":"type","zh":"種類"},{"en":"theme","zh":"主題"},{"en":"wait","zh":"等待"},{"en":"expensive","zh":"昂貴的"},{"en":"with","zh":"對……來說；和"},{"en":"question","zh":"問題"},{"en":"I see.","zh":"我了解了。"},{"en":"soft","zh":"柔軟的"},{"en":"hard","zh":"硬的"},{"en":"in fact","zh":"事實上"},{"en":"around","zh":"圍繞；到處"},{"en":"world","zh":"世界"},{"en":"kitchen","zh":"廚房"},{"en":"beside","zh":"在……旁邊"},{"en":"ice","zh":"冰"},{"en":"inside","zh":"在……裡面；在室內"},{"en":"blanket","zh":"毛毯"}]},{"name":"上學期 Lesson 4","words":[{"en":"listen","zh":"聽"},{"en":"voice","zh":"聲音；歌喉"},{"en":"stand up","zh":"站起來"},{"en":"sit down","zh":"坐下"},{"en":"take a photo","zh":"拍照"},{"en":"make","zh":"製造"},{"en":"any","zh":"任何（的）"},{"en":"noise","zh":"噪音"},{"en":"t","zh":"不能；不會；不可以 can’"},{"en":"talk","zh":"講話"},{"en":"noisy","zh":"吵鬧的"},{"en":"late","zh":"晚的；遲到的"},{"en":"early","zh":"早的；初期的"},{"en":"sidewalk","zh":"人行道"},{"en":"song","zh":"歌曲"},{"en":"check out","zh":"查看"},{"en":"cross","zh":"跨越"},{"en":"road","zh":"道路"},{"en":"watch out","zh":"小心；注意"},{"en":"real","zh":"真的；真實的"},{"en":"all the time","zh":"一直"},{"en":"Guess what?","zh":"你猜怎麼著？"},{"en":"traffic lights","zh":"紅綠燈"},{"en":"ground","zh":"地面"},{"en":"design","zh":"設計"},{"en":"user","zh":"使用者"},{"en":"download","zh":"下載"},{"en":"warn","zh":"警告"},{"en":"oncoming","zh":"迎面而來的"},{"en":"crosswalk","zh":"斑馬線"},{"en":"also","zh":"而且；也"},{"en":"the USA","zh":"美國"},{"en":"special","zh":"特別的"},{"en":"lane","zh":"小路；小巷"},{"en":"way","zh":"方式；方法；路"},{"en":"other","zh":"其他的"}]},{"name":"上學期 Review 2","words":[{"en":"near","zh":"在……附近"},{"en":"some","zh":"一些的；一些"},{"en":"voice","zh":"聲音；歌喉"},{"en":"s...","zh":"我們一起……吧 let’"},{"en":"check out","zh":"查看"},{"en":"in fact","zh":"事實上"},{"en":"beside","zh":"在……旁邊"},{"en":"make","zh":"製造"},{"en":"bathroom","zh":"浴室"},{"en":"please","zh":"請"},{"en":"road","zh":"道路"},{"en":"song","zh":"歌曲"},{"en":"tool","zh":"工具"},{"en":"take a photo","zh":"拍照"},{"en":"late","zh":"晚的；遲到的"},{"en":"living room","zh":"客廳"},{"en":"t","zh":"不能；不會；不可以 can’"},{"en":"talk","zh":"講話"},{"en":"early","zh":"早的；初期的"},{"en":"smartphone","zh":"智慧型手機"},{"en":"stand up","zh":"站起來"},{"en":"behind","zh":"在……後面"},{"en":"noisy","zh":"吵鬧的"},{"en":"quiet","zh":"安靜的"},{"en":"sidewalk","zh":"人行道"},{"en":"real","zh":"真的；真實的"},{"en":"choose","zh":"選擇"},{"en":"ground","zh":"地面"},{"en":"Guess what?","zh":"你猜怎麼著？"},{"en":"kitchen","zh":"廚房"},{"en":"ice","zh":"冰"},{"en":"watch out","zh":"小心；注意"},{"en":"the USA","zh":"美國"},{"en":"expensive","zh":"昂貴的"},{"en":"question","zh":"問題"},{"en":"other","zh":"其他的"},{"en":"traffic lights","zh":"紅綠燈"},{"en":"hard","zh":"硬的"},{"en":"special","zh":"特別的"},{"en":"world","zh":"世界"},{"en":"also","zh":"而且；也"},{"en":"user","zh":"使用者"},{"en":"around","zh":"圍繞；到處"},{"en":"blanket","zh":"毛毯"},{"en":"download","zh":"下載"},{"en":"photo","zh":"相片"},{"en":"way","zh":"方式；方法；路"},{"en":"inside","zh":"在……裡面；在室內"},{"en":"type","zh":"種類"},{"en":"I see.","zh":"我了解了。"}]},{"name":"上學期 Lesson 5","words":[{"en":"week","zh":"星期"},{"en":"Monday","zh":"星期一"},{"en":"Tuesday","zh":"星期二"},{"en":"Wednesday","zh":"星期三"},{"en":"basketball","zh":"籃球"},{"en":"Thursday","zh":"星期四"},{"en":"Friday","zh":"星期五"},{"en":"Saturday","zh":"星期六"},{"en":"birthday","zh":"生日"},{"en":"party","zh":"派對"},{"en":"Sunday","zh":"星期日"},{"en":"day","zh":"日"},{"en":"weekend","zh":"週末"},{"en":"noon","zh":"中午"},{"en":"wake up","zh":"醒來"},{"en":"look for","zh":"尋找"},{"en":"Hurry up.","zh":"快一點。"},{"en":"by the way","zh":"順帶一提"},{"en":"join","zh":"參加；加入"},{"en":"group","zh":"團體"},{"en":"chat","zh":"談話"},{"en":"tonight","zh":"今晚"},{"en":"meeting","zh":"會議"},{"en":"p.m.","zh":"下午；晚上"},{"en":"life","zh":"生活"},{"en":"prepare","zh":"準備"},{"en":"clock","zh":"……點鐘 o’"},{"en":"everyone / everybody","zh":"每個人；各位"},{"en":"a.m.","zh":"上午；凌晨"},{"en":"city","zh":"城市"},{"en":"say","zh":"說"},{"en":"sun","zh":"太陽"},{"en":"rise","zh":"上升"},{"en":"shine","zh":"照耀；發光"},{"en":"dinner","zh":"晚餐"}]},{"name":"上學期 Lesson 6","words":[{"en":"gate","zh":"大門"},{"en":"sports field","zh":"運動場；操場"},{"en":"basketball court","zh":"籃球場"},{"en":"restroom","zh":"廁所"},{"en":"library","zh":"圖書館"},{"en":"playground","zh":"遊樂場"},{"en":"swing","zh":"秋千"},{"en":"slide","zh":"滑梯"},{"en":"garden","zh":"花園"},{"en":"seesaw","zh":"蹺蹺板"},{"en":"basket","zh":"籃子"},{"en":"rest","zh":"休息"},{"en":"show... around","zh":"帶……參觀"},{"en":"building","zh":"建築物"},{"en":"gym","zh":"體育館"},{"en":"work out","zh":"鍛鍊身體"},{"en":"after school","zh":"放學後"},{"en":"large","zh":"大的；大量的"},{"en":"classmate","zh":"同班同學"},{"en":"put","zh":"放置"},{"en":"shelf","zh":"架子"},{"en":"outside","zh":"在……外面；在室外"},{"en":"worry","zh":"擔心"},{"en":"wear","zh":"穿；戴"},{"en":"still","zh":"仍然"},{"en":"find","zh":"找到；發現"},{"en":"feet / foot","zh":"腳"},{"en":"hungry","zh":"飢餓的"},{"en":"sandwich","zh":"三明治"},{"en":"s feet","zh":"適應新環境 find one’"},{"en":"meaning","zh":"意思；意義"},{"en":"think","zh":"想起；思考；認為"},{"en":"a lot of / lots of","zh":"許多的"},{"en":"thing","zh":"事；物"},{"en":"however","zh":"然而"},{"en":"friendly","zh":"友善的"}]},{"name":"上學期 Review 3","words":[{"en":"garden","zh":"花園"},{"en":"birthday","zh":"生日"},{"en":"noon","zh":"中午"},{"en":"after school","zh":"放學後"},{"en":"Friday","zh":"星期五"},{"en":"work out","zh":"鍛鍊身體"},{"en":"Tuesday","zh":"星期二"},{"en":"large","zh":"大的；大量的"},{"en":"Wednesday","zh":"星期三"},{"en":"rest","zh":"休息"},{"en":"Thursday","zh":"星期四"},{"en":"restroom","zh":"廁所"},{"en":"wake up","zh":"醒來"},{"en":"building","zh":"建築物"},{"en":"Monday","zh":"星期一"},{"en":"by the way","zh":"順帶一提"},{"en":"library","zh":"圖書館"},{"en":"look for","zh":"尋找"},{"en":"gym","zh":"體育館"},{"en":"gate","zh":"大門"},{"en":"Saturday","zh":"星期六"},{"en":"Hurry up.","zh":"快一點。"},{"en":"playground","zh":"遊樂場"},{"en":"weekend","zh":"週末"},{"en":"show... around","zh":"帶……參觀"},{"en":"shine","zh":"照耀；發光"},{"en":"think","zh":"想起；思考；認為"},{"en":"everyone / everybody","zh":"每個人；各位"},{"en":"still","zh":"仍然"},{"en":"friendly","zh":"友善的"},{"en":"meeting","zh":"會議"},{"en":"meaning","zh":"意思；意義"},{"en":"life","zh":"生活"},{"en":"city","zh":"城市"},{"en":"prepare","zh":"準備"},{"en":"find","zh":"找到；發現"},{"en":"group","zh":"團體"},{"en":"wear","zh":"穿；戴"},{"en":"clock","zh":"……點鐘 o’"},{"en":"hungry","zh":"飢餓的"},{"en":"say","zh":"說"},{"en":"sun","zh":"太陽"},{"en":"classmate","zh":"同班同學"},{"en":"a lot of / lots of","zh":"許多的"},{"en":"dinner","zh":"晚餐"},{"en":"outside","zh":"在……外面；在室外"},{"en":"thing","zh":"事；物"},{"en":"rise","zh":"上升"},{"en":"sandwich","zh":"三明治"},{"en":"s feet","zh":"適應新環境 find one’"}]},{"name":"下學期 Get Ready","words":[{"en":"fruit","zh":"水果"},{"en":"menu","zh":"菜單"},{"en":"papaya","zh":"木瓜"},{"en":"watermelon","zh":"西瓜"},{"en":"strawberry","zh":"草莓"},{"en":"guava","zh":"芭樂"},{"en":"grape","zh":"葡萄"},{"en":"thirsty","zh":"口渴的"}]},{"name":"下學期 Lesson 1","words":[{"en":"get up","zh":"起床"},{"en":"teeth / tooth","zh":"牙齒（複數形／單數形）"},{"en":"face","zh":"臉"},{"en":"exercise","zh":"運動"},{"en":"breakfast","zh":"早餐"},{"en":"bath","zh":"泡澡；洗澡"},{"en":"homework","zh":"家庭作業"},{"en":"baseball","zh":"棒球"},{"en":"soccer","zh":"足球"},{"en":"video game","zh":"電玩遊戲"},{"en":"practice","zh":"練習"},{"en":"every","zh":"每一"},{"en":"team","zh":"隊伍"},{"en":"know","zh":"知道"},{"en":"player","zh":"運動員；選手"},{"en":"grade","zh":"成績"},{"en":"test","zh":"考試"},{"en":"study","zh":"研讀；研究"},{"en":"either","zh":"也（用於否定句）"},{"en":"must","zh":"一定；必須"},{"en":"enjoy","zh":"享受"},{"en":"then","zh":"那麼；然後"},{"en":"ticket","zh":"票；券"},{"en":"together","zh":"一起"},{"en":"how much","zh":"多少錢"},{"en":"hundred","zh":"百"},{"en":"dollar","zh":"元"},{"en":"badminton","zh":"羽毛球"},{"en":"tennis","zh":"網球"},{"en":"ask","zh":"問；要求"},{"en":"happen","zh":"發生"},{"en":"fast","zh":"快速的"},{"en":"move","zh":"移動；搬家"},{"en":"hit","zh":"擊；打；襲擊"},{"en":"fun","zh":"樂趣；有趣的"},{"en":"win","zh":"贏"},{"en":"lose","zh":"輸掉（比賽）；失去"},{"en":"side","zh":"邊；面"},{"en":"touch","zh":"接觸；觸碰"},{"en":"last","zh":"最後的；前一個的"},{"en":"point","zh":"得分；觀點"}]},{"name":"下學期 Lesson 2","words":[{"en":"housework","zh":"家事"},{"en":"mop","zh":"拖（地）；拖把"},{"en":"floor","zh":"地板；樓層"},{"en":"clean","zh":"打掃；乾淨的"},{"en":"trash","zh":"垃圾"},{"en":"do the dishes","zh":"洗碗盤"},{"en":"set","zh":"布置；設定"},{"en":"street","zh":"街道"},{"en":"market","zh":"巿場"},{"en":"town","zh":"城鎮"},{"en":"anytime","zh":"任何時候"},{"en":"seldom","zh":"很少"},{"en":"always","zh":"總是"},{"en":"habit","zh":"習慣"},{"en":"never","zh":"從不"},{"en":"break","zh":"打破；休息"},{"en":"often","zh":"時常"},{"en":"sometimes","zh":"有時候"},{"en":"sure","zh":"確定的；當然"},{"en":"place","zh":"地方"},{"en":"usually","zh":"通常"},{"en":"dirty","zh":"髒的"},{"en":"month","zh":"月"},{"en":"believe","zh":"相信"},{"en":"once","zh":"一次"},{"en":"twice","zh":"兩次"},{"en":"terrible","zh":"可怕的；糟糕的"},{"en":"how often","zh":"多常"},{"en":"cellphone","zh":"手機"},{"en":"following","zh":"下列事物（或人員）；下述的"},{"en":"may / might","zh":"可能；也許"},{"en":"change","zh":"改變"},{"en":"more","zh":"更多的"},{"en":"germ","zh":"細菌"},{"en":"toilet seat","zh":"馬桶座"},{"en":"answer","zh":"答案；回答"},{"en":"for example","zh":"舉例來說"},{"en":"free","zh":"空閒的；免費的"},{"en":"finger","zh":"手指"},{"en":"kill","zh":"殺"},{"en":"time","zh":"次數"},{"en":"work","zh":"工作"}]},{"name":"下學期 Lesson 3","words":[{"en":"January","zh":"一月"},{"en":"February","zh":"二月"},{"en":"March","zh":"三月"},{"en":"April","zh":"四月"},{"en":"May","zh":"五月"},{"en":"June","zh":"六月"},{"en":"July","zh":"七月"},{"en":"August","zh":"八月"},{"en":"September","zh":"九月"},{"en":"October","zh":"十月"},{"en":"November","zh":"十一月"},{"en":"December","zh":"十二月"},{"en":"Easter","zh":"復活節"},{"en":"Halloween","zh":"萬聖節前夕"},{"en":"Thanksgiving","zh":"感恩節"},{"en":"Christmas","zh":"聖誕節"},{"en":"holiday","zh":"節日；假期"},{"en":"race","zh":"賽跑；競賽"},{"en":"whose","zh":"誰的"},{"en":"when","zh":"何時"},{"en":"second","zh":"第二（的）；秒"},{"en":"date","zh":"日期；約會"},{"en":"third","zh":"第三（的）"},{"en":"away","zh":"離……之遠；離開"},{"en":"first","zh":"第一（的）；首先"},{"en":"runner","zh":"跑者"},{"en":"over there","zh":"在那邊"},{"en":"take care of","zh":"照顧"},{"en":"play the role of","zh":"扮演……的角色"},{"en":"letter","zh":"信件"},{"en":"dear","zh":"親愛的"},{"en":"busy","zh":"忙碌的"},{"en":"miss","zh":"想念"},{"en":"everything","zh":"一切事物"},{"en":"love","zh":"愛"}]},{"name":"下學期 Lesson 4","words":[{"en":"food","zh":"食物"},{"en":"bottle","zh":"瓶子"},{"en":"water","zh":"水；澆水"},{"en":"bowl","zh":"碗"},{"en":"rice","zh":"米；飯"},{"en":"plate","zh":"盤子"},{"en":"noodle","zh":"麵條"},{"en":"pie","zh":"派"},{"en":"piece","zh":"塊；片；張"},{"en":"glass","zh":"玻璃杯；玻璃"},{"en":"gram","zh":"公克"},{"en":"kilogram","zh":"公斤"},{"en":"salt","zh":"鹽"},{"en":"sugar","zh":"糖"},{"en":"a few","zh":"幾個；一些"},{"en":"a little","zh":"少量的；一點"},{"en":"can","zh":"（鐵、鋁）罐"},{"en":"pancake","zh":"鬆餅"},{"en":"help","zh":"幫助"},{"en":"how many","zh":"多少（個）"},{"en":"give","zh":"給"},{"en":"need","zh":"需要"},{"en":"flour","zh":"麵粉"},{"en":"of course","zh":"當然"},{"en":"which","zh":"哪一個"},{"en":"enough","zh":"足夠的"},{"en":"yummy","zh":"美味的"},{"en":"teach","zh":"教"},{"en":"easy","zh":"容易的"},{"en":"how much","zh":"多少"},{"en":"delicious","zh":"美味的"},{"en":"difficult","zh":"困難的"},{"en":"add","zh":"添加"},{"en":"mix","zh":"混合"},{"en":"heat","zh":"加熱；熱"},{"en":"pan","zh":"平底鍋"},{"en":"butter","zh":"奶油"},{"en":"round","zh":"圓形的"},{"en":"batter","zh":"糊狀物"},{"en":"until","zh":"直到……為止"},{"en":"brown","zh":"棕色（的）"},{"en":"both","zh":"兩者（……都）"},{"en":"ready","zh":"準備好的"}]},{"name":"下學期 Lesson 5","words":[{"en":"science","zh":"科學"},{"en":"camp","zh":"營隊；露營"},{"en":"visit","zh":"造訪；拜訪"},{"en":"art","zh":"藝術；美術"},{"en":"museum","zh":"博物館"},{"en":"ago","zh":"……之前"},{"en":"computer","zh":"電腦"},{"en":"before","zh":"在……之前；以前"},{"en":"yesterday","zh":"昨天"},{"en":"surf the Internet (Net)","zh":"上網"},{"en":"minute","zh":"分鐘"},{"en":"hour","zh":"小時"},{"en":"story","zh":"故事"},{"en":"lazy","zh":"懶惰的"},{"en":"even","zh":"甚至"},{"en":"should","zh":"應該"},{"en":"just","zh":"恰好；剛剛；只是"},{"en":"wrong","zh":"錯誤的"},{"en":"so","zh":"很；那麼"},{"en":"later","zh":"稍後"},{"en":"save","zh":"拯救；省下；儲存"},{"en":"share","zh":"分享"},{"en":"snack","zh":"點心"},{"en":"climb","zh":"攀爬"},{"en":"kid","zh":"開玩笑；小孩"},{"en":"explain","zh":"解釋"},{"en":"leftovers","zh":"剩菜"},{"en":"hide-and-seek","zh":"捉迷藏"},{"en":"wise","zh":"有智慧的"},{"en":"hunt","zh":"打獵"},{"en":"learn","zh":"學習；得知"},{"en":"in the end","zh":"最後"}]},{"name":"下學期 Lesson 6","words":[{"en":"mountain","zh":"山"},{"en":"lake","zh":"湖"},{"en":"island","zh":"島"},{"en":"beach","zh":"海灘"},{"en":"river","zh":"河"},{"en":"hill","zh":"小山；丘陵"},{"en":"pond","zh":"池塘"},{"en":"hike","zh":"健行"},{"en":"swim / swam","zh":"游泳"},{"en":"airport","zh":"機場"},{"en":"bright","zh":"明亮的；晴朗的"},{"en":"guy","zh":"傢伙；人"},{"en":"suitcase","zh":"（旅行用的）手提箱"},{"en":"through","zh":"通過；穿過"},{"en":"bring / brought","zh":"帶來"},{"en":"plastic","zh":"塑膠的；塑膠"},{"en":"keep / kept","zh":"保留；保持"},{"en":"throw / threw... away","zh":"扔掉……"},{"en":"start","zh":"開始"},{"en":"begin / began","zh":"開始"},{"en":"elementary school","zh":"小學"},{"en":"hate","zh":"討厭；憎恨"},{"en":"amazing","zh":"令人驚喜的"},{"en":"law","zh":"法律"},{"en":"-free","zh":"（用於詞尾）無……的"},{"en":"kind","zh":"種類；友善的"},{"en":"program","zh":"計畫"},{"en":"buy / bought","zh":"買"},{"en":"hospital","zh":"醫院"},{"en":"package","zh":"包裝；包裹"},{"en":"poor","zh":"貧窮的；可憐的"},{"en":"stop","zh":"停止"},{"en":"collect","zh":"收集"},{"en":"half","zh":"一半（的）；二分之一"},{"en":"million","zh":"百萬"},{"en":"lead / led","zh":"領導"},{"en":"one of a kind","zh":"獨一無二"}]}]},"grade2":{"label":"二年級（國二）","banks":[{"name":"上學期 Lesson 1","words":[{"en":"season","zh":"季節"},{"en":"weather","zh":"天氣"},{"en":"rainy","zh":"下雨的"},{"en":"wet","zh":"溼的"},{"en":"sunny","zh":"晴朗的"},{"en":"cloudy","zh":"多雲的；陰天的"},{"en":"windy","zh":"風大的"},{"en":"snowy","zh":"下雪的"},{"en":"spring","zh":"春天"},{"en":"summer","zh":"夏天"},{"en":"autumn / fall","zh":"秋天"},{"en":"winter","zh":"冬天"},{"en":"sky","zh":"天空"},{"en":"feel / felt","zh":"感覺"},{"en":"air","zh":"空氣"},{"en":"common","zh":"普遍的"},{"en":"dark","zh":"黑暗的；深色的"},{"en":"forget / forgot","zh":"忘記"},{"en":"umbrella","zh":"雨傘"},{"en":"afraid","zh":"害怕的"},{"en":"heavy","zh":"大量的；重的"},{"en":"shower","zh":"陣雨；淋浴"},{"en":"report","zh":"報導；報告"},{"en":"under the weather","zh":"身體不舒服"},{"en":"sea level","zh":"海平面"},{"en":"danger","zh":"危險"},{"en":"fix","zh":"解決（問題）；修理"},{"en":"build / built","zh":"建造"},{"en":"far","zh":"遙遠地；遙遠的"},{"en":"fisherman","zh":"漁夫"},{"en":"become / became","zh":"變成"},{"en":"cry","zh":"哭泣"},{"en":"live","zh":"生活；居住"},{"en":"safe","zh":"安全的"},{"en":"protect","zh":"保護"},{"en":"nature","zh":"大自然"},{"en":"above","zh":"在上面；在 ……上面"},{"en":"lead / led to","zh":"導致"}]},{"name":"上學期 Lesson 2","words":[{"en":"head","zh":"頭"},{"en":"hair","zh":"頭髮"},{"en":"shoulder","zh":"肩膀"},{"en":"stomach","zh":"肚子；胃"},{"en":"arm","zh":"手臂"},{"en":"hand","zh":"手"},{"en":"knee","zh":"膝蓋"},{"en":"leg","zh":"腿"},{"en":"toe","zh":"腳趾"},{"en":"neck","zh":"脖子"},{"en":"catch / caught a cold","zh":"感冒"},{"en":"fever","zh":"發燒"},{"en":"headache","zh":"頭痛"},{"en":"sore throat","zh":"喉嚨痛"},{"en":"stay","zh":"停留"},{"en":"mask","zh":"口罩；面具"},{"en":"call","zh":"打電話；呼喊"},{"en":"speak / spoke","zh":"說話；講"},{"en":"send / sent","zh":"寄；送"},{"en":"message","zh":"訊息"},{"en":"why","zh":"為什麼"},{"en":"because","zh":"因為"},{"en":"country","zh":"國家；鄉間"},{"en":"serious","zh":"嚴重的；認真的"},{"en":"health","zh":"健康"},{"en":"hurt / hurt","zh":"疼痛；受傷的"},{"en":"ice cream","zh":"冰淇淋"},{"en":"so","zh":"所以"},{"en":"too bad","zh":"太糟了"},{"en":"treat","zh":"治療；對待"},{"en":"as","zh":"如同"},{"en":"sick","zh":"生病的"},{"en":"medicine","zh":"藥"},{"en":"coat","zh":"大衣"},{"en":"healthy","zh":"健康的"},{"en":"body","zh":"身體"},{"en":"clothes","zh":"衣服"},{"en":"strong","zh":"強壯的；堅固的"},{"en":"maybe","zh":"也許"},{"en":"try","zh":"嘗試"},{"en":"put on","zh":"穿上"},{"en":"as for","zh":"至於"}]},{"name":"上學期 Review 1","words":[{"en":"air","zh":"空氣"},{"en":"hair","zh":"頭髮"},{"en":"autumn / fall","zh":"秋天"},{"en":"neck","zh":"脖子"},{"en":"knee","zh":"膝蓋"},{"en":"spring","zh":"春天"},{"en":"send / sent","zh":"寄；送"},{"en":"season","zh":"季節"},{"en":"weather","zh":"天氣"},{"en":"why","zh":"為什麼"},{"en":"speak / spoke","zh":"說話；講"},{"en":"wet","zh":"溼的"},{"en":"fever","zh":"發燒"},{"en":"common","zh":"普遍的"},{"en":"stomach","zh":"肚子；胃"},{"en":"cloudy","zh":"多雲的；陰天的"},{"en":"umbrella","zh":"雨傘"},{"en":"sore throat","zh":"喉嚨痛"},{"en":"forget / forgot","zh":"忘記"},{"en":"sky","zh":"天空"},{"en":"call","zh":"打電話；呼喊"},{"en":"dark","zh":"黑暗的；深色的"},{"en":"summer","zh":"夏天"},{"en":"mask","zh":"口罩；面具"},{"en":"snowy","zh":"下雪的"},{"en":"far","zh":"遙遠地；遙遠的"},{"en":"hurt / hurt","zh":"疼痛；受傷的"},{"en":"heavy","zh":"大量的；重的"},{"en":"because","zh":"因為"},{"en":"country","zh":"國家；鄉間"},{"en":"live","zh":"生活；居住"},{"en":"coat","zh":"大衣"},{"en":"treat","zh":"治療；對待"},{"en":"fix","zh":"解決（問題）；修理"},{"en":"become / became","zh":"變成"},{"en":"cry","zh":"哭泣"},{"en":"nature","zh":"大自然"},{"en":"body","zh":"身體"},{"en":"build / built","zh":"建造"},{"en":"try","zh":"嘗試"},{"en":"sick","zh":"生病的"},{"en":"afraid","zh":"害怕的"},{"en":"strong","zh":"強壯的；堅固的"},{"en":"report","zh":"報導；報告"},{"en":"too bad","zh":"太糟了"},{"en":"put on","zh":"穿上"},{"en":"as for","zh":"至於"},{"en":"so","zh":"所以"},{"en":"under the weather","zh":"身體不舒服"},{"en":"above","zh":"在上面；在 ……上面"}]},{"name":"上學期 Lesson 3","words":[{"en":"chicken","zh":"雞；雞肉"},{"en":"ant","zh":"螞蟻"},{"en":"ugly","zh":"醜陋的"},{"en":"duck","zh":"鴨子"},{"en":"goose / geese","zh":"鵝"},{"en":"frog","zh":"青蛙"},{"en":"cow","zh":"母牛"},{"en":"map","zh":"地圖"},{"en":"beginning","zh":"開頭"},{"en":"middle","zh":"中間；中間的"},{"en":"quarter","zh":"十五分鐘；四分之一"},{"en":"along","zh":"沿著"},{"en":"clear","zh":"晴朗的；清楚的"},{"en":"pass","zh":"經過；通過"},{"en":"forest","zh":"森林"},{"en":"dry","zh":"乾燥的；（使）變乾"},{"en":"something","zh":"某物；某事"},{"en":"jar","zh":"罐子"},{"en":"beak","zh":"鳥嘴"},{"en":"reach","zh":"達到；伸出手臂（拿）"},{"en":"rock","zh":"岩石；搖動"},{"en":"fly / flew","zh":"飛行；駕駛（飛機）"},{"en":"pick up","zh":"撿起"},{"en":"back","zh":"回原處；後面（的）"},{"en":"drop","zh":"丟下；落下"},{"en":"into","zh":"到……裡；進入"},{"en":"Good job!","zh":"做得好！"},{"en":"be proud of","zh":"以……為榮"},{"en":"back and forth","zh":"來回地"},{"en":"finally","zh":"最後"},{"en":"top","zh":"頂端；最好的"},{"en":"past","zh":"經過；過去"},{"en":"finish","zh":"完成；結束"},{"en":"anything","zh":"任何事物"},{"en":"shout","zh":"喊叫"},{"en":"joy","zh":"喜悅"},{"en":"pool","zh":"水池；游泳池"},{"en":"when","zh":"當……時"},{"en":"close","zh":"接近地"}]},{"name":"上學期 Lesson 4","words":[{"en":"waiter","zh":"男服務生"},{"en":"waitress","zh":"女服務生"},{"en":"housewife","zh":"家庭主婦"},{"en":"mailman (mail carrier)","zh":"郵差"},{"en":"police officer","zh":"警察"},{"en":"secretary","zh":"祕書"},{"en":"factory worker","zh":"工廠工人"},{"en":"actor","zh":"男演員"},{"en":"actress","zh":"女演員"},{"en":"reporter","zh":"記者"},{"en":"singer","zh":"歌手"},{"en":"writer","zh":"作家；作者"},{"en":"music","zh":"音樂"},{"en":"guitar","zh":"吉他"},{"en":"drum","zh":"鼓"},{"en":"future","zh":"未來"},{"en":"interesting","zh":"有趣的"},{"en":"camera","zh":"攝影機；相機"},{"en":"important","zh":"重要的"},{"en":"popular","zh":"受歡迎的"},{"en":"gift","zh":"天分；禮物"},{"en":"tell / told","zh":"講；告訴"},{"en":"funny","zh":"好笑的；滑稽的"},{"en":"plan","zh":"計畫"},{"en":"star","zh":"明星；星星"},{"en":"without","zh":"沒有"},{"en":"dream","zh":"夢（想）；夢見"},{"en":"teenager","zh":"青少年"},{"en":"exciting","zh":"刺激的；令人興奮的"},{"en":"fight / fought","zh":"對抗；打架"},{"en":"one another","zh":"彼此"},{"en":"money","zh":"錢"},{"en":"famous","zh":"有名的"},{"en":"train","zh":"訓練；火車"},{"en":"sadly","zh":"令人遺憾地"},{"en":"team up with","zh":"跟……組隊"},{"en":"have to","zh":"必須"},{"en":"stay up","zh":"熬夜"}]},{"name":"上學期 Review 2","words":[{"en":"reach","zh":"達到；伸出手臂（拿）"},{"en":"important","zh":"重要的"},{"en":"music","zh":"音樂"},{"en":"ugly","zh":"醜陋的"},{"en":"camera","zh":"攝影機；相機"},{"en":"cow","zh":"母牛"},{"en":"interesting","zh":"有趣的"},{"en":"quarter","zh":"十五分鐘；四分之一"},{"en":"factory worker","zh":"工廠工人"},{"en":"something","zh":"某物；某事"},{"en":"reporter","zh":"記者"},{"en":"waiter","zh":"男服務生"},{"en":"police officer","zh":"警察"},{"en":"clear","zh":"晴朗的；清楚的"},{"en":"writer","zh":"作家；作者"},{"en":"pass","zh":"經過；通過"},{"en":"actor","zh":"男演員"},{"en":"future","zh":"未來"},{"en":"chicken","zh":"雞；雞肉"},{"en":"dry","zh":"乾燥的；（使）變乾"},{"en":"waitress","zh":"女服務生"},{"en":"along","zh":"沿著"},{"en":"map","zh":"地圖"},{"en":"secretary","zh":"祕書"},{"en":"frog","zh":"青蛙"},{"en":"famous","zh":"有名的"},{"en":"without","zh":"沒有"},{"en":"joy","zh":"喜悅"},{"en":"star","zh":"明星；星星"},{"en":"pool","zh":"水池；游泳池"},{"en":"top","zh":"頂端；最好的"},{"en":"train","zh":"訓練；火車"},{"en":"money","zh":"錢"},{"en":"drop","zh":"丟下；落下"},{"en":"teenager","zh":"青少年"},{"en":"back","zh":"回原處；後面（的）"},{"en":"pick up","zh":"撿起"},{"en":"plan","zh":"計畫"},{"en":"finally","zh":"最後"},{"en":"finish","zh":"完成；結束"},{"en":"Good job!","zh":"做得好！"},{"en":"fight / fought","zh":"對抗；打架"},{"en":"be proud of","zh":"以……為榮"},{"en":"tell / told","zh":"講；告訴"},{"en":"popular","zh":"受歡迎的"},{"en":"when","zh":"當……時"},{"en":"close","zh":"接近地"},{"en":"team up with","zh":"跟……組隊"},{"en":"have to","zh":"必須"},{"en":"stay up","zh":"熬夜"}]},{"name":"上學期 Lesson 5","words":[{"en":"temple","zh":"寺廟"},{"en":"supermarket","zh":"超級市場"},{"en":"restaurant","zh":"餐廳"},{"en":"bank","zh":"銀行"},{"en":"church","zh":"教堂"},{"en":"bakery","zh":"麵包店"},{"en":"bridge","zh":"橋"},{"en":"hotel","zh":"飯店"},{"en":"department store","zh":"百貨公司"},{"en":"metro station","zh":"捷運站"},{"en":"bookstore","zh":"書店"},{"en":"post office","zh":"郵局"},{"en":"flower shop","zh":"花店"},{"en":"trip","zh":"旅行"},{"en":"during","zh":"在……期間"},{"en":"vacation","zh":"假期"},{"en":"will / would","zh":"將"},{"en":"own","zh":"自己的；擁有"},{"en":"local","zh":"當地的"},{"en":"tour","zh":"旅遊行程"},{"en":"spend / spent","zh":"花費（金錢；時間）"},{"en":"thousand","zh":"千"},{"en":"each","zh":"每個（的）"},{"en":"pay / paid","zh":"付錢"},{"en":"tomorrow","zh":"明天"},{"en":"almost","zh":"幾乎"},{"en":"decide","zh":"決定"},{"en":"cost / cost","zh":"花費（金錢）"},{"en":"fan","zh":"……迷；電扇"},{"en":"leave for","zh":"前往"},{"en":"vendor","zh":"攤販"},{"en":"quick","zh":"迅速的"},{"en":"stall","zh":"攤位"},{"en":"careful","zh":"小心的"},{"en":"boat","zh":"小船"},{"en":"sell / sold","zh":"賣；出售"},{"en":"low","zh":"低的；矮的"},{"en":"price","zh":"價格；代價"},{"en":"remember","zh":"記得"},{"en":"cash","zh":"現金"},{"en":"wonderful","zh":"美好的"}]},{"name":"上學期 Lesson 6","words":[{"en":"airplane (plane)","zh":"飛機"},{"en":"bicycle (bike)","zh":"腳踏車"},{"en":"truck","zh":"卡車"},{"en":"scooter","zh":"輕型機車"},{"en":"motorcycle","zh":"重型機車"},{"en":"taxi","zh":"計程車"},{"en":"ship","zh":"船；艦"},{"en":"north","zh":"北方（的）；朝北"},{"en":"west","zh":"西方（的）；朝西"},{"en":"south","zh":"南方（的）；朝南"},{"en":"east","zh":"東方（的）；朝東"},{"en":"drive / drove","zh":"駕駛（車）"},{"en":"ride / rode","zh":"騎（車；馬）；搭乘"},{"en":"row","zh":"划（船）"},{"en":"Excuse me.","zh":"不好意思。"},{"en":"sir","zh":"先生"},{"en":"turn left","zh":"左轉"},{"en":"corner","zh":"轉角"},{"en":"straight","zh":"直地；直的"},{"en":"block","zh":"街區"},{"en":"across from","zh":"在……對面"},{"en":"bottom","zh":"底部（的）"},{"en":"rule","zh":"規定"},{"en":"broken","zh":"破損的"},{"en":"shake / shook hands","zh":"握手"},{"en":"favorite","zh":"最喜愛的"},{"en":"pocket","zh":"口袋"},{"en":"monster","zh":"怪獸"},{"en":"clerk","zh":"店員"},{"en":"convenient","zh":"方便的"},{"en":"mistake","zh":"錯誤"},{"en":"parking space","zh":"停車位"},{"en":"visitor","zh":"訪客"},{"en":"cheap","zh":"便宜的"},{"en":"beef","zh":"牛肉"}]},{"name":"上學期 Review 3","words":[{"en":"department store","zh":"百貨公司"},{"en":"taxi","zh":"計程車"},{"en":"temple","zh":"寺廟"},{"en":"west","zh":"西方（的）；朝西"},{"en":"trip","zh":"旅行"},{"en":"airplane (plane)","zh":"飛機"},{"en":"post office","zh":"郵局"},{"en":"supermarket","zh":"超級市場"},{"en":"east","zh":"東方（的）；朝東"},{"en":"bridge","zh":"橋"},{"en":"motorcycle","zh":"重型機車"},{"en":"spend / spent","zh":"花費（金錢；時間）"},{"en":"drive / drove","zh":"駕駛（車）"},{"en":"Excuse me.","zh":"不好意思。"},{"en":"flower shop","zh":"花店"},{"en":"ride / rode","zh":"騎（車；馬）；搭乘"},{"en":"corner","zh":"轉角"},{"en":"church","zh":"教堂"},{"en":"ship","zh":"船；艦"},{"en":"during","zh":"在……期間"},{"en":"row","zh":"划（船）"},{"en":"own","zh":"自己的；擁有"},{"en":"truck","zh":"卡車"},{"en":"will / would","zh":"將"},{"en":"bicycle (bike)","zh":"腳踏車"},{"en":"careful","zh":"小心的"},{"en":"parking space","zh":"停車位"},{"en":"wonderful","zh":"美好的"},{"en":"decide","zh":"決定"},{"en":"mistake","zh":"錯誤"},{"en":"remember","zh":"記得"},{"en":"beef","zh":"牛肉"},{"en":"visitor","zh":"訪客"},{"en":"price","zh":"價格；代價"},{"en":"convenient","zh":"方便的"},{"en":"fan","zh":"……迷；電扇"},{"en":"shake / shook hands","zh":"握手"},{"en":"rule","zh":"規定"},{"en":"cost / cost","zh":"花費（金錢）"},{"en":"favorite","zh":"最喜愛的"},{"en":"almost","zh":"幾乎"},{"en":"cheap","zh":"便宜的"},{"en":"quick","zh":"迅速的"},{"en":"clerk","zh":"店員"},{"en":"thousand","zh":"千"},{"en":"straight","zh":"直地；直的"},{"en":"sell / sold","zh":"賣；出售"},{"en":"tomorrow","zh":"明天"},{"en":"bottom","zh":"底部（的）"},{"en":"pay / paid","zh":"付錢"}]},{"name":"下學期 Lesson 1","words":[{"en":"dress","zh":"洋裝"},{"en":"on sale","zh":"特價"},{"en":"shirt","zh":"襯衫"},{"en":"shorts","zh":"短褲"},{"en":"jeans","zh":"牛仔褲"},{"en":"sweater","zh":"毛衣"},{"en":"jacket","zh":"夾克"},{"en":"skirt","zh":"裙子"},{"en":"ring","zh":"戒指"},{"en":"sock","zh":"襪子"},{"en":"cap","zh":"（有帽舌的）帽子"},{"en":"tie","zh":"領帶"},{"en":"belt","zh":"腰帶"},{"en":"pants","zh":"長褲"},{"en":"wallet","zh":"錢包"},{"en":"a pair of","zh":"一件（褲子）；一雙（鞋）"},{"en":"glove","zh":"手套"},{"en":"try on","zh":"試穿"},{"en":"take / took off","zh":"脫下"},{"en":"be full of","zh":"充滿"},{"en":"fashionable","zh":"流行的；時尚的"},{"en":"as… as…","zh":"如同…… 一樣地……"},{"en":"than","zh":"比；比較"},{"en":"already","zh":"已經"},{"en":"fashion","zh":"流行；時尚"},{"en":"medium","zh":"中等尺寸；中等的"},{"en":"fitting room","zh":"試衣間"},{"en":"agree","zh":"同意"},{"en":"comfortable","zh":"舒服的"},{"en":"light","zh":"輕薄的"},{"en":"recycle","zh":"回收"},{"en":"planet","zh":"星球"},{"en":"business","zh":"公司；生意"},{"en":"customer","zh":"顧客"},{"en":"actually","zh":"實際上"},{"en":"owner","zh":"所有人"},{"en":"item","zh":"項目"},{"en":"fresh","zh":"新鮮的"},{"en":"mean / meant","zh":"意指"},{"en":"Earth","zh":"地球"},{"en":"turn… into…","zh":"（使）成為……"}]},{"name":"下學期 Lesson 2","words":[{"en":"sofa","zh":"沙發"},{"en":"lamp","zh":"燈"},{"en":"piano","zh":"鋼琴"},{"en":"radio","zh":"收音機"},{"en":"washing machine","zh":"洗衣機"},{"en":"refrigerator (fridge)","zh":"冰箱"},{"en":"violin","zh":"小提琴"},{"en":"bow","zh":"（弦樂器的）琴弓"},{"en":"tape","zh":"膠帶"},{"en":"concert","zh":"演唱會；音樂會"},{"en":"turn on","zh":"打開（電器）"},{"en":"turn off","zh":"關上（電器）"},{"en":"screen","zh":"螢幕"},{"en":"power bank","zh":"行動電源"},{"en":"out of order","zh":"故障的"},{"en":"sweet","zh":"甜的；甜蜜的"},{"en":"most","zh":"最；最多的"},{"en":"envelope","zh":"信封"},{"en":"used to","zh":"過去經常"},{"en":"useful","zh":"有用的"},{"en":"fake","zh":"假的"},{"en":"deal","zh":"交易"},{"en":"scam","zh":"詐騙"},{"en":"strange","zh":"奇怪的；陌生的"},{"en":"joke","zh":"玩笑；笑話"},{"en":"seller","zh":"賣家"},{"en":"anymore","zh":"再也（不……）"},{"en":"stop by","zh":"順道拜訪"},{"en":"pick up","zh":"取（某物）"},{"en":"trick","zh":"欺騙；騙局"},{"en":"billion","zh":"十億"},{"en":"part","zh":"部分"},{"en":"tip","zh":"提示；指導"},{"en":"secret","zh":"祕密（的）"},{"en":"word","zh":"字"},{"en":"sentence","zh":"句子"},{"en":"information","zh":"資料；消息"},{"en":"stranger","zh":"陌生人"},{"en":"tell / told... from...","zh":"區分⋯⋯與⋯⋯"},{"en":"stay","zh":"保持"}]},{"name":"下學期 Lesson 3","words":[{"en":"salad","zh":"沙拉"},{"en":"hamburger (burger)","zh":"漢堡"},{"en":"coffee","zh":"咖啡"},{"en":"steak","zh":"牛排"},{"en":"French fries","zh":"薯條"},{"en":"fried chicken","zh":"炸雞"},{"en":"ham","zh":"火腿"},{"en":"cheese","zh":"起司；乳酪"},{"en":"pork","zh":"豬肉"},{"en":"bean soup","zh":"豆子湯"},{"en":"vegetable","zh":"蔬菜"},{"en":"pizza","zh":"披薩"},{"en":"bun","zh":"小圓麵包"},{"en":"toast","zh":"烤麵包片"},{"en":"meat","zh":"肉"},{"en":"bread","zh":"麵包"},{"en":"wall","zh":"牆壁"},{"en":"meal","zh":"一餐"},{"en":"oil","zh":"油；石油"},{"en":"sound","zh":"聽起來；聲音"},{"en":"weight","zh":"體重；重量"},{"en":"smell","zh":"聞起來；氣味"},{"en":"taste","zh":"嘗起來；味道"},{"en":"dig / dug in","zh":"開始吃"},{"en":"soon","zh":"很快地"},{"en":"order","zh":"點餐；訂購"},{"en":"put / put on","zh":"增加（體重）"},{"en":"get / got","zh":"變得"},{"en":"notice","zh":"注意；看到"},{"en":"invite","zh":"邀請"},{"en":"besides","zh":"此外；而且"},{"en":"probably","zh":"也許"},{"en":"bite","zh":"一口的量；咬"},{"en":"stand / stood for","zh":"代表"},{"en":"matter","zh":"有關係"},{"en":"sign","zh":"招牌；標誌"},{"en":"friendly","zh":"（某處）令人愉快的"}]},{"name":"下學期 Lesson 4","words":[{"en":"set / set up","zh":"搭（帳篷）；建立"},{"en":"make / made a fire","zh":"生火"},{"en":"boil","zh":"煮沸"},{"en":"bug","zh":"蟲"},{"en":"picnic","zh":"野餐"},{"en":"hang / hung out","zh":"晾（掛）"},{"en":"towel","zh":"毛巾"},{"en":"lie / lay","zh":"躺下"},{"en":"grass","zh":"草地；草"},{"en":"string lights","zh":"繩燈"},{"en":"moon","zh":"月亮"},{"en":"count","zh":"數數；計算"},{"en":"pack","zh":"打包"},{"en":"perfect","zh":"完美的"},{"en":"be able to","zh":"能夠"},{"en":"well","zh":"很好地"},{"en":"loudly","zh":"大聲地"},{"en":"slowly","zh":"緩慢地"},{"en":"gently","zh":"輕柔地"},{"en":"smile","zh":"微笑"},{"en":"hop","zh":"單腳跳躍"},{"en":"dancing queen","zh":"舞后"},{"en":"hard","zh":"努力地"},{"en":"trip","zh":"絆倒"},{"en":"experience","zh":"經歷"},{"en":"diary","zh":"日記"},{"en":"arrive","zh":"抵達"},{"en":"area","zh":"區域；地區"},{"en":"successfully","zh":"成功地"},{"en":"pot","zh":"鍋子；壺"},{"en":"burn","zh":"燒焦；燃燒"},{"en":"unhappy","zh":"不開心的"},{"en":"hold / held","zh":"舉辦；握住"},{"en":"circle","zh":"圓圈"},{"en":"shy","zh":"害羞的"},{"en":"line","zh":"列；線條"},{"en":"laugh","zh":"笑"},{"en":"anyone (anybody)","zh":"任何人"},{"en":"else","zh":"其他"},{"en":"clap","zh":"拍手；鼓掌"},{"en":"cheer","zh":"歡呼；鼓舞"},{"en":"festival","zh":"節慶；節日"},{"en":"heart","zh":"愛心；內心"},{"en":"shape","zh":"形狀"},{"en":"lucky","zh":"幸運的"}]},{"name":"下學期 Lesson 5","words":[{"en":"earthquake","zh":"地震"},{"en":"cover","zh":"遮蓋；遮蔽"},{"en":"typhoon","zh":"颱風"},{"en":"candle","zh":"蠟燭"},{"en":"smoke alarm","zh":"煙霧警報器"},{"en":"elevator","zh":"電梯"},{"en":"raise","zh":"舉起；增加"},{"en":"pull","zh":"拉；抽出"},{"en":"push","zh":"推；按"},{"en":"rich","zh":"富有的；豐富的"},{"en":"deep","zh":"深的"},{"en":"hold / held on","zh":"緊緊抓牢；堅持下去"},{"en":"abroad","zh":"在國外"},{"en":"dangerous","zh":"危險的"},{"en":"moment","zh":"時刻"},{"en":"hear / heard","zh":"聽到"},{"en":"someone (somebody)","zh":"某人"},{"en":"scary","zh":"嚇人的"},{"en":"fall / fell off","zh":"（從⋯⋯）掉下"},{"en":"cut / cut","zh":"割傷；切"},{"en":"nothing","zh":"沒有事情；沒有東西"},{"en":"scene","zh":"場景"},{"en":"leading","zh":"主要的"},{"en":"real-life","zh":"真實生活中的"},{"en":"ever","zh":"在任何時候"},{"en":"go / went out","zh":"（燈、火）熄滅"},{"en":"lesson","zh":"教訓；（一節）課"},{"en":"land","zh":"陸地；降落"},{"en":"several","zh":"數個的"},{"en":"grow / grew","zh":"成長；增加"},{"en":"gray","zh":"灰色的；灰色"},{"en":"dozen","zh":"一打"},{"en":"scared","zh":"感到害怕的"},{"en":"window","zh":"窗戶"},{"en":"sight","zh":"景象"},{"en":"surprise","zh":"驚訝；使……驚訝"},{"en":"flood","zh":"淹沒；洪水"},{"en":"apartment","zh":"公寓"},{"en":"except","zh":"除了……之外"},{"en":"cookie","zh":"餅乾"},{"en":"drawer","zh":"抽屜"},{"en":"quite","zh":"相當地"},{"en":"angry","zh":"生氣的"},{"en":"fool","zh":"傻瓜；愚弄"}]},{"name":"下學期 Lesson 6","words":[{"en":"straw","zh":"吸管；稻草"},{"en":"carry","zh":"攜帶"},{"en":"metal","zh":"金屬"},{"en":"spoon","zh":"湯匙"},{"en":"chopsticks","zh":"筷子"},{"en":"paper","zh":"紙"},{"en":"stair","zh":"樓梯"},{"en":"instead","zh":"作為……替代"},{"en":"jog","zh":"慢跑"},{"en":"newspaper","zh":"報紙"},{"en":"postcard","zh":"明信片"},{"en":"businessman","zh":"商人"},{"en":"workbook","zh":"習作"},{"en":"bother","zh":"費心"},{"en":"end up","zh":"最後成為"},{"en":"ocean","zh":"海洋"},{"en":"turtle","zh":"海龜；龜"},{"en":"perhaps","zh":"也許"},{"en":"if","zh":"如果"},{"en":"take / took action","zh":"採取行動"},{"en":"though / although","zh":"雖然"},{"en":"break / broke down","zh":"分解"},{"en":"correct","zh":"正確的；更正"},{"en":"feed / fed","zh":"餵"},{"en":"baby","zh":"幼鳥；嬰兒"},{"en":"jellyfish","zh":"水母"},{"en":"die","zh":"死亡"},{"en":"crazy about","zh":"非常喜歡……"},{"en":"service","zh":"服務"},{"en":"excellent","zh":"優秀的"},{"en":"wish","zh":"願望；希望"},{"en":"garbage","zh":"垃圾"},{"en":"somewhere","zh":"在某處"},{"en":"enter","zh":"進入；輸入"},{"en":"knife","zh":"刀子"},{"en":"fork","zh":"叉子"},{"en":"choice","zh":"選擇"},{"en":"possible","zh":"可能的"},{"en":"no longer","zh":"不再"},{"en":"gladly","zh":"樂意地"}]}]},"grade3":{"label":"三年級（國三）","banks":[{"name":"上學期 Lesson 1","words":[{"en":"subject","zh":"學科"},{"en":"history","zh":"歷史"},{"en":"topic","zh":"主題"},{"en":"hairdryer / hair dryer","zh":"吹風機"},{"en":"yet","zh":"還（沒）；尚（未）"},{"en":"century","zh":"世紀"},{"en":"freeze / froze","zh":"凍結；結冰"},{"en":"potato","zh":"馬鈴薯"},{"en":"stick","zh":"枝條"},{"en":"American","zh":"美國的；美國人"},{"en":"soldier","zh":"士兵；軍人"},{"en":"main","zh":"主要的"},{"en":"language","zh":"語言"},{"en":"since","zh":"自……以來"},{"en":"celebrate","zh":"慶祝"},{"en":"national","zh":"國家的；國立的"},{"en":"thick","zh":"粗的；厚的"},{"en":"fry","zh":"油炸；油煎"},{"en":"chocolate","zh":"巧克力"},{"en":"bunny","zh":"小兔子"},{"en":"candy","zh":"糖果"},{"en":"pumpkin","zh":"南瓜"},{"en":"bake","zh":"烘烤"},{"en":"Christmas Eve","zh":"聖誕節前夕；平安夜"},{"en":"nobody","zh":"沒有人"},{"en":"wave","zh":"揮（手）"},{"en":"inch","zh":"英寸"},{"en":"king","zh":"國王；王者"}]},{"name":"上學期 Lesson 2","words":[{"en":"delivery","zh":"運送"},{"en":"among","zh":"在……中"},{"en":"age","zh":"年齡"},{"en":"chart","zh":"圖表"},{"en":"page","zh":"頁；網頁"},{"en":"interested","zh":"感興趣的"},{"en":"reason","zh":"原因"},{"en":"helpful","zh":"有用的"},{"en":"tired","zh":"疲勞的"},{"en":"offer","zh":"提供"},{"en":"discount","zh":"折扣"},{"en":"driver","zh":"駕駛；司機"},{"en":"uniform","zh":"制服"},{"en":"excited","zh":"感到興奮的"},{"en":"boring","zh":"無聊的；無趣的"},{"en":"bored","zh":"感到厭煩的"},{"en":"tiring","zh":"令人疲倦的"},{"en":"surprising","zh":"令人驚訝的"},{"en":"surprised","zh":"感到驚訝的"},{"en":"tip","zh":"給……小費；小費"},{"en":"couch","zh":"沙發"},{"en":"interest","zh":"興趣；使……感興趣"},{"en":"mind","zh":"介意"},{"en":"chance","zh":"機會"},{"en":"list","zh":"清單"},{"en":"at least","zh":"至少"},{"en":"location","zh":"位置"},{"en":"tap","zh":"輕觸"},{"en":"button","zh":"按鈕；鈕扣"}]},{"name":"上學期 Review 1","words":[{"en":"at least","zh":"至少"},{"en":"uniform","zh":"制服"},{"en":"national","zh":"國家的；國立的"},{"en":"couch","zh":"沙發"},{"en":"since","zh":"自……以來"},{"en":"wave","zh":"揮（手）"},{"en":"button","zh":"按鈕；鈕扣"},{"en":"celebrate","zh":"慶祝"},{"en":"tired","zh":"疲勞的"},{"en":"mind","zh":"介意"},{"en":"pumpkin","zh":"南瓜"},{"en":"surprising","zh":"令人驚訝的"},{"en":"bake","zh":"烘烤"},{"en":"subject","zh":"學科"},{"en":"surprised","zh":"感到驚訝的"},{"en":"boring","zh":"無聊的；無趣的"},{"en":"soldier","zh":"士兵；軍人"},{"en":"inch","zh":"英寸"},{"en":"candy","zh":"糖果"},{"en":"reason","zh":"原因"},{"en":"language","zh":"語言"},{"en":"helpful","zh":"有用的"},{"en":"topic","zh":"主題"},{"en":"tiring","zh":"令人疲倦的"},{"en":"main","zh":"主要的"},{"en":"king","zh":"國王；王者"},{"en":"interested","zh":"感興趣的"},{"en":"history","zh":"歷史"},{"en":"interest","zh":"興趣；使……感興趣"},{"en":"chocolate","zh":"巧克力"},{"en":"yet","zh":"還（沒）；尚（未）"},{"en":"page","zh":"頁；網頁"},{"en":"hairdryer / hair dryer","zh":"吹風機"},{"en":"list","zh":"清單"},{"en":"thick","zh":"粗的；厚的"},{"en":"age","zh":"年齡"},{"en":"nobody","zh":"沒有人"},{"en":"excited","zh":"感到興奮的"},{"en":"American","zh":"美國的；美國人"},{"en":"bored","zh":"感到厭煩的"},{"en":"driver","zh":"駕駛；司機"},{"en":"chance","zh":"機會"},{"en":"tip","zh":"給……小費；小費"},{"en":"Christmas Eve","zh":"聖誕節前夕；平安夜"},{"en":"fry","zh":"油炸；油煎"},{"en":"potato","zh":"馬鈴薯"},{"en":"offer","zh":"提供"},{"en":"among","zh":"在……中"},{"en":"stick","zh":"枝條"},{"en":"tap","zh":"輕觸"}]},{"name":"上學期 Lesson 3","words":[{"en":"form","zh":"形成"},{"en":"childhood","zh":"童年"},{"en":"relative","zh":"親戚"},{"en":"expect","zh":"期待；預計"},{"en":"public","zh":"公共的；大眾"},{"en":"such as","zh":"例如；像"},{"en":"everywhere","zh":"到處"},{"en":"company","zh":"公司"},{"en":"equal","zh":"平等的"},{"en":"hard-working","zh":"勤勉的"},{"en":"lawyer","zh":"律師"},{"en":"engineer","zh":"工程師"},{"en":"president","zh":"總統"},{"en":"model","zh":"榜樣；模範"},{"en":"picture","zh":"想像"},{"en":"lovely","zh":"討人喜歡的；漂亮的"},{"en":"born","zh":"出生的；誕生的"},{"en":"present","zh":"禮物；展現"},{"en":"pretty","zh":"漂亮的"},{"en":"brave","zh":"勇敢的"},{"en":"be filled with","zh":"充滿"},{"en":"stupid","zh":"愚蠢的；笨的"},{"en":"honest","zh":"誠實的"},{"en":"spider","zh":"蜘蛛"},{"en":"comic","zh":"漫畫"},{"en":"mad","zh":"惱火的"},{"en":"totally","zh":"完全"},{"en":"understand / understood","zh":"了解"},{"en":"hope","zh":"希望"},{"en":"allow","zh":"允許"},{"en":"laugh at","zh":"嘲笑"}]},{"name":"上學期 Lesson 4","words":[{"en":"create","zh":"創造"},{"en":"dictionary","zh":"字典"},{"en":"case","zh":"實例"},{"en":"combine","zh":"結合；合併"},{"en":"pleasure","zh":"樂趣；榮幸"},{"en":"notebook (computer)","zh":"筆記型電腦"},{"en":"e-mail","zh":"電子郵件"},{"en":"by accident","zh":"意外地"},{"en":"lip","zh":"嘴唇"},{"en":"whether","zh":"是否"},{"en":"define","zh":"定義"},{"en":"idiom","zh":"慣用語"},{"en":"butterfly","zh":"蝴蝶"},{"en":"interview","zh":"面試；採訪"},{"en":"hen","zh":"母雞"},{"en":"salesman","zh":"銷售員"},{"en":"blind","zh":"瞎的；盲的"},{"en":"bat","zh":"蝙蝠"},{"en":"glasses","zh":"眼鏡"},{"en":"bee","zh":"蜜蜂"},{"en":"dead","zh":"死的"},{"en":"lie","zh":"說謊"},{"en":"farm","zh":"農場"},{"en":"trouble","zh":"麻煩"},{"en":"pain","zh":"疼痛；痛苦"},{"en":"pray","zh":"祈禱"}]},{"name":"上學期 Review 2","words":[{"en":"expect","zh":"期待；預計"},{"en":"lovely","zh":"討人喜歡的；漂亮的"},{"en":"dictionary","zh":"字典"},{"en":"lawyer","zh":"律師"},{"en":"model","zh":"榜樣；模範"},{"en":"notebook (computer)","zh":"筆記型電腦"},{"en":"case","zh":"實例"},{"en":"everywhere","zh":"到處"},{"en":"glasses","zh":"眼鏡"},{"en":"butterfly","zh":"蝴蝶"},{"en":"bat","zh":"蝙蝠"},{"en":"public","zh":"公共的；大眾"},{"en":"blind","zh":"瞎的；盲的"},{"en":"define","zh":"定義"},{"en":"pleasure","zh":"樂趣；榮幸"},{"en":"engineer","zh":"工程師"},{"en":"hard-working","zh":"勤勉的"},{"en":"bee","zh":"蜜蜂"},{"en":"lip","zh":"嘴唇"},{"en":"relative","zh":"親戚"},{"en":"dead","zh":"死的"},{"en":"whether","zh":"是否"},{"en":"farm","zh":"農場"},{"en":"e-mail","zh":"電子郵件"},{"en":"trouble","zh":"麻煩"},{"en":"pretty","zh":"漂亮的"},{"en":"understand / understood","zh":"了解"},{"en":"spider","zh":"蜘蛛"},{"en":"salesman","zh":"銷售員"},{"en":"honest","zh":"誠實的"},{"en":"present","zh":"禮物；展現"},{"en":"hope","zh":"希望"},{"en":"be filled with","zh":"充滿"},{"en":"totally","zh":"完全"},{"en":"comic","zh":"漫畫"},{"en":"hen","zh":"母雞"},{"en":"born","zh":"出生的；誕生的"},{"en":"interview","zh":"面試；採訪"},{"en":"mad","zh":"惱火的"},{"en":"stupid","zh":"愚蠢的；笨的"},{"en":"brave","zh":"勇敢的"},{"en":"allow","zh":"允許"},{"en":"pray","zh":"祈禱"},{"en":"picture","zh":"想像"},{"en":"laugh at","zh":"嘲笑"},{"en":"lie","zh":"說謊"},{"en":"pain","zh":"疼痛；痛苦"},{"en":"create","zh":"創造"},{"en":"such as","zh":"例如；像"},{"en":"form","zh":"形成"}]},{"name":"上學期 Lesson 5","words":[{"en":"foreign","zh":"外國的"},{"en":"lollipop","zh":"棒棒糖"},{"en":"pink","zh":"粉紅色（的）"},{"en":"purple","zh":"紫色（的）"},{"en":"natural","zh":"天然的"},{"en":"center","zh":"中心；中央"},{"en":"boss","zh":"老闆"},{"en":"married","zh":"已婚的"},{"en":"-sounding","zh":"聽起來……的"},{"en":"have a sweet tooth","zh":"愛吃甜食"},{"en":"rise","zh":"上漲；升高"},{"en":"success","zh":"成功"},{"en":"mark","zh":"目標；標記"},{"en":"belong to","zh":"屬於"},{"en":"grown-up","zh":"大人；成年人"},{"en":"leader","zh":"領導者"},{"en":"simple","zh":"單純的；簡單的"},{"en":"repeat","zh":"重複；複誦"},{"en":"dentist","zh":"牙醫"},{"en":"knowledge","zh":"知識"},{"en":"fail","zh":"失敗；不及格"},{"en":"deal / dealt with","zh":"處理"},{"en":"club","zh":"社團"},{"en":"popcorn","zh":"爆米花"},{"en":"school fair","zh":"園遊會"},{"en":"fulfill","zh":"執行；實踐"},{"en":"pop","zh":"爆開"}]},{"name":"上學期 Lesson 6","words":[{"en":"usual","zh":"通常的"},{"en":"below","zh":"在下面；在……的下面；低於"},{"en":"appear","zh":"似乎；出現"},{"en":"cent","zh":"分（金錢單位）"},{"en":"cheat","zh":"欺騙；作弊"},{"en":"waste","zh":"浪費"},{"en":"pound","zh":"磅"},{"en":"peach","zh":"桃子"},{"en":"pear","zh":"梨子"},{"en":"lemon","zh":"檸檬"},{"en":"tomato","zh":"番茄"},{"en":"pin","zh":"大頭針；別針"},{"en":"superglue","zh":"三秒膠"},{"en":"paste","zh":"漿糊；黏貼"},{"en":"jump rope","zh":"跳繩"},{"en":"marker","zh":"麥克筆"},{"en":"paint","zh":"顏料；油漆；（用顏料）畫"},{"en":"total","zh":"總數（的）"},{"en":"product","zh":"產品"},{"en":"sample","zh":"樣品"},{"en":"honey","zh":"蜂蜜"},{"en":"centimeter","zh":"公分"},{"en":"height","zh":"高度"},{"en":"therefore","zh":"因此"},{"en":"shopkeeper","zh":"店主"},{"en":"come to think of it","zh":"這樣一想"},{"en":"level","zh":"高度；程度"},{"en":"sight","zh":"所見之物"}]},{"name":"上學期 Review 3","words":[{"en":"purple","zh":"紫色（的）"},{"en":"cent","zh":"分（金錢單位）"},{"en":"cheat","zh":"欺騙；作弊"},{"en":"lemon","zh":"檸檬"},{"en":"pink","zh":"粉紅色（的）"},{"en":"superglue","zh":"三秒膠"},{"en":"shopkeeper","zh":"店主"},{"en":"foreign","zh":"外國的"},{"en":"pear","zh":"梨子"},{"en":"appear","zh":"似乎；出現"},{"en":"pound","zh":"磅"},{"en":"center","zh":"中心；中央"},{"en":"club","zh":"社團"},{"en":"married","zh":"已婚的"},{"en":"below","zh":"在下面；在 ……的下面；低於"},{"en":"pin","zh":"大頭針；別針"},{"en":"boss","zh":"老闆"},{"en":"paste","zh":"漿糊；黏貼"},{"en":"tomato","zh":"番茄"},{"en":"honey","zh":"蜂蜜"},{"en":"mark","zh":"目標；標記"},{"en":"peach","zh":"桃子"},{"en":"belong to","zh":"屬於"},{"en":"dentist","zh":"牙醫"},{"en":"marker","zh":"麥克筆"},{"en":"leader","zh":"領導者"},{"en":"jump rope","zh":"跳繩"},{"en":"paint","zh":"顏料；油漆；（用顏料）畫"},{"en":"fail","zh":"失敗；不及格"},{"en":"pop","zh":"爆開"},{"en":"deal / dealt with","zh":"處理"},{"en":"total","zh":"總數（的）"},{"en":"repeat","zh":"重複；複誦"},{"en":"height","zh":"高度"},{"en":"knowledge","zh":"知識"},{"en":"centimeter","zh":"公分"},{"en":"popcorn","zh":"爆米花"},{"en":"simple","zh":"單純的；簡單的"},{"en":"-sounding","zh":"聽起來……的"},{"en":"come to think of it","zh":"這樣一想"},{"en":"rise","zh":"上漲；升高"},{"en":"level","zh":"高度；程度"},{"en":"sight","zh":"所見之物"},{"en":"have a sweet tooth","zh":"愛吃甜食"},{"en":"grown-up","zh":"大人；成年人"},{"en":"school fair","zh":"園遊會"},{"en":"natural","zh":"天然的"},{"en":"product","zh":"產品"},{"en":"sample","zh":"樣品"},{"en":"therefore","zh":"因此"}]},{"name":"下學期 Lesson 1","words":[{"en":"attack","zh":"攻擊"},{"en":"foreigner","zh":"外國人"},{"en":"sharp","zh":"鋒利的"},{"en":"fake","zh":"假的"},{"en":"while","zh":"當……時"},{"en":"lazy","zh":"懶惰的"},{"en":"bee","zh":"蜜蜂"},{"en":"honey","zh":"蜂蜜"},{"en":"as soon as","zh":"一……就……"},{"en":"as long as","zh":"只要……就……"},{"en":"bridge","zh":"橋"},{"en":"typhoon","zh":"颱風"},{"en":"giant","zh":"巨大的"},{"en":"kite","zh":"風箏"},{"en":"chalk","zh":"粉筆"},{"en":"bug","zh":"蟲"},{"en":"insect","zh":"昆蟲"},{"en":"China","zh":"中國"},{"en":"balcony","zh":"陽臺"},{"en":"neighbor","zh":"鄰居"},{"en":"yard","zh":"院子"},{"en":"ant","zh":"螞蟻"},{"en":"bench","zh":"長椅；替補隊員席"},{"en":"spot","zh":"看出"},{"en":"source","zh":"資訊來源"},{"en":"trusted","zh":"可信的；可靠的"},{"en":"website","zh":"網站"},{"en":"error","zh":"錯誤"},{"en":"copy","zh":"複製；複本"},{"en":"headline","zh":"標題"},{"en":"smoke","zh":"抽菸；煙"},{"en":"truth","zh":"真相"},{"en":"angle","zh":"觀點；角度"},{"en":"far","zh":"遙遠的；遙遠地"},{"en":"over-the-top","zh":"太過頭的"},{"en":"tip","zh":"提示；指導"}]},{"name":"下學期 Lesson 2","words":[{"en":"widely","zh":"廣泛地"},{"en":"neither","zh":"也不；兩者皆非"},{"en":"member","zh":"成員；會員"},{"en":"joy","zh":"喜悅"},{"en":"relative","zh":"親戚；親屬"},{"en":"polite","zh":"禮貌的"},{"en":"lonely","zh":"孤獨的"},{"en":"hobby","zh":"嗜好"},{"en":"feeling","zh":"情感；感情"},{"en":"shy","zh":"害羞的"},{"en":"stranger","zh":"陌生人"},{"en":"neither…nor…","zh":"既不…… 也不……"},{"en":"put down","zh":"貶低"},{"en":"tidy","zh":"整理；收拾；整齊的"},{"en":"roll","zh":"翻滾；滾動"},{"en":"hunt","zh":"搜尋；打獵"},{"en":"traffic","zh":"交通"},{"en":"lend","zh":"借（出）"},{"en":"borrow","zh":"借（入）"},{"en":"God","zh":"上帝；神"},{"en":"umbrella","zh":"雨傘"},{"en":"mud","zh":"土；泥土"},{"en":"towel","zh":"毛巾"},{"en":"go ahead","zh":"（用於給別人許可）開始；做"},{"en":"be all ears","zh":"洗耳恭聽"},{"en":"turn","zh":"（依次輪到的）機會"},{"en":"either…or…","zh":"不是…… 就是……"}]},{"name":"下學期 Lesson 3","words":[{"en":"pool","zh":"游泳池；水池"},{"en":"wish","zh":"希望；願望"},{"en":"human","zh":"人類的；人類"},{"en":"risk","zh":"風險"},{"en":"hopefully","zh":"但願"},{"en":"nail","zh":"釘子；指甲"},{"en":"bell","zh":"鈴"},{"en":"blank","zh":"空白的；空格"},{"en":"blackboard","zh":"黑板"},{"en":"envelope","zh":"信封"},{"en":"stamp","zh":"郵票"},{"en":"postcard","zh":"明信片"},{"en":"mask","zh":"面具；口罩"},{"en":"ring","zh":"戒指"},{"en":"comb","zh":"梳子；梳"},{"en":"tie","zh":"領帶"},{"en":"dot","zh":"點"},{"en":"match","zh":"相配"},{"en":"belt","zh":"腰帶"},{"en":"gas","zh":"汽油"},{"en":"pipe","zh":"管子"},{"en":"drum","zh":"鼓"},{"en":"violin","zh":"小提琴"},{"en":"bow","zh":"（弦樂器的）琴弓"},{"en":"piano","zh":"鋼琴"}]},{"name":"下學期 Lesson 4","words":[{"en":"yearbook","zh":"畢業紀念冊"},{"en":"neck","zh":"脖子"},{"en":"prize","zh":"獎；獎金"},{"en":"quiz","zh":"小考"},{"en":"workbook","zh":"習作"},{"en":"notes","zh":"筆記"},{"en":"forever","zh":"永遠"},{"en":"cow","zh":"母牛"},{"en":"goose","zh":"鵝"},{"en":"duck","zh":"鴨子"},{"en":"kick","zh":"踢"},{"en":"tail","zh":"尾巴"},{"en":"slim down","zh":"變瘦"},{"en":"program","zh":"計畫"},{"en":"mile","zh":"英里"},{"en":"plant","zh":"植物；種植"},{"en":"rose","zh":"玫瑰"},{"en":"seed","zh":"種子"},{"en":"circle","zh":"圓圈"},{"en":"death","zh":"死亡"},{"en":"ghost","zh":"鬼"},{"en":"band","zh":"樂團"},{"en":"square","zh":"廣場；正方形（的）"},{"en":"handsome","zh":"英俊的"},{"en":"knock... down","zh":"擊倒"},{"en":"sail","zh":"航程；航行"},{"en":"rainbow","zh":"彩虹"},{"en":"hill","zh":"小山；丘陵"},{"en":"shoulder","zh":"肩膀"},{"en":"root","zh":"根；根源"},{"en":"put up with","zh":"忍受"}]}]},"vocab2000":{"label":"2000 單字區","banks":[{"name":"第 01 庫（1-50）","words":[{"en":"adult","zh":"(名) 成年人"},{"en":"angel","zh":"(名) 天使"},{"en":"baby","zh":"(名) 嬰兒"},{"en":"boy","zh":"(名) 男孩"},{"en":"child","zh":"(名) 小孩"},{"en":"couple","zh":"(名) 情侶；夫妻"},{"en":"customer","zh":"(名) 顧客"},{"en":"fool","zh":"(名) 傻瓜"},{"en":"genius","zh":"(名) 天才"},{"en":"gentleman","zh":"(名) 紳士"},{"en":"giant","zh":"(名) 巨人"},{"en":"girl","zh":"(名) 女孩"},{"en":"guest","zh":"(名) 客人"},{"en":"hero","zh":"(名) 英雄"},{"en":"host","zh":"(名) 主人"},{"en":"kid","zh":"(名) 小孩"},{"en":"king","zh":"(名) 國王"},{"en":"lady","zh":"(名) 女士"},{"en":"man","zh":"(名) 男人"},{"en":"master","zh":"(名) 主人；大師"},{"en":"neighbor","zh":"(名) 鄰居"},{"en":"partner","zh":"(名) 夥伴；伴侶"},{"en":"people","zh":"(名) 人們"},{"en":"person","zh":"(名) 人"},{"en":"prince","zh":"(名) 王子"},{"en":"princess","zh":"(名) 公主"},{"en":"queen","zh":"(名) 女王"},{"en":"stranger","zh":"(名) 陌生人"},{"en":"teenager","zh":"(名) 青少年"},{"en":"visitor","zh":"(名) 訪客"},{"en":"woman","zh":"(名) 女人"},{"en":"youth","zh":"(名) 青年"},{"en":"beautiful","zh":"(形) 美麗的"},{"en":"blind","zh":"(形) 失明的"},{"en":"chubby","zh":"(形) 圓胖的"},{"en":"cute","zh":"(形) 可愛的"},{"en":"deaf","zh":"(形) 失聰的"},{"en":"dumb","zh":"(形) 啞的"},{"en":"fat","zh":"(形) 胖的"},{"en":"handsome","zh":"(形) 英俊的"},{"en":"heavy","zh":"(形) 重的"},{"en":"nice-looking","zh":"(形) 好看的"},{"en":"old","zh":"(形) 年老的"},{"en":"over-weight","zh":"(形) 過重的"},{"en":"short","zh":"(形) 矮的"},{"en":"skinny","zh":"(形) 極瘦的"},{"en":"slender","zh":"(形) 苗條的"},{"en":"slim","zh":"(形) 纖細的"},{"en":"tall","zh":"(形) 高的"},{"en":"thin","zh":"(形) 瘦的"}]},{"name":"第 02 庫（51-100）","words":[{"en":"under-weight","zh":"(形) 體重不足的"},{"en":"ugly","zh":"(形) 醜陋的"},{"en":"young","zh":"(形) 年輕的"},{"en":"active","zh":"(形) 活躍的"},{"en":"angry","zh":"(形) 生氣的"},{"en":"bad","zh":"(形) 壞的"},{"en":"boring","zh":"(形) 令人無聊的"},{"en":"brave","zh":"(形) 勇敢的"},{"en":"busy","zh":"(形) 忙碌的"},{"en":"careful","zh":"(形) 小心的"},{"en":"careless","zh":"(形) 粗心的"},{"en":"childish","zh":"(形) 幼稚的"},{"en":"childlike","zh":"(形) 孩子般的"},{"en":"confident","zh":"(形) 有自信的"},{"en":"considerate","zh":"(形) 體貼的"},{"en":"cool","zh":"(形) 酷的"},{"en":"crazy","zh":"(形) 瘋狂的"},{"en":"cruel","zh":"(形) 殘忍的"},{"en":"curious","zh":"(形) 好奇的"},{"en":"diligent","zh":"(形) 勤奮的"},{"en":"dishonest","zh":"(形) 不誠實的"},{"en":"evil","zh":"(形) 邪惡的"},{"en":"energetic","zh":"(形) 精力充沛的"},{"en":"excited","zh":"(形) 感到興奮的"},{"en":"exciting","zh":"(形) 令人興奮的"},{"en":"famous","zh":"(形) 著名的"},{"en":"foolish","zh":"(形) 愚蠢的"},{"en":"frank","zh":"(形) 坦率的"},{"en":"friendly","zh":"(形) 友善的"},{"en":"funny","zh":"(形) 有趣的"},{"en":"gentle","zh":"(形) 溫和的"},{"en":"generous","zh":"(形) 慷慨的"},{"en":"greedy","zh":"(形) 貪心的"},{"en":"happy","zh":"(形) 快樂的"},{"en":"hard-working","zh":"(形) 努力工作的"},{"en":"honest","zh":"(形) 誠實的"},{"en":"humble","zh":"(形) 謙虛的"},{"en":"humorous","zh":"(形) 幽默的"},{"en":"impolite","zh":"(形) 不禮貌的"},{"en":"intelligent","zh":"(形) 有智慧的"},{"en":"interested","zh":"(形) 感興趣的"},{"en":"jealous","zh":"(形) 嫉妒的"},{"en":"kind","zh":"(形) 仁慈的；親切的"},{"en":"lazy","zh":"(形) 懶惰的"},{"en":"lonely","zh":"(形) 孤獨的"},{"en":"lovely","zh":"(形) 可愛的"},{"en":"mad","zh":"(形) 瘋狂的"},{"en":"naughty","zh":"(形) 頑皮的"},{"en":"nervous","zh":"(形) 緊張的"},{"en":"patient","zh":"(形) 有耐心的"}]},{"name":"第 03 庫（101-150）","words":[{"en":"polite","zh":"(形) 有禮貌的"},{"en":"poor","zh":"(形) 貧窮的；可憐的"},{"en":"proud","zh":"(形) 驕傲的"},{"en":"rich","zh":"(形) 有錢的"},{"en":"rude","zh":"(形) 粗魯的"},{"en":"sad","zh":"(形) 難過的"},{"en":"scared","zh":"(形) 害怕的"},{"en":"selfish","zh":"(形) 自私的"},{"en":"shy","zh":"(形) 害羞的"},{"en":"silly","zh":"(形) 傻的"},{"en":"sincere","zh":"(形) 真誠的"},{"en":"smart","zh":"(形) 聰明的"},{"en":"sneaky","zh":"(形) 鬼鬼祟祟的"},{"en":"stingy","zh":"(形) 小氣的"},{"en":"stupid","zh":"(形) 笨的"},{"en":"successful","zh":"(形) 成功的"},{"en":"talkative","zh":"(形) 健談的"},{"en":"unhappy","zh":"(形) 不快樂的"},{"en":"wise","zh":"(形) 有智慧的"},{"en":"beard","zh":"(名) 鬍鬚"},{"en":"chin","zh":"(名) 下巴"},{"en":"ear","zh":"(名) 耳朵"},{"en":"eye","zh":"(名) 眼睛"},{"en":"face","zh":"(名) 臉"},{"en":"hair","zh":"(名) 頭髮"},{"en":"lip","zh":"(名) 嘴唇"},{"en":"mouth","zh":"(名) 嘴巴"},{"en":"nose","zh":"(名) 鼻子"},{"en":"tongue","zh":"(名) 舌頭"},{"en":"tooth","zh":"(名) 牙齒"},{"en":"ankle","zh":"(名) 腳踝"},{"en":"arm","zh":"(名) 手臂"},{"en":"back","zh":"(名) 背部"},{"en":"body","zh":"(名) 身體"},{"en":"bone","zh":"(名) 骨頭"},{"en":"finger","zh":"(名) 手指"},{"en":"foot","zh":"(名) 腳"},{"en":"hand","zh":"(名) 手"},{"en":"head","zh":"(名) 頭"},{"en":"hip","zh":"(名) 臀部"},{"en":"knee","zh":"(名) 膝蓋"},{"en":"leg","zh":"(名) 腿"},{"en":"nail","zh":"(名) 指甲"},{"en":"neck","zh":"(名) 脖子"},{"en":"shoulder","zh":"(名) 肩膀"},{"en":"skin","zh":"(名) 皮膚"},{"en":"throat","zh":"(名) 喉嚨"},{"en":"thumb","zh":"(名) 拇指"},{"en":"toe","zh":"(名) 腳趾"},{"en":"waist","zh":"(名) 腰部"}]},{"name":"第 04 庫（151-200）","words":[{"en":"wrist","zh":"(名) 手腕"},{"en":"heart","zh":"(名) 心臟"},{"en":"stomach","zh":"(名) 胃"},{"en":"comfortable","zh":"(形) 舒服的"},{"en":"dizzy","zh":"(形) 頭暈的"},{"en":"healthy","zh":"(形) 健康的"},{"en":"painful","zh":"(形) 疼痛的"},{"en":"pale","zh":"(形) 蒼白的"},{"en":"sick","zh":"(形) 生病的"},{"en":"strong","zh":"(形) 強壯的"},{"en":"tired","zh":"(形) 疲倦的"},{"en":"weak","zh":"(形) 虛弱的"},{"en":"well","zh":"(形) 身體健康的"},{"en":"wound","zh":"(名) 創傷；傷口"},{"en":"cancer","zh":"(名) 癌症"},{"en":"cold","zh":"(名) 感冒"},{"en":"flu","zh":"(名) 流行性感冒"},{"en":"headache","zh":"(名) 頭痛"},{"en":"stomachache","zh":"(名) 胃痛"},{"en":"toothache","zh":"(名) 牙痛"},{"en":"cough","zh":"(名) 咳嗽"},{"en":"fever","zh":"(名) 發燒"},{"en":"pain","zh":"(名) 疼痛"},{"en":"sore throat","zh":"(名) 喉嚨痛"},{"en":"cure","zh":"(動) 治癒"},{"en":"recover","zh":"(動) 恢復；痊癒"},{"en":"death","zh":"(名) 死亡"},{"en":"health","zh":"(名) 健康"},{"en":"life","zh":"(名) 生命"},{"en":"medicine","zh":"(名) 藥物；醫學"},{"en":"aunt","zh":"(名) 阿姨"},{"en":"brother","zh":"(名) 兄弟"},{"en":"cousin","zh":"(名) 堂(表)兄弟姊妹"},{"en":"daughter","zh":"(名) 女兒"},{"en":"elder","zh":"(名) 長輩"},{"en":"family","zh":"(名) 家庭"},{"en":"father","zh":"(名) 父親"},{"en":"granddaughter","zh":"(名) 孫女"},{"en":"grandfather","zh":"(名) 祖父"},{"en":"grandmother","zh":"(名) 祖母"},{"en":"grandson","zh":"(名) 孫子"},{"en":"husband","zh":"(名) 丈夫"},{"en":"mother","zh":"(名) 母親"},{"en":"nephew","zh":"(名) 侄子；外甥"},{"en":"niece","zh":"(名) 姪女；外甥女"},{"en":"parent","zh":"(名) 父母"},{"en":"relative","zh":"(名) 親戚"},{"en":"sister","zh":"(名) 姊妹"},{"en":"son","zh":"(名) 兒子"},{"en":"uncle","zh":"(名) 叔叔；舅舅"}]},{"name":"第 05 庫（201-250）","words":[{"en":"wife","zh":"(名) 妻子"},{"en":"grow","zh":"(動) 成長；生長"},{"en":"live","zh":"(動) 居住；生活"},{"en":"marry","zh":"(動) 結婚"},{"en":"married","zh":"(形) 已婚的"},{"en":"zero","zh":"(名) 零"},{"en":"one","zh":"(名) 一"},{"en":"two","zh":"(名) 二"},{"en":"three","zh":"(名) 三"},{"en":"four","zh":"(名) 四"},{"en":"five","zh":"(名) 五"},{"en":"six","zh":"(名) 六"},{"en":"seven","zh":"(名) 七"},{"en":"eight","zh":"(名) 八"},{"en":"nine","zh":"(名) 九"},{"en":"ten","zh":"(名) 十"},{"en":"eleven","zh":"(名) 十一"},{"en":"twelve","zh":"(名) 十二"},{"en":"thirteen","zh":"(名) 十三"},{"en":"fourteen","zh":"(名) 十四"},{"en":"fifteen","zh":"(名) 十五"},{"en":"sixteen","zh":"(名) 十六"},{"en":"seventeen","zh":"(名) 十七"},{"en":"eighteen","zh":"(名) 十八"},{"en":"nineteen","zh":"(名) 十九"},{"en":"twenty","zh":"(名) 二十"},{"en":"thirty","zh":"(名) 三十"},{"en":"forty","zh":"(名) 四十"},{"en":"fifty","zh":"(名) 五十"},{"en":"sixty","zh":"(名) 六十"},{"en":"seventy","zh":"(名) 七十"},{"en":"eighty","zh":"(名) 八十"},{"en":"ninety","zh":"(名) 九十"},{"en":"hundred","zh":"(名) 百"},{"en":"thousand","zh":"(名) 千"},{"en":"million","zh":"(名) 百萬"},{"en":"first","zh":"(名) 第一"},{"en":"second","zh":"(名) 第二"},{"en":"third","zh":"(名) 第三"},{"en":"last","zh":"(形) 最後的"},{"en":"a few","zh":"(限定) 一些（用於可數）"},{"en":"a little","zh":"(限定) 一點（用於不可數）"},{"en":"a lot","zh":"(副) 很多"},{"en":"any","zh":"(限定) 任何"},{"en":"both","zh":"(限定) 兩者都"},{"en":"few","zh":"(限定) 很少（用於可數）"},{"en":"less","zh":"(限定) 更少（用於不可數）"},{"en":"little","zh":"(限定) 很少（用於不可數）"},{"en":"number","zh":"(名) 數字；數量"},{"en":"several","zh":"(限定) 幾個"}]},{"name":"第 06 庫（251-300）","words":[{"en":"total","zh":"(名) 總數"},{"en":"dawn","zh":"(名) 黎明"},{"en":"morning","zh":"(名) 早晨"},{"en":"noon","zh":"(名) 中午"},{"en":"afternoon","zh":"(名) 下午"},{"en":"evening","zh":"(名) 傍晚"},{"en":"night","zh":"(名) 夜晚"},{"en":"midnight","zh":"(名) 午夜"},{"en":"Monday","zh":"(名) 星期一"},{"en":"Tuesday","zh":"(名) 星期二"},{"en":"Wednesday","zh":"(名) 星期三"},{"en":"Thursday","zh":"(名) 星期四"},{"en":"Friday","zh":"(名) 星期五"},{"en":"Saturday","zh":"(名) 星期六"},{"en":"Sunday","zh":"(名) 星期日"},{"en":"week","zh":"(名) 星期；週"},{"en":"weekday","zh":"(名) 平日（週一至週五）"},{"en":"weekend","zh":"(名) 週末"},{"en":"month","zh":"(名) 月"},{"en":"January","zh":"(名) 一月"},{"en":"February","zh":"(名) 二月"},{"en":"March","zh":"(名) 三月"},{"en":"April","zh":"(名) 四月"},{"en":"May","zh":"(名) 五月"},{"en":"June","zh":"(名) 六月"},{"en":"July","zh":"(名) 七月"},{"en":"August","zh":"(名) 八月"},{"en":"September","zh":"(名) 九月"},{"en":"October","zh":"(名) 十月"},{"en":"November","zh":"(名) 十一月"},{"en":"December","zh":"(名) 十二月"},{"en":"season","zh":"(名) 季節"},{"en":"spring","zh":"(名) 春天"},{"en":"summer","zh":"(名) 夏天"},{"en":"autumn","zh":"(名) 秋天"},{"en":"winter","zh":"(名) 冬天"},{"en":"alarm clock","zh":"(名) 鬧鐘"},{"en":"calendar","zh":"(名) 日曆"},{"en":"clock","zh":"(名) 時鐘"},{"en":"watch","zh":"(名) 手錶"},{"en":"stopwatch","zh":"(名) 碼表"},{"en":"half","zh":"(名) 一半"},{"en":"hour","zh":"(名) 小時"},{"en":"minute","zh":"(名) 分鐘"},{"en":"moment","zh":"(名) 片刻"},{"en":"o’clock","zh":"(副) …點鐘"},{"en":"past","zh":"(介) 過（用於時間）"},{"en":"quarter","zh":"(名) 一刻鐘；四分之一"},{"en":"second","zh":"(名) 秒"},{"en":"time","zh":"(名) 時間"}]},{"name":"第 07 庫（301-350）","words":[{"en":"ago","zh":"(副) 以前"},{"en":"already","zh":"(副) 已經"},{"en":"current","zh":"(形) 當前的"},{"en":"early","zh":"(形) 早的"},{"en":"last","zh":"(形) 上一個的；最後的"},{"en":"late","zh":"(形) 晚的"},{"en":"later","zh":"(副) 稍後"},{"en":"next","zh":"(形) 下一個的"},{"en":"now","zh":"(副) 現在"},{"en":"once","zh":"(副) 曾經；一次"},{"en":"future","zh":"(名) 未來"},{"en":"soon","zh":"(副) 很快；不久"},{"en":"today","zh":"(名) 今天"},{"en":"tonight","zh":"(名) 今晚"},{"en":"tomorrow","zh":"(名) 明天"},{"en":"week","zh":"(名) 星期；週"},{"en":"weekend","zh":"(名) 週末"},{"en":"year","zh":"(名) 年"},{"en":"yesterday","zh":"(名) 昨天"},{"en":"daily","zh":"(形) 每日的"},{"en":"bill","zh":"(名) 帳單；紙鈔"},{"en":"cash","zh":"(名) 現金"},{"en":"cent","zh":"(名) 分（貨幣單位）"},{"en":"change","zh":"(名) 零錢"},{"en":"coin","zh":"(名) 硬幣"},{"en":"credit card","zh":"(名) 信用卡"},{"en":"dollar","zh":"(名) 元（貨幣單位）"},{"en":"money","zh":"(名) 錢"},{"en":"price","zh":"(名) 價格"},{"en":"borrow","zh":"(動) 借入"},{"en":"buy","zh":"(動) 購買"},{"en":"charge","zh":"(動) 收費"},{"en":"cost","zh":"(動) 花費"},{"en":"earn","zh":"(動) 賺取"},{"en":"lend","zh":"(動) 借出"},{"en":"pay","zh":"(動) 支付"},{"en":"spend","zh":"(動) 花費"},{"en":"cheap","zh":"(形) 便宜的"},{"en":"expensive","zh":"(形) 昂貴的"},{"en":"fruit","zh":"(名) 水果"},{"en":"apple","zh":"(名) 蘋果"},{"en":"banana","zh":"(名) 香蕉"},{"en":"grape","zh":"(名) 葡萄"},{"en":"guava","zh":"(名) 番石榴"},{"en":"lemon","zh":"(名) 檸檬"},{"en":"mango","zh":"(名) 芒果"},{"en":"orange","zh":"(名) 柳橙"},{"en":"papaya","zh":"(名) 木瓜"},{"en":"peach","zh":"(名) 桃子"},{"en":"pear","zh":"(名) 梨子"}]},{"name":"第 08 庫（351-400）","words":[{"en":"pineapple","zh":"(名) 鳳梨"},{"en":"strawberry","zh":"(名) 草莓"},{"en":"tangerine","zh":"(名) 橘子"},{"en":"tomato","zh":"(名) 番茄"},{"en":"watermelon","zh":"(名) 西瓜"},{"en":"vegetable","zh":"(名) 蔬菜"},{"en":"bean","zh":"(名) 豆子"},{"en":"cabbage","zh":"(名) 高麗菜"},{"en":"carrot","zh":"(名) 胡蘿蔔"},{"en":"corn","zh":"(名) 玉米"},{"en":"lettuce","zh":"(名) 生菜"},{"en":"nut","zh":"(名) 堅果"},{"en":"onion","zh":"(名) 洋蔥"},{"en":"potato","zh":"(名) 馬鈴薯"},{"en":"pumpkin","zh":"(名) 南瓜"},{"en":"meat","zh":"(名) 肉"},{"en":"beef","zh":"(名) 牛肉"},{"en":"bread","zh":"(名) 麵包"},{"en":"bun","zh":"(名) 小圓麵包"},{"en":"cereal","zh":"(名) 穀物麥片"},{"en":"chicken","zh":"(名) 雞肉"},{"en":"dumpling","zh":"(名) 餃子"},{"en":"egg","zh":"(名) 蛋"},{"en":"fast food","zh":"(名) 速食"},{"en":"fish","zh":"(名) 魚"},{"en":"flour","zh":"(名) 麵粉"},{"en":"food","zh":"(名) 食物"},{"en":"fries","zh":"(名) 薯條"},{"en":"ham","zh":"(名) 火腿"},{"en":"hamburger","zh":"(名) 漢堡"},{"en":"hot dog","zh":"(名) 熱狗"},{"en":"instant noodle","zh":"(名) 泡麵"},{"en":"noodle","zh":"(名) 麵條"},{"en":"pizza","zh":"(名) 披薩"},{"en":"pork","zh":"(名) 豬肉"},{"en":"rice","zh":"(名) 米飯"},{"en":"salad","zh":"(名) 沙拉"},{"en":"sandwich","zh":"(名) 三明治"},{"en":"seafood","zh":"(名) 海鮮"},{"en":"shrimp","zh":"(名) 蝦"},{"en":"soup","zh":"(名) 湯"},{"en":"spaghetti","zh":"(名) 義大利麵"},{"en":"steak","zh":"(名) 牛排"},{"en":"tofu","zh":"(名) 豆腐"},{"en":"breakfast","zh":"(名) 早餐"},{"en":"brunch","zh":"(名) 早午餐"},{"en":"dinner","zh":"(名) 晚餐"},{"en":"lunch","zh":"(名) 午餐"},{"en":"meal","zh":"(名) 一餐"},{"en":"snack","zh":"(名) 點心"}]},{"name":"第 09 庫（401-450）","words":[{"en":"supper","zh":"(名) 消夜"},{"en":"beer","zh":"(名) 啤酒"},{"en":"coffee","zh":"(名) 咖啡"},{"en":"cola","zh":"(名) 可樂"},{"en":"drink","zh":"(動) 喝"},{"en":"ice","zh":"(名) 冰"},{"en":"juice","zh":"(名) 果汁"},{"en":"liquid","zh":"(名) 液體"},{"en":"milk","zh":"(名) 牛奶"},{"en":"milk shake","zh":"(名) 奶昔"},{"en":"soda","zh":"(名) 汽水"},{"en":"soft drink","zh":"(名) 軟性飲料"},{"en":"tea","zh":"(名) 茶"},{"en":"water","zh":"(名) 水"},{"en":"cake","zh":"(名) 蛋糕"},{"en":"candy","zh":"(名) 糖果"},{"en":"cheese","zh":"(名) 起司"},{"en":"chocolate","zh":"(名) 巧克力"},{"en":"cookie","zh":"(名) 餅乾"},{"en":"dessert","zh":"(名) 甜點"},{"en":"doughnut","zh":"(名) 甜甜圈"},{"en":"ice cream","zh":"(名) 冰淇淋"},{"en":"moon cake","zh":"(名) 月餅"},{"en":"pie","zh":"(名) 派"},{"en":"popcorn","zh":"(名) 爆米花"},{"en":"toast","zh":"(名) 吐司"},{"en":"butter","zh":"(名) 奶油"},{"en":"ketchup","zh":"(名) 番茄醬"},{"en":"cream","zh":"(名) 鮮奶油"},{"en":"jam","zh":"(名) 果醬"},{"en":"oil","zh":"(名) 油"},{"en":"pepper","zh":"(名) 胡椒"},{"en":"soy sauce","zh":"(名) 醬油"},{"en":"salt","zh":"(名) 鹽"},{"en":"sugar","zh":"(名) 糖"},{"en":"vinegar","zh":"(名) 醋"},{"en":"hungry","zh":"(形) 餓的"},{"en":"full","zh":"(形) 飽的"},{"en":"thirsty","zh":"(形) 渴的"},{"en":"bitter","zh":"(形) 苦的"},{"en":"delicious","zh":"(形) 美味的"},{"en":"hot","zh":"(形) 辣的；熱的"},{"en":"sour","zh":"(形) 酸的"},{"en":"sweet","zh":"(形) 甜的"},{"en":"yummy","zh":"(形) 好吃的"},{"en":"bake","zh":"(動) 烘烤"},{"en":"boil","zh":"(動) 煮沸"},{"en":"burn","zh":"(動) 燒焦"},{"en":"cook","zh":"(動) 烹調"},{"en":"eat","zh":"(動) 吃"}]},{"name":"第 10 庫（451-500）","words":[{"en":"order","zh":"(動) 點餐"},{"en":"spread","zh":"(動) 塗抹"},{"en":"menu","zh":"(名) 菜單"},{"en":"diet","zh":"(名) 飲食；節食"},{"en":"slice","zh":"(動) 切片"},{"en":"bowl","zh":"(名) 碗"},{"en":"chopsticks","zh":"(名) 筷子"},{"en":"cup","zh":"(名) 杯子"},{"en":"dish","zh":"(名) 盤子"},{"en":"fork","zh":"(名) 叉子"},{"en":"glass","zh":"(名) 玻璃杯"},{"en":"knife","zh":"(名) 刀子"},{"en":"napkin","zh":"(名) 餐巾"},{"en":"plate","zh":"(名) 平盤"},{"en":"spoon","zh":"(名) 湯匙"},{"en":"straw","zh":"(名) 吸管"},{"en":"blouse","zh":"(名) 女裝上衣"},{"en":"coat","zh":"(名) 外套"},{"en":"dress","zh":"(名) 連身裙"},{"en":"jacket","zh":"(名) 夾克"},{"en":"jeans","zh":"(名) 牛仔褲"},{"en":"pajamas","zh":"(名) 睡衣"},{"en":"pants","zh":"(名) 褲子"},{"en":"raincoat","zh":"(名) 雨衣"},{"en":"shirt","zh":"(名) 襯衫"},{"en":"T-shirt","zh":"(名) T 恤"},{"en":"shorts","zh":"(名) 短褲"},{"en":"skirt","zh":"(名) 裙子"},{"en":"suit","zh":"(名) 西裝"},{"en":"sweater","zh":"(名) 毛衣"},{"en":"swimsuit","zh":"(名) 泳衣"},{"en":"uniform","zh":"(名) 制服"},{"en":"underwear","zh":"(名) 內衣"},{"en":"vest","zh":"(名) 背心"},{"en":"belt","zh":"(名) 皮帶"},{"en":"button","zh":"(名) 鈕扣"},{"en":"cap","zh":"(名) 棒球帽"},{"en":"comb","zh":"(名) 梳子"},{"en":"contact lens","zh":"(名) 隱形眼鏡"},{"en":"earrings","zh":"(名) 耳環"},{"en":"glove","zh":"(名) 手套"},{"en":"handkerchief","zh":"(名) 手帕"},{"en":"mask","zh":"(名) 口罩；面具"},{"en":"necklace","zh":"(名) 項鍊"},{"en":"pocket","zh":"(名) 口袋"},{"en":"purse","zh":"(名) 錢包（女用）"},{"en":"ring","zh":"(名) 戒指"},{"en":"scarf","zh":"(名) 圍巾"},{"en":"shoes","zh":"(名) 鞋子"},{"en":"slippers","zh":"(名) 拖鞋"}]},{"name":"第 11 庫（501-550）","words":[{"en":"sneakers","zh":"(名) 運動鞋"},{"en":"socks","zh":"(名) 襪子"},{"en":"tie","zh":"(名) 領帶"},{"en":"umbrella","zh":"(名) 雨傘"},{"en":"wallet","zh":"(名) 皮夾（男用）"},{"en":"hole","zh":"(名) 破洞"},{"en":"spot","zh":"(名) 污點"},{"en":"clothes","zh":"(名) 衣服（總稱）"},{"en":"cotton","zh":"(名) 棉"},{"en":"diamond","zh":"(名) 鑽石"},{"en":"gold","zh":"(名) 黃金"},{"en":"silver","zh":"(名) 銀"},{"en":"iron","zh":"(動) 熨燙"},{"en":"wear","zh":"(動) 穿著"},{"en":"black","zh":"(名) 黑色"},{"en":"blue","zh":"(名) 藍色"},{"en":"brown","zh":"(名) 棕色"},{"en":"color","zh":"(名) 顏色"},{"en":"gray","zh":"(名) 灰色"},{"en":"green","zh":"(名) 綠色"},{"en":"orange","zh":"(名) 橙色"},{"en":"pink","zh":"(名) 粉色"},{"en":"purple","zh":"(名) 紫色"},{"en":"red","zh":"(名) 紅色"},{"en":"white","zh":"(名) 白色"},{"en":"yellow","zh":"(名) 黃色"},{"en":"badminton","zh":"(名) 羽毛球"},{"en":"ball","zh":"(名) 球"},{"en":"baseball","zh":"(名) 棒球"},{"en":"basketball","zh":"(名) 籃球"},{"en":"dodge ball","zh":"(名) 躲避球"},{"en":"football","zh":"(名) 美式足球"},{"en":"frisbee","zh":"(名) 飛盤"},{"en":"golf","zh":"(名) 高爾夫球"},{"en":"race","zh":"(名) 賽跑；競賽"},{"en":"soccer","zh":"(名) 足球"},{"en":"softball","zh":"(名) 壘球"},{"en":"sports","zh":"(名) 運動"},{"en":"table tennis","zh":"(名) 桌球"},{"en":"tennis","zh":"(名) 網球"},{"en":"volleyball","zh":"(名) 排球"},{"en":"barbecue","zh":"(動) 烤肉"},{"en":"bowling","zh":"(名) 保齡球"},{"en":"camp","zh":"(動) 露營"},{"en":"climb","zh":"(動) 攀爬"},{"en":"dance","zh":"(動) 跳舞"},{"en":"draw","zh":"(動) 畫畫"},{"en":"exercise","zh":"(動) 運動"},{"en":"fish","zh":"(動) 釣魚"},{"en":"hike","zh":"(動) 健行／遠足"}]},{"name":"第 12 庫（551-600）","words":[{"en":"jog","zh":"(動) 慢跑"},{"en":"picnic","zh":"(名) 野餐"},{"en":"roller blade","zh":"(動) 溜直排輪"},{"en":"roller skate","zh":"(動) 溜輪鞋"},{"en":"run","zh":"(動) 跑步"},{"en":"sail","zh":"(動) 航行"},{"en":"sing","zh":"(動) 唱歌"},{"en":"skate","zh":"(動) 溜冰"},{"en":"ski","zh":"(動) 滑雪"},{"en":"stamp","zh":"(名) 郵票"},{"en":"surf","zh":"(動) 衝浪"},{"en":"swim","zh":"(動) 游泳"},{"en":"travel","zh":"(動) 旅行"},{"en":"trip","zh":"(名) 旅行"},{"en":"hobby","zh":"(名) 嗜好"},{"en":"band","zh":"(名) 樂團"},{"en":"card","zh":"(名) 卡片"},{"en":"cartoon","zh":"(名) 卡通"},{"en":"chess","zh":"(名) 西洋棋"},{"en":"comic","zh":"(名) 漫書"},{"en":"computer game","zh":"(名) 電腦遊戲"},{"en":"doll","zh":"(名) 洋娃娃"},{"en":"drama","zh":"(名) 戲劇"},{"en":"drum","zh":"(名) 鼓"},{"en":"film","zh":"(名) 電影"},{"en":"flute","zh":"(名) 長笛"},{"en":"game","zh":"(名) 遊戲"},{"en":"guitar","zh":"(名) 吉他"},{"en":"instrument","zh":"(名) 樂器"},{"en":"movie","zh":"(名) 電影"},{"en":"music","zh":"(名) 音樂"},{"en":"novel","zh":"(名) 小說"},{"en":"paint","zh":"(動) 繪畫"},{"en":"piano","zh":"(名) 鋼琴"},{"en":"pop music","zh":"(名) 流行音樂"},{"en":"puzzle","zh":"(名) 拼圖；謎題"},{"en":"song","zh":"(名) 歌曲"},{"en":"team","zh":"(名) 隊伍"},{"en":"tent","zh":"(名) 帳篷"},{"en":"toy","zh":"(名) 玩具"},{"en":"trumpet","zh":"(名) 小喇叭"},{"en":"violin","zh":"(名) 小提琴"},{"en":"lose","zh":"(動) 輸掉；失去"},{"en":"loser","zh":"(名) 輸家"},{"en":"win","zh":"(動) 贏得"},{"en":"winner","zh":"(名) 贏家"},{"en":"fan","zh":"(名) 粉絲；愛好者"},{"en":"apartment","zh":"(名) 公寓"},{"en":"building","zh":"(名) 建築物"},{"en":"house","zh":"(名) 房子"}]},{"name":"第 13 庫（601-650）","words":[{"en":"home","zh":"(名) 家"},{"en":"basement","zh":"(名) 地下室"},{"en":"bathroom","zh":"(名) 浴室"},{"en":"bedroom","zh":"(名) 臥室"},{"en":"dining room","zh":"(名) 餐廳"},{"en":"fence","zh":"(名) 柵欄"},{"en":"garage","zh":"(名) 車庫"},{"en":"garden","zh":"(名) 花園"},{"en":"hall","zh":"(名) 走廊；大廳"},{"en":"kitchen","zh":"(名) 廚房"},{"en":"living room","zh":"(名) 客廳"},{"en":"room","zh":"(名) 房間"},{"en":"yard","zh":"(名) 院子"},{"en":"balcony","zh":"(名) 陽台"},{"en":"ceiling","zh":"(名) 天花板"},{"en":"door","zh":"(名) 門"},{"en":"downstairs","zh":"(名) 樓下"},{"en":"floor","zh":"(名) 地板；樓層"},{"en":"gate","zh":"(名) 大門"},{"en":"roof","zh":"(名) 屋頂"},{"en":"stairs","zh":"(名) 樓梯"},{"en":"upstairs","zh":"(名) 樓上"},{"en":"wall","zh":"(名) 牆"},{"en":"window","zh":"(名) 窗戶"},{"en":"furniture","zh":"(名) 家具"},{"en":"armchair","zh":"(名) 扶手椅"},{"en":"bath","zh":"(名) 浴缸"},{"en":"bed","zh":"(名) 床"},{"en":"bench","zh":"(名) 長凳"},{"en":"bookcase","zh":"(名) 書櫃"},{"en":"chair","zh":"(名) 椅子"},{"en":"closet","zh":"(名) 衣櫥"},{"en":"couch","zh":"(名) 長沙發"},{"en":"curtain","zh":"(名) 窗簾"},{"en":"desk","zh":"(名) 書桌"},{"en":"drawer","zh":"(名) 抽屜"},{"en":"faucet","zh":"(名) 水龍頭"},{"en":"lamp","zh":"(名) 燈"},{"en":"light","zh":"(名) 燈；光"},{"en":"mirror","zh":"(名) 鏡子"},{"en":"shelf","zh":"(名) 架子"},{"en":"sink","zh":"(名) 水槽"},{"en":"sofa","zh":"(名) 沙發"},{"en":"table","zh":"(名) 桌子"},{"en":"tub","zh":"(名) 浴缸"},{"en":"blanket","zh":"(名) 毯子"},{"en":"carpet","zh":"(名) 地毯"},{"en":"hanger","zh":"(名) 衣架"},{"en":"pillow","zh":"(名) 枕頭"},{"en":"sheet","zh":"(名) 床單"}]},{"name":"第 14 庫（651-700）","words":[{"en":"toothbrush","zh":"(名) 牙刷"},{"en":"soap","zh":"(名) 肥皂"},{"en":"towel","zh":"(名) 毛巾"},{"en":"air conditioner","zh":"(名) 空調"},{"en":"camera","zh":"(名) 相機"},{"en":"computer","zh":"(名) 電腦"},{"en":"dresser","zh":"(名) 梳妝台"},{"en":"dryer","zh":"(名) 烘乾機"},{"en":"fan","zh":"(名) 電風扇"},{"en":"flashlight","zh":"(名) 手電筒"},{"en":"freezer","zh":"(名) 冷凍庫"},{"en":"heater","zh":"(名) 暖氣"},{"en":"machine","zh":"(名) 機器"},{"en":"oven","zh":"(名) 烤箱"},{"en":"radio","zh":"(名) 收音機"},{"en":"refrigerator","zh":"(名) 冰箱"},{"en":"speaker","zh":"(名) 喇叭"},{"en":"stove","zh":"(名) 爐子"},{"en":"telephone","zh":"(名) 電話"},{"en":"television","zh":"(名) 電視"},{"en":"video","zh":"(名) 影片；錄影機"},{"en":"printer","zh":"(名) 印表機"},{"en":"basket","zh":"(名) 籃子"},{"en":"brick","zh":"(名) 磚塊"},{"en":"bucket","zh":"(名) 水桶"},{"en":"candle","zh":"(名) 蠟燭"},{"en":"hammer","zh":"(名) 鐵鎚"},{"en":"housework","zh":"(名) 家事"},{"en":"key","zh":"(名) 鑰匙"},{"en":"mat","zh":"(名) 地墊"},{"en":"needle","zh":"(名) 針"},{"en":"pan","zh":"(名) 平底鍋"},{"en":"teapot","zh":"(名) 茶壺"},{"en":"umbrella","zh":"(名) 雨傘"},{"en":"toilet","zh":"(名) 馬桶"},{"en":"trash can","zh":"(名) 垃圾桶"},{"en":"wok","zh":"(名) 炒鍋"},{"en":"tube","zh":"(名) 管子"},{"en":"build","zh":"(動) 建造"},{"en":"clean","zh":"(動) 清潔"},{"en":"decorate","zh":"(動) 裝飾"},{"en":"design","zh":"(動) 設計"},{"en":"fix","zh":"(動) 修理"},{"en":"repair","zh":"(動) 修復"},{"en":"sweep","zh":"(動) 清掃"},{"en":"wash","zh":"(動) 清洗"},{"en":"street","zh":"(名) 街道"},{"en":"elementary school","zh":"(名) 小學"},{"en":"junior high school","zh":"(名) 初中"},{"en":"kindergarten","zh":"(名) 幼兒園"}]},{"name":"第 15 庫（701-750）","words":[{"en":"school","zh":"(名) 學校"},{"en":"senior high school","zh":"(名) 高中"},{"en":"university","zh":"(名) 大學"},{"en":"campus","zh":"(名) 校園"},{"en":"classroom","zh":"(名) 教室"},{"en":"guard","zh":"(名) 警衛"},{"en":"gym","zh":"(名) 體育館"},{"en":"playground","zh":"(名) 操場；遊樂場"},{"en":"library","zh":"(名) 圖書館"},{"en":"seesaw","zh":"(名) 翹翹板"},{"en":"slide","zh":"(名) 溜滑梯"},{"en":"board","zh":"(名) 板子"},{"en":"blackboard","zh":"(名) 黑板"},{"en":"book","zh":"(名) 書本"},{"en":"chalk","zh":"(名) 粉筆"},{"en":"crayon","zh":"(名) 蠟筆"},{"en":"diary","zh":"(名) 日記"},{"en":"dictionary","zh":"(名) 字典"},{"en":"envelope","zh":"(名) 信封"},{"en":"eraser","zh":"(名) 橡皮擦"},{"en":"glasses","zh":"(名) 眼鏡"},{"en":"glue","zh":"(名) 膠水"},{"en":"ink","zh":"(名) 墨水"},{"en":"letter","zh":"(名) 信件；字母"},{"en":"magazine","zh":"(名) 雜誌"},{"en":"map","zh":"(名) 地圖"},{"en":"marker","zh":"(名) 麥克筆"},{"en":"notebook","zh":"(名) 筆記本"},{"en":"page","zh":"(名) 頁"},{"en":"paper","zh":"(名) 紙"},{"en":"pen","zh":"(名) 筆"},{"en":"pencil","zh":"(名) 鉛筆"},{"en":"pencil box","zh":"(名) 鉛筆盒"},{"en":"picture","zh":"(名) 圖片"},{"en":"postcard","zh":"(名) 明信片"},{"en":"present","zh":"(名) 禮物"},{"en":"ruler","zh":"(名) 尺"},{"en":"sheet","zh":"(名) 一張（紙）"},{"en":"textbook","zh":"(名) 教科書"},{"en":"workbook","zh":"(名) 練習本"},{"en":"backpack","zh":"(名) 背包"},{"en":"course","zh":"(名) 課程"},{"en":"art","zh":"(名) 藝術"},{"en":"Chinese","zh":"(名) 中文"},{"en":"English","zh":"(名) 英文"},{"en":"geography","zh":"(名) 地理"},{"en":"history","zh":"(名) 歷史"},{"en":"biology","zh":"(名) 生物"},{"en":"chemistry","zh":"(名) 化學"},{"en":"physics","zh":"(名) 物理"}]},{"name":"第 16 庫（751-800）","words":[{"en":"language","zh":"(名) 語言"},{"en":"law","zh":"(名) 法律"},{"en":"math","zh":"(名) 數學"},{"en":"music","zh":"(名) 音樂"},{"en":"science","zh":"(名) 科學"},{"en":"social science","zh":"(名) 社會科學"},{"en":"cheerleader","zh":"(名) 啦啦隊"},{"en":"class leader","zh":"(名) 班長"},{"en":"classmate","zh":"(名) 同學"},{"en":"friend","zh":"(名) 朋友"},{"en":"principal","zh":"(名) 校長"},{"en":"student","zh":"(名) 學生"},{"en":"teacher","zh":"(名) 老師"},{"en":"answer","zh":"(動) 回答"},{"en":"ask","zh":"(動) 詢問"},{"en":"behave","zh":"(動) 守規矩"},{"en":"explain","zh":"(動) 解釋"},{"en":"learn","zh":"(動) 學習"},{"en":"listen","zh":"(動) 聆聽"},{"en":"mark","zh":"(動) 批改"},{"en":"pass","zh":"(動) 通過"},{"en":"practice","zh":"(動) 練習"},{"en":"prepare","zh":"(動) 準備"},{"en":"pronounce","zh":"(動) 發音"},{"en":"punish","zh":"(動) 懲罰"},{"en":"read","zh":"(動) 閱讀"},{"en":"repeat","zh":"(動) 重複"},{"en":"review","zh":"(動) 複習"},{"en":"say","zh":"(動) 說"},{"en":"speak","zh":"(動) 說話"},{"en":"spell","zh":"(動) 拼寫"},{"en":"study","zh":"(動) 研讀"},{"en":"talk","zh":"(動) 談話"},{"en":"teach","zh":"(動) 教學"},{"en":"underline","zh":"(動) 畫底線"},{"en":"understand","zh":"(動) 理解"},{"en":"write","zh":"(動) 書寫"},{"en":"conversation","zh":"(名) 對話"},{"en":"draw","zh":"(動) 畫畫"},{"en":"exam","zh":"(名) 考試"},{"en":"example","zh":"(名) 例子"},{"en":"exercise","zh":"(名) 練習"},{"en":"final","zh":"(形) 最終的"},{"en":"grade","zh":"(名) 年級；成績"},{"en":"homework","zh":"(名) 家庭作業"},{"en":"knowledge","zh":"(名) 知識"},{"en":"lesson","zh":"(名) 課"},{"en":"poem","zh":"(名) 詩"},{"en":"problem","zh":"(名) 問題"},{"en":"question","zh":"(名) 問題"}]},{"name":"第 17 庫（801-850）","words":[{"en":"quiz","zh":"(名) 小考"},{"en":"record","zh":"(名) 紀錄"},{"en":"score","zh":"(名) 分數"},{"en":"story","zh":"(名) 故事"},{"en":"test","zh":"(名) 測驗"},{"en":"vocabulary","zh":"(名) 字彙"},{"en":"semester","zh":"(名) 學期"},{"en":"position","zh":"(名) 位置"},{"en":"back","zh":"(形) 後面的"},{"en":"backward","zh":"(副) 向後"},{"en":"forward","zh":"(副) 向前"},{"en":"front","zh":"(形) 前面的"},{"en":"left","zh":"(形) 左邊的"},{"en":"middle","zh":"(形) 中間的"},{"en":"right","zh":"(形) 右邊的"},{"en":"east","zh":"(形) 東方的"},{"en":"west","zh":"(形) 西方的"},{"en":"south","zh":"(形) 南方的"},{"en":"north","zh":"(形) 北方的"},{"en":"top","zh":"(形) 頂部的"},{"en":"bakery","zh":"(名) 麵包店"},{"en":"bank","zh":"(名) 銀行"},{"en":"beach","zh":"(名) 海灘"},{"en":"bookstore","zh":"(名) 書店"},{"en":"buffet","zh":"(名) 自助餐"},{"en":"cafeteria","zh":"(名) 自助餐廳"},{"en":"church","zh":"(名) 教堂"},{"en":"convenience store","zh":"(名) 便利商店"},{"en":"culture center","zh":"(名) 文化中心"},{"en":"department store","zh":"(名) 百貨公司"},{"en":"drugstore","zh":"(名) 藥局"},{"en":"factory","zh":"(名) 工廠"},{"en":"fast food restaurant","zh":"(名) 速食餐廳"},{"en":"fire station","zh":"(名) 消防局"},{"en":"flower shop","zh":"(名) 花店"},{"en":"hospital","zh":"(名) 醫院"},{"en":"hotel","zh":"(名) 飯店"},{"en":"mall","zh":"(名) 購物中心"},{"en":"market","zh":"(名) 市場"},{"en":"men’s room","zh":"(名) 男廁"},{"en":"women’s room","zh":"(名) 女廁"},{"en":"movie theater","zh":"(名) 電影院"},{"en":"museum","zh":"(名) 博物館"},{"en":"office","zh":"(名) 辦公室"},{"en":"park","zh":"(名) 公園"},{"en":"pool","zh":"(名) 游泳池"},{"en":"post office","zh":"(名) 郵局"},{"en":"police station","zh":"(名) 警察局"},{"en":"restroom","zh":"(名) 洗手間"},{"en":"restaurant","zh":"(名) 餐廳"}]},{"name":"第 18 庫（851-900）","words":[{"en":"shop","zh":"(名) 商店"},{"en":"stationery store","zh":"(名) 文具店"},{"en":"store","zh":"(名) 商店"},{"en":"supermarket","zh":"(名) 超市"},{"en":"temple","zh":"(名) 寺廟"},{"en":"theater","zh":"(名) 劇院"},{"en":"waterfalls","zh":"(名) 瀑布"},{"en":"zoo","zh":"(名) 動物園"},{"en":"city","zh":"(名) 城市"},{"en":"country","zh":"(名) 國家；鄉下"},{"en":"downtown","zh":"(名) 市中心"},{"en":"farm","zh":"(名) 農場"},{"en":"place","zh":"(名) 地方"},{"en":"town","zh":"(名) 城鎮"},{"en":"village","zh":"(名) 村莊"},{"en":"local","zh":"(形) 當地的"},{"en":"international","zh":"(形) 國際的"},{"en":"airplane","zh":"(名) 飛機"},{"en":"ambulance","zh":"(名) 救護車"},{"en":"bicycle","zh":"(名) 腳踏車"},{"en":"boat","zh":"(名) 船"},{"en":"bus","zh":"(名) 公車"},{"en":"car","zh":"(名) 汽車"},{"en":"helicopter","zh":"(名) 直升機"},{"en":"jeep","zh":"(名) 吉普車"},{"en":"motorcycle","zh":"(名) 摩托車"},{"en":"scooter","zh":"(名) 速克達；小摩托車"},{"en":"ship","zh":"(名) 船（大船）"},{"en":"tank","zh":"(名) 坦克車"},{"en":"taxi","zh":"(名) 計程車"},{"en":"train","zh":"(名) 火車"},{"en":"truck","zh":"(名) 卡車"},{"en":"airlines","zh":"(名) 航空公司"},{"en":"airport","zh":"(名) 機場"},{"en":"bus stop","zh":"(名) 公車站"},{"en":"parking lot","zh":"(名) 停車場"},{"en":"station","zh":"(名) 車站"},{"en":"train station","zh":"(名) 火車站"},{"en":"block","zh":"(名) 街區"},{"en":"bridge","zh":"(名) 橋樑"},{"en":"flat tire","zh":"(名) 爆胎"},{"en":"highway","zh":"(名) 高速公路"},{"en":"overpass","zh":"(名) 天橋；陸橋"},{"en":"passenger","zh":"(名) 乘客"},{"en":"path","zh":"(名) 小徑"},{"en":"platform","zh":"(名) 月台"},{"en":"railroad","zh":"(名) 鐵路"},{"en":"railway","zh":"(名) 鐵道"},{"en":"sidewalk","zh":"(名) 人行道"},{"en":"subway","zh":"(名) 地鐵"}]},{"name":"第 19 庫（901-950）","words":[{"en":"traffic","zh":"(名) 交通"},{"en":"underpass","zh":"(名) 地下道"},{"en":"wheel","zh":"(名) 輪子"},{"en":"arrive","zh":"(動) 到達"},{"en":"cross","zh":"(動) 穿越"},{"en":"drive","zh":"(動) 開車"},{"en":"fly","zh":"(動) 飛行"},{"en":"land","zh":"(動) 降落"},{"en":"ride","zh":"(動) 騎乘；搭乘"},{"en":"sail","zh":"(動) 航行"},{"en":"turn","zh":"(動) 轉彎"},{"en":"fast","zh":"(形) 快的"},{"en":"slow","zh":"(形) 慢的"},{"en":"centimeter","zh":"(名) 公分"},{"en":"foot","zh":"(名) 英尺"},{"en":"gram","zh":"(名) 公克"},{"en":"inch","zh":"(名) 英吋"},{"en":"kilogram","zh":"(名) 公斤"},{"en":"kilometer","zh":"(名) 公里"},{"en":"liter","zh":"(名) 公升"},{"en":"meter","zh":"(名) 公尺"},{"en":"mile","zh":"(名) 英里"},{"en":"pound","zh":"(名) 磅"},{"en":"yard","zh":"(名) 碼"},{"en":"circle","zh":"(名) 圓形"},{"en":"dot","zh":"(名) 點"},{"en":"line","zh":"(名) 線"},{"en":"point","zh":"(名) 點；尖端"},{"en":"rectangle","zh":"(名) 長方形"},{"en":"row","zh":"(名) 排；行"},{"en":"shape","zh":"(名) 形狀"},{"en":"square","zh":"(名) 正方形"},{"en":"triangle","zh":"(名) 三角形"},{"en":"angle","zh":"(名) 角度"},{"en":"big","zh":"(形) 大的"},{"en":"deep","zh":"(形) 深的"},{"en":"distant","zh":"(形) 遙遠的"},{"en":"extra","zh":"(形) 額外的"},{"en":"far","zh":"(形) 遠的"},{"en":"high","zh":"(形) 高的"},{"en":"large","zh":"(形) 大的"},{"en":"light","zh":"(形) 輕的"},{"en":"little","zh":"(形) 小的"},{"en":"long","zh":"(形) 長的"},{"en":"low","zh":"(形) 低的"},{"en":"maximum","zh":"(形) 最大的"},{"en":"medium","zh":"(形) 中等的"},{"en":"minus","zh":"(名) 負號"},{"en":"narrow","zh":"(形) 窄的"},{"en":"plus","zh":"(名) 加號"}]},{"name":"第 20 庫（951-1000）","words":[{"en":"short","zh":"(形) 短的；矮的"},{"en":"small","zh":"(形) 小的"},{"en":"straight","zh":"(形) 直的"},{"en":"tiny","zh":"(形) 微小的"},{"en":"wide","zh":"(形) 寬的"},{"en":"round","zh":"(形) 圓形的"},{"en":"bottle","zh":"(名) 瓶"},{"en":"cup","zh":"(名) 杯"},{"en":"dozen","zh":"(名) 一打（十二個）"},{"en":"glass","zh":"(名) 玻璃杯"},{"en":"loaf","zh":"(名) 條（麵包）"},{"en":"pack","zh":"(名) 包"},{"en":"package","zh":"(名) 包裹"},{"en":"pair","zh":"(名) 一雙；一對"},{"en":"piece","zh":"(名) 片；塊；件"},{"en":"size","zh":"(名) 尺寸"},{"en":"height","zh":"(名) 高度"},{"en":"distance","zh":"(名) 距離"},{"en":"weight","zh":"(名) 重量"},{"en":"amount","zh":"(名) 數量"},{"en":"measure","zh":"(動) 測量"},{"en":"Chinese New Year","zh":"(名) 春節"},{"en":"New Year’s Eve","zh":"(名) 除夕"},{"en":"Double Tenth Day","zh":"(名) 雙十節"},{"en":"Dragon-boat Festival","zh":"(名) 端午節"},{"en":"Lantern Festival","zh":"(名) 元宵節"},{"en":"Moon Festival","zh":"(名) 中秋節"},{"en":"Teacher’s Day","zh":"(名) 教師節"},{"en":"Christmas","zh":"(名) 聖誕節"},{"en":"Easter","zh":"(名) 復活節"},{"en":"Halloween","zh":"(名) 萬聖節"},{"en":"New Year’s Day","zh":"(名) 元旦"},{"en":"Mother’s Day","zh":"(名) 母親節"},{"en":"Father’s Day","zh":"(名) 父親節"},{"en":"Thanksgiving","zh":"(名) 感恩節"},{"en":"Valentine’s Day","zh":"(名) 情人節"},{"en":"culture","zh":"(名) 文化"},{"en":"custom","zh":"(名) 習俗"},{"en":"festival","zh":"(名) 節慶"},{"en":"holiday","zh":"(名) 假日"},{"en":"lantern","zh":"(名) 燈籠"},{"en":"vacation","zh":"(名) 假期"},{"en":"memory","zh":"(名) 記憶；回憶"},{"en":"celebrate","zh":"(動) 慶祝"},{"en":"actor","zh":"(名) 男演員"},{"en":"actress","zh":"(名) 女演員"},{"en":"artist","zh":"(名) 藝術家"},{"en":"assistant","zh":"(名) 助理"},{"en":"baby sitter","zh":"(名) 保母"},{"en":"barber","zh":"(名) 理髮師"}]},{"name":"第 21 庫（1001-1050）","words":[{"en":"boss","zh":"(名) 老闆"},{"en":"businessman","zh":"(名) 商人"},{"en":"clerk","zh":"(名) 店員；職員"},{"en":"cook","zh":"(名) 廚師"},{"en":"dentist","zh":"(名) 牙醫"},{"en":"diplomat","zh":"(名) 外交官"},{"en":"doctor","zh":"(名) 醫生"},{"en":"driver","zh":"(名) 司機"},{"en":"engineer","zh":"(名) 工程師"},{"en":"farmer","zh":"(名) 農夫"},{"en":"fisherman","zh":"(名) 漁夫"},{"en":"guide","zh":"(名) 導遊"},{"en":"hair dresser","zh":"(名) 髮型師"},{"en":"housewife","zh":"(名) 家庭主婦"},{"en":"hunter","zh":"(名) 獵人"},{"en":"journalist","zh":"(名) 記者"},{"en":"judge","zh":"(名) 法官"},{"en":"lawyer","zh":"(名) 律師"},{"en":"magician","zh":"(名) 魔術師"},{"en":"mailman","zh":"(名) 郵差"},{"en":"manager","zh":"(名) 經理"},{"en":"mechanic","zh":"(名) 技工"},{"en":"model","zh":"(名) 模特兒"},{"en":"musician","zh":"(名) 音樂家"},{"en":"nurse","zh":"(名) 護士"},{"en":"painter","zh":"(名) 畫家"},{"en":"police officer","zh":"(名) 警察"},{"en":"president","zh":"(名) 總統"},{"en":"priest","zh":"(名) 神父"},{"en":"reporter","zh":"(名) 記者"},{"en":"sailor","zh":"(名) 水手"},{"en":"salesman","zh":"(名) 銷售員"},{"en":"scientist","zh":"(名) 科學家"},{"en":"secretary","zh":"(名) 秘書"},{"en":"servant","zh":"(名) 僕人"},{"en":"shopkeeper","zh":"(名) 店主"},{"en":"singer","zh":"(名) 歌手"},{"en":"soldier","zh":"(名) 士兵"},{"en":"waiter","zh":"(名) 服務生（男性）"},{"en":"waitress","zh":"(名) 服務生（女性）"},{"en":"writer","zh":"(名) 作家"},{"en":"vendor","zh":"(名) 小販"},{"en":"business","zh":"(名) 商業；生意"},{"en":"company","zh":"(名) 公司"},{"en":"employ","zh":"(動) 雇用"},{"en":"hire","zh":"(動) 雇用"},{"en":"weather","zh":"(名) 天氣"},{"en":"clear","zh":"(形) 晴朗的"},{"en":"cloudy","zh":"(形) 多雲的"},{"en":"cold","zh":"(形) 寒冷的"}]},{"name":"第 22 庫（1051-1100）","words":[{"en":"cool","zh":"(形) 涼爽的"},{"en":"dry","zh":"(形) 乾燥的"},{"en":"foggy","zh":"(形) 有霧的"},{"en":"freezing","zh":"(形) 極冷的"},{"en":"hot","zh":"(形) 炎熱的"},{"en":"humid","zh":"(形) 潮濕的"},{"en":"rainy","zh":"(形) 下雨的"},{"en":"snowy","zh":"(形) 下雪的"},{"en":"stormy","zh":"(形) 暴風雨的"},{"en":"sunny","zh":"(形) 陽光充足的"},{"en":"warm","zh":"(形) 溫暖的"},{"en":"wet","zh":"(形) 潮濕的"},{"en":"windy","zh":"(形) 多風的"},{"en":"fog","zh":"(名) 霧"},{"en":"lightning","zh":"(名) 閃電"},{"en":"rainbow","zh":"(名) 彩虹"},{"en":"shower","zh":"(名) 陣雨"},{"en":"snow","zh":"(名) 雪"},{"en":"storm","zh":"(名) 暴風雨"},{"en":"thunder","zh":"(名) 雷聲"},{"en":"typhoon","zh":"(名) 颱風"},{"en":"wind","zh":"(名) 風"},{"en":"blow","zh":"(動) 吹"},{"en":"rain","zh":"(動) 下雨"},{"en":"shine","zh":"(動) 照耀"},{"en":"nature","zh":"(名) 大自然"},{"en":"natural","zh":"(形) 自然的"},{"en":"air","zh":"(名) 空氣"},{"en":"climate","zh":"(名) 氣候"},{"en":"cloud","zh":"(名) 雲"},{"en":"degree","zh":"(名) 度數"},{"en":"earth","zh":"(名) 地球"},{"en":"earthquake","zh":"(名) 地震"},{"en":"moon","zh":"(名) 月亮"},{"en":"sky","zh":"(名) 天空"},{"en":"sun","zh":"(名) 太陽"},{"en":"star","zh":"(名) 星星"},{"en":"temperature","zh":"(名) 溫度"},{"en":"area","zh":"(名) 區域"},{"en":"bank","zh":"(名) 河岸"},{"en":"beach","zh":"(名) 海灘"},{"en":"coast","zh":"(名) 海岸"},{"en":"desert","zh":"(名) 沙漠"},{"en":"environment","zh":"(名) 環境"},{"en":"forest","zh":"(名) 森林"},{"en":"hill","zh":"(名) 山丘"},{"en":"island","zh":"(名) 島嶼"},{"en":"lake","zh":"(名) 湖泊"},{"en":"mountain","zh":"(名) 山"},{"en":"ocean","zh":"(名) 海洋"}]},{"name":"第 23 庫（1101-1150）","words":[{"en":"plain","zh":"(名) 平原"},{"en":"pond","zh":"(名) 池塘"},{"en":"pool","zh":"(名) 水池"},{"en":"river","zh":"(名) 河流"},{"en":"sea","zh":"(名) 海"},{"en":"spring","zh":"(名) 泉水"},{"en":"stream","zh":"(名) 溪流"},{"en":"valley","zh":"(名) 山谷"},{"en":"woods","zh":"(名) 樹林"},{"en":"animal","zh":"(名) 動物"},{"en":"bear","zh":"(名) 熊"},{"en":"cat","zh":"(名) 貓"},{"en":"chicken","zh":"(名) 雞"},{"en":"cow","zh":"(名) 牛"},{"en":"deer","zh":"(名) 鹿"},{"en":"dinosaur","zh":"(名) 恐龍"},{"en":"dog","zh":"(名) 狗"},{"en":"donkey","zh":"(名) 驢"},{"en":"duck","zh":"(名) 鴨"},{"en":"eagle","zh":"(名) 老鷹"},{"en":"elephant","zh":"(名) 大象"},{"en":"fox","zh":"(名) 狐狸"},{"en":"frog","zh":"(名) 青蛙"},{"en":"goat","zh":"(名) 山羊"},{"en":"goose","zh":"(名) 鵝"},{"en":"hen","zh":"(名) 母雞"},{"en":"hippo","zh":"(名) 河馬"},{"en":"horse","zh":"(名) 馬"},{"en":"kangaroo","zh":"(名) 袋鼠"},{"en":"kitten","zh":"(名) 小貓"},{"en":"koala","zh":"(名) 無尾熊"},{"en":"lamb","zh":"(名) 小羊"},{"en":"lion","zh":"(名) 獅子"},{"en":"monkey","zh":"(名) 猴子"},{"en":"monster","zh":"(名) 怪物"},{"en":"mouse","zh":"(名) 老鼠"},{"en":"ox","zh":"(名) 公牛"},{"en":"panda","zh":"(名) 熊貓"},{"en":"parrot","zh":"(名) 鸚鵡"},{"en":"pet","zh":"(名) 寵物"},{"en":"pig","zh":"(名) 豬"},{"en":"pigeon","zh":"(名) 鴿子"},{"en":"puppy","zh":"(名) 小狗"},{"en":"rabbit","zh":"(名) 兔子"},{"en":"rat","zh":"(名) 大鼠"},{"en":"sheep","zh":"(名) 綿羊"},{"en":"swan","zh":"(名) 天鵝"},{"en":"tiger","zh":"(名) 老虎"},{"en":"turkey","zh":"(名) 火雞"},{"en":"wolf","zh":"(名) 狼"}]},{"name":"第 24 庫（1151-1200）","words":[{"en":"zebra","zh":"(名) 斑馬"},{"en":"insect","zh":"(名) 昆蟲"},{"en":"ant","zh":"(名) 螞蟻"},{"en":"bat","zh":"(名) 蝙蝠"},{"en":"bee","zh":"(名) 蜜蜂"},{"en":"bird","zh":"(名) 鳥"},{"en":"bug","zh":"(名) 小蟲"},{"en":"butterfly","zh":"(名) 蝴蝶"},{"en":"cockroach","zh":"(名) 蟑螂"},{"en":"dragon","zh":"(名) 龍"},{"en":"mosquito","zh":"(名) 蚊子"},{"en":"snail","zh":"(名) 蝸牛"},{"en":"snake","zh":"(名) 蛇"},{"en":"spider","zh":"(名) 蜘蛛"},{"en":"worm","zh":"(名) 蠕蟲"},{"en":"crab","zh":"(名) 螃蟹"},{"en":"dolphin","zh":"(名) 海豚"},{"en":"fish","zh":"(名) 魚"},{"en":"shark","zh":"(名) 鯊魚"},{"en":"shrimp","zh":"(名) 蝦"},{"en":"turtle","zh":"(名) 烏龜"},{"en":"whale","zh":"(名) 鯨魚"},{"en":"bark","zh":"(動) 吠叫"},{"en":"bite","zh":"(動) 咬"},{"en":"swallow","zh":"(動) 吞嚥"},{"en":"tail","zh":"(名) 尾巴"},{"en":"wing","zh":"(名) 翅膀"},{"en":"this","zh":"(限定) 這個（近指單數）"},{"en":"that","zh":"(限定) 那個（遠指單數）"},{"en":"these","zh":"(限定) 這些（近指複數）"},{"en":"those","zh":"(限定) 那些（遠指複數）"},{"en":"my","zh":"(所有格) 我的"},{"en":"our","zh":"(所有格) 我們的"},{"en":"your","zh":"(所有格) 你的；你們的"},{"en":"his","zh":"(所有格) 他的"},{"en":"her","zh":"(所有格) 她的"},{"en":"its","zh":"(所有格) 它的"},{"en":"their","zh":"(所有格) 他們的"},{"en":"I","zh":"(代) 我"},{"en":"me","zh":"(代) 我"},{"en":"my","zh":"(所有格) 我的"},{"en":"mine","zh":"(代) 我的"},{"en":"myself","zh":"(代) 我自己"},{"en":"you","zh":"(代) 你；你們"},{"en":"your","zh":"(所有格) 你的；你們的"},{"en":"yours","zh":"(代) 你的；你們的"},{"en":"yourself","zh":"(代) 你自己"},{"en":"yourselves","zh":"(代) 你們自己"},{"en":"he","zh":"(代) 他"},{"en":"him","zh":"(代) 他"}]},{"name":"第 25 庫（1201-1250）","words":[{"en":"his","zh":"(代) 他的"},{"en":"himself","zh":"(代) 他自己"},{"en":"she","zh":"(代) 她"},{"en":"her","zh":"(代) 她的"},{"en":"hers","zh":"(代) 她的"},{"en":"herself","zh":"(代) 她自己"},{"en":"it","zh":"(代) 它"},{"en":"its","zh":"(所有格) 它的"},{"en":"itself","zh":"(代) 它自己"},{"en":"we","zh":"(代) 我們"},{"en":"us","zh":"(代) 我們"},{"en":"our","zh":"(所有格) 我們的"},{"en":"ours","zh":"(代) 我們的"},{"en":"ourselves","zh":"(代) 我們自己"},{"en":"they","zh":"(代) 他們；它們"},{"en":"them","zh":"(代) 他們；它們"},{"en":"their","zh":"(所有格) 他們的；它們的"},{"en":"theirs","zh":"(代) 他們的；它們的"},{"en":"themselves","zh":"(代) 他們自己；它們自己"},{"en":"all","zh":"(代) 全部；所有"},{"en":"another","zh":"(代) 另一個"},{"en":"any","zh":"(代) 任何"},{"en":"anyone","zh":"(代) 任何人"},{"en":"anything","zh":"(代) 任何事"},{"en":"both","zh":"(代) 兩者"},{"en":"each","zh":"(代) 每個"},{"en":"everyone","zh":"(代) 每個人"},{"en":"everything","zh":"(代) 每件事"},{"en":"many","zh":"(代) 許多（可數）"},{"en":"nobody","zh":"(代) 沒有人"},{"en":"nothing","zh":"(代) 沒有東西"},{"en":"part","zh":"(名) 部分"},{"en":"some","zh":"(代) 一些"},{"en":"someone","zh":"(代) 某人"},{"en":"something","zh":"(代) 某事"},{"en":"how","zh":"(疑問) 如何"},{"en":"what","zh":"(疑問) 什麼"},{"en":"which","zh":"(疑問) 哪一個"},{"en":"who","zh":"(疑問) 誰"},{"en":"whose","zh":"(疑問) 誰的"},{"en":"when","zh":"(疑問) 何時"},{"en":"where","zh":"(疑問) 在哪裡"},{"en":"whether","zh":"(連) 是否"},{"en":"while","zh":"(連) 當…時；然而"},{"en":"why","zh":"(疑問) 為什麼"},{"en":"about","zh":"(介) 關於；大約"},{"en":"above","zh":"(介) 在…上面"},{"en":"across","zh":"(介) 橫越"},{"en":"after","zh":"(介) 在…之後"},{"en":"against","zh":"(介) 反對；靠著"}]},{"name":"第 26 庫（1251-1300）","words":[{"en":"along","zh":"(介) 沿著"},{"en":"among","zh":"(介) 在…之中（三者以上）"},{"en":"at","zh":"(介) 在（地點、時間點）"},{"en":"before","zh":"(介) 在…之前"},{"en":"behind","zh":"(介) 在…後面"},{"en":"below","zh":"(介) 在…下面"},{"en":"beside","zh":"(介) 在…旁邊"},{"en":"between","zh":"(介) 在…之間（兩者）"},{"en":"beyond","zh":"(介) 超越；在…另一邊"},{"en":"by","zh":"(介) 藉由；在…旁邊"},{"en":"down","zh":"(介) 沿…而下"},{"en":"during","zh":"(介) 在…期間"},{"en":"except","zh":"(介) 除了…之外"},{"en":"for","zh":"(介) 為了；給；因為"},{"en":"from","zh":"(介) 從…；來自…"},{"en":"in","zh":"(介) 在…裡面（較大範圍）"},{"en":"in back of","zh":"(介) 在…後面"},{"en":"in front of","zh":"(介) 在…前面"},{"en":"inside","zh":"(介) 在…裡面"},{"en":"into","zh":"(介) 進入"},{"en":"like","zh":"(介) 像…"},{"en":"near","zh":"(介) 靠近"},{"en":"of","zh":"(介) …的；關於"},{"en":"off","zh":"(介) 離開；從…下來"},{"en":"on","zh":"(介) 在…上面（接觸）"},{"en":"out of","zh":"(介) 從…裡面出來"},{"en":"outside","zh":"(介) 在…外面"},{"en":"over","zh":"(介) 在…正上方；越過"},{"en":"next to","zh":"(介) 緊鄰；在…旁邊"},{"en":"since","zh":"(介) 自從…"},{"en":"than","zh":"(介) 比…"},{"en":"through","zh":"(介) 穿過；透過"},{"en":"to","zh":"(介) 到…；向…"},{"en":"toward","zh":"(介) 朝向…"},{"en":"under","zh":"(介) 在…下面"},{"en":"until","zh":"(介) 直到…"},{"en":"up","zh":"(介) 沿…而上"},{"en":"with","zh":"(介) 和…一起；用…"},{"en":"without","zh":"(介) 沒有…"},{"en":"and","zh":"(連) 和；並且"},{"en":"because","zh":"(連) 因為"},{"en":"besides","zh":"(副) 此外；而且"},{"en":"but","zh":"(連) 但是"},{"en":"however","zh":"(副) 然而"},{"en":"if","zh":"(連) 如果"},{"en":"or","zh":"(連) 或者"},{"en":"since","zh":"(連) 自從；既然"},{"en":"than","zh":"(連) 比"},{"en":"therefore","zh":"(副) 因此"},{"en":"though","zh":"(連) 雖然"}]},{"name":"第 27 庫（1301-1350）","words":[{"en":"accident","zh":"(名) 事故"},{"en":"action","zh":"(名) 行動"},{"en":"activity","zh":"(名) 活動"},{"en":"advertisement","zh":"(名) 廣告"},{"en":"advice","zh":"(名) 建議"},{"en":"age","zh":"(名) 年齡；時代"},{"en":"aim","zh":"(名) 目標"},{"en":"alarm","zh":"(名) 鬧鐘；警報"},{"en":"album","zh":"(名) 相冊；專輯"},{"en":"American","zh":"(名) 美國人"},{"en":"anger","zh":"(名) 憤怒"},{"en":"army","zh":"(名) 軍隊"},{"en":"Asian","zh":"(名) 亞洲人"},{"en":"attention","zh":"(名) 注意力"},{"en":"balloon","zh":"(名) 氣球"},{"en":"band","zh":"(名) 樂隊；帶子"},{"en":"base","zh":"(名) 基礎；基地"},{"en":"beauty","zh":"(名) 美麗"},{"en":"beginner","zh":"(名) 初學者"},{"en":"beginning","zh":"(名) 開始"},{"en":"bell","zh":"(名) 鈴鐺"},{"en":"birthday","zh":"(名) 生日"},{"en":"blank","zh":"(名) 空白"},{"en":"blood","zh":"(名) 血液"},{"en":"bomb","zh":"(名) 炸彈"},{"en":"bottom","zh":"(名) 底部"},{"en":"box","zh":"(名) 盒子"},{"en":"branch","zh":"(名) 樹枝；分支"},{"en":"bundle","zh":"(名) 捆；束"},{"en":"cable","zh":"(名) 電纜"},{"en":"cage","zh":"(名) 籠子"},{"en":"can","zh":"(名) 罐頭"},{"en":"captain","zh":"(名) 隊長；船長"},{"en":"case","zh":"(名) 案例；箱子"},{"en":"castle","zh":"(名) 城堡"},{"en":"cause","zh":"(名) 原因"},{"en":"cellphone","zh":"(名) 手機"},{"en":"center","zh":"(名) 中心"},{"en":"century","zh":"(名) 世紀"},{"en":"chance","zh":"(名) 機會"},{"en":"channel","zh":"(名) 頻道；海峽"},{"en":"character","zh":"(名) 角色；性格"},{"en":"chart","zh":"(名) 圖表"},{"en":"cheer","zh":"(名) 歡呼"},{"en":"childhood","zh":"(名) 童年"},{"en":"choice","zh":"(名) 選擇"},{"en":"club","zh":"(名) 俱樂部"},{"en":"coach","zh":"(名) 教練"},{"en":"command","zh":"(名) 命令"},{"en":"congratulation","zh":"(名) 祝賀"}]},{"name":"第 28 庫（1351-1400）","words":[{"en":"contract","zh":"(名) 合約"},{"en":"corner","zh":"(名) 角落"},{"en":"courage","zh":"(名) 勇氣"},{"en":"court","zh":"(名) 法庭；球場"},{"en":"crime","zh":"(名) 犯罪"},{"en":"crowd","zh":"(名) 人群"},{"en":"curve","zh":"(名) 曲線"},{"en":"damage","zh":"(名) 損害"},{"en":"danger","zh":"(名) 危險"},{"en":"debate","zh":"(名) 辯論"},{"en":"decision","zh":"(名) 決定"},{"en":"department","zh":"(名) 部門；系"},{"en":"desire","zh":"(名) 慾望"},{"en":"difference","zh":"(名) 差異"},{"en":"difficulty","zh":"(名) 困難"},{"en":"direction","zh":"(名) 方向"},{"en":"discussion","zh":"(名) 討論"},{"en":"dream","zh":"(名) 夢想"},{"en":"duty","zh":"(名) 責任"},{"en":"edge","zh":"(名) 邊緣"},{"en":"education","zh":"(名) 教育"},{"en":"effort","zh":"(名) 努力"},{"en":"e-mail","zh":"(名) 電子郵件"},{"en":"emotion","zh":"(名) 情緒"},{"en":"enemy","zh":"(名) 敵人"},{"en":"energy","zh":"(名) 能量"},{"en":"engine","zh":"(名) 引擎"},{"en":"entrance","zh":"(名) 入口"},{"en":"error","zh":"(名) 錯誤"},{"en":"eve","zh":"(名) 前夕"},{"en":"event","zh":"(名) 事件"},{"en":"excuse","zh":"(名) 藉口"},{"en":"exit","zh":"(名) 出口"},{"en":"experience","zh":"(名) 經驗"},{"en":"fact","zh":"(名) 事實"},{"en":"fault","zh":"(名) 過錯"},{"en":"fear","zh":"(名) 恐懼"},{"en":"fee","zh":"(名) 費用"},{"en":"feeling","zh":"(名) 感覺"},{"en":"file","zh":"(名) 檔案"},{"en":"fire","zh":"(名) 火"},{"en":"flag","zh":"(名) 旗幟"},{"en":"flight","zh":"(名) 飛行；航班"},{"en":"foreigner","zh":"(名) 外國人"},{"en":"flower","zh":"(名) 花"},{"en":"freedom","zh":"(名) 自由"},{"en":"friendship","zh":"(名) 友誼"},{"en":"fun","zh":"(名) 樂趣"},{"en":"garbage","zh":"(名) 垃圾"},{"en":"gas","zh":"(名) 瓦斯；汽油"}]},{"name":"第 29 庫（1401-1450）","words":[{"en":"gesture","zh":"(名) 手勢"},{"en":"ghost","zh":"(名) 鬼魂"},{"en":"gift","zh":"(名) 禮物"},{"en":"goal","zh":"(名) 目標"},{"en":"government","zh":"(名) 政府"},{"en":"grass","zh":"(名) 草"},{"en":"ground","zh":"(名) 地面"},{"en":"group","zh":"(名) 群組"},{"en":"gun","zh":"(名) 槍"},{"en":"habit","zh":"(名) 習慣"},{"en":"haircut","zh":"(名) 理髮"},{"en":"heat","zh":"(名) 熱"},{"en":"honesty","zh":"(名) 誠實"},{"en":"honey","zh":"(名) 蜂蜜；親愛的"},{"en":"human","zh":"(名) 人類"},{"en":"humor","zh":"(名) 幽默"},{"en":"hunger","zh":"(名) 飢餓"},{"en":"idea","zh":"(名) 主意"},{"en":"importance","zh":"(名) 重要性"},{"en":"income","zh":"(名) 收入"},{"en":"influence","zh":"(名) 影響"},{"en":"information","zh":"(名) 資訊"},{"en":"interest","zh":"(名) 興趣"},{"en":"Internet","zh":"(名) 網際網路"},{"en":"interview","zh":"(名) 面試；訪談"},{"en":"invitation","zh":"(名) 邀請"},{"en":"item","zh":"(名) 項目"},{"en":"Japanese","zh":"(名) 日本人"},{"en":"joke","zh":"(名) 笑話"},{"en":"joy","zh":"(名) 歡樂"},{"en":"kind","zh":"(名) 種類"},{"en":"kingdom","zh":"(名) 王國"},{"en":"Korean","zh":"(名) 韓國人"},{"en":"lack","zh":"(名) 缺乏"},{"en":"leader","zh":"(名) 領袖"},{"en":"leaf","zh":"(名) 葉子"},{"en":"level","zh":"(名) 水平"},{"en":"lid","zh":"(名) 蓋子"},{"en":"link","zh":"(名) 連結"},{"en":"locker","zh":"(名) 鎖櫃"},{"en":"mail","zh":"(名) 郵件"},{"en":"manner","zh":"(名) 禮貌；方式"},{"en":"mass","zh":"(名) 團；大量"},{"en":"matter","zh":"(名) 事情"},{"en":"meeting","zh":"(名) 會議"},{"en":"member","zh":"(名) 成員"},{"en":"message","zh":"(名) 訊息"},{"en":"metal","zh":"(名) 金屬"},{"en":"method","zh":"(名) 方法"},{"en":"metro","zh":"(名) 地鐵"}]},{"name":"第 30 庫（1451-1500）","words":[{"en":"mind","zh":"(名) 心智"},{"en":"mistake","zh":"(名) 錯誤"},{"en":"motion","zh":"(名) 動作"},{"en":"movement","zh":"(名) 運動"},{"en":"mud","zh":"(名) 泥巴"},{"en":"nest","zh":"(名) 鳥巢"},{"en":"news","zh":"(名) 新聞"},{"en":"newspaper","zh":"(名) 報紙"},{"en":"noise","zh":"(名) 噪音"},{"en":"note","zh":"(名) 筆記；音符"},{"en":"operation","zh":"(名) 操作；手術"},{"en":"opinion","zh":"(名) 意見"},{"en":"order","zh":"(名) 命令；訂單"},{"en":"party","zh":"(名) 派對；政黨"},{"en":"pattern","zh":"(名) 模式"},{"en":"peace","zh":"(名) 和平"},{"en":"period","zh":"(名) 時期"},{"en":"photo","zh":"(名) 照片"},{"en":"pile","zh":"(名) 堆"},{"en":"pin","zh":"(名) 大頭針"},{"en":"pipe","zh":"(名) 管子"},{"en":"planet","zh":"(名) 行星"},{"en":"player","zh":"(名) 玩家；球員"},{"en":"poison","zh":"(名) 毒藥"},{"en":"pollution","zh":"(名) 污染"},{"en":"population","zh":"(名) 人口"},{"en":"powder","zh":"(名) 粉末"},{"en":"power","zh":"(名) 力量；電力"},{"en":"pressure","zh":"(名) 壓力"},{"en":"prize","zh":"(名) 獎品"},{"en":"production","zh":"(名) 生產"},{"en":"program","zh":"(名) 節目；程式"},{"en":"progress","zh":"(名) 進步"},{"en":"project","zh":"(名) 專案"},{"en":"purpose","zh":"(名) 目的"},{"en":"reason","zh":"(名) 理由"},{"en":"report","zh":"(名) 報告"},{"en":"result","zh":"(名) 結果"},{"en":"robot","zh":"(名) 機器人"},{"en":"rock","zh":"(名) 岩石"},{"en":"role","zh":"(名) 角色"},{"en":"root","zh":"(名) 根"},{"en":"rope","zh":"(名) 繩子"},{"en":"rose","zh":"(名) 玫瑰"},{"en":"rule","zh":"(名) 規則"},{"en":"safety","zh":"(名) 安全"},{"en":"sale","zh":"(名) 拍賣；銷售"},{"en":"sample","zh":"(名) 樣品"},{"en":"sand","zh":"(名) 沙子"},{"en":"scene","zh":"(名) 場景"}]},{"name":"第 31 庫（1501-1550）","words":[{"en":"scenery","zh":"(名) 風景"},{"en":"screen","zh":"(名) 螢幕"},{"en":"secret","zh":"(名) 秘密"},{"en":"seat","zh":"(名) 座位"},{"en":"section","zh":"(名) 部分"},{"en":"seed","zh":"(名) 種子"},{"en":"sense","zh":"(名) 感覺；理智"},{"en":"sentence","zh":"(名) 句子"},{"en":"service","zh":"(名) 服務"},{"en":"set","zh":"(名) 一套"},{"en":"shore","zh":"(名) 岸"},{"en":"side","zh":"(名) 邊；側"},{"en":"sight","zh":"(名) 景象"},{"en":"silence","zh":"(名) 寂靜"},{"en":"skill","zh":"(名) 技能"},{"en":"smile","zh":"(名) 微笑"},{"en":"society","zh":"(名) 社會"},{"en":"soul","zh":"(名) 靈魂"},{"en":"space","zh":"(名) 空間"},{"en":"speech","zh":"(名) 演講"},{"en":"speed","zh":"(名) 速度"},{"en":"spirit","zh":"(名) 精神"},{"en":"state","zh":"(名) 狀態；州"},{"en":"steam","zh":"(名) 蒸汽"},{"en":"step","zh":"(名) 步驟；腳步"},{"en":"stone","zh":"(名) 石頭"},{"en":"story","zh":"(名) 故事"},{"en":"string","zh":"(名) 細繩"},{"en":"style","zh":"(名) 風格"},{"en":"subject","zh":"(名) 主題；科目"},{"en":"success","zh":"(名) 成功"},{"en":"swing","zh":"(名) 鞦韆；搖擺"},{"en":"symbol","zh":"(名) 符號"},{"en":"system","zh":"(名) 系統"},{"en":"Taiwanese","zh":"(名) 台灣人"},{"en":"talent","zh":"(名) 天賦"},{"en":"tear","zh":"(名) 眼淚"},{"en":"term","zh":"(名) 學期"},{"en":"thief","zh":"(名) 小偷"},{"en":"thing","zh":"(名) 東西"},{"en":"thought","zh":"(名) 想法"},{"en":"ticket","zh":"(名) 票"},{"en":"tip","zh":"(名) 小費；提示"},{"en":"title","zh":"(名) 標題"},{"en":"tool","zh":"(名) 工具"},{"en":"topic","zh":"(名) 話題"},{"en":"tower","zh":"(名) 塔"},{"en":"trade","zh":"(名) 貿易"},{"en":"tradition","zh":"(名) 傳統"},{"en":"trash","zh":"(名) 垃圾"}]},{"name":"第 32 庫（1551-1600）","words":[{"en":"treasure","zh":"(名) 寶藏"},{"en":"treat","zh":"(名) 款待"},{"en":"tree","zh":"(名) 樹"},{"en":"trick","zh":"(名) 詭計"},{"en":"trouble","zh":"(名) 麻煩"},{"en":"truth","zh":"(名) 真相"},{"en":"tunnel","zh":"(名) 隧道"},{"en":"universe","zh":"(名) 宇宙"},{"en":"value","zh":"(名) 價值"},{"en":"victory","zh":"(名) 勝利"},{"en":"voice","zh":"(名) 聲音"},{"en":"war","zh":"(名) 戰爭"},{"en":"way","zh":"(名) 方式；道路"},{"en":"wedding","zh":"(名) 婚禮"},{"en":"wood","zh":"(名) 木材"},{"en":"word","zh":"(名) 字詞"},{"en":"memory","zh":"(名) 記憶"},{"en":"net","zh":"(名) 網"},{"en":"principle","zh":"(名) 原則"},{"en":"feel","zh":"(動) 感覺"},{"en":"hear","zh":"(動) 聽見"},{"en":"listen","zh":"(動) 聆聽"},{"en":"look","zh":"(動) 看"},{"en":"see","zh":"(動) 看見"},{"en":"smell","zh":"(動) 聞"},{"en":"sound","zh":"(動) 聽起來"},{"en":"taste","zh":"(動) 嘗起來"},{"en":"watch","zh":"(動) 觀看"},{"en":"check","zh":"(動) 檢查"},{"en":"complete","zh":"(動) 完成"},{"en":"end","zh":"(動) 結束"},{"en":"finish","zh":"(動) 完成"},{"en":"succeed","zh":"(動) 成功"},{"en":"survive","zh":"(動) 生存"},{"en":"affect","zh":"(動) 影響"},{"en":"believe","zh":"(動) 相信"},{"en":"blame","zh":"(動) 責備"},{"en":"bother","zh":"(動) 打擾"},{"en":"confuse","zh":"(動) 混淆"},{"en":"consider","zh":"(動) 考慮"},{"en":"develop","zh":"(動) 發展"},{"en":"divide","zh":"(動) 分割"},{"en":"doubt","zh":"(動) 懷疑"},{"en":"ease","zh":"(動) 緩和"},{"en":"embarrass","zh":"(動) 使尷尬"},{"en":"forgive","zh":"(動) 原諒"},{"en":"forget","zh":"(動) 忘記"},{"en":"frighten","zh":"(動) 使害怕"},{"en":"gather","zh":"(動) 聚集"},{"en":"guess","zh":"(動) 猜測"}]},{"name":"第 33 庫（1601-1650）","words":[{"en":"hate","zh":"(動) 討厭"},{"en":"hope","zh":"(動) 希望"},{"en":"imagine","zh":"(動) 想像"},{"en":"inspire","zh":"(動) 激勵"},{"en":"know","zh":"(動) 知道"},{"en":"like","zh":"(動) 喜歡"},{"en":"love","zh":"(動) 愛"},{"en":"mind","zh":"(動) 介意"},{"en":"need","zh":"(動) 需要"},{"en":"notice","zh":"(動) 注意到"},{"en":"realize","zh":"(動) 意識到"},{"en":"regret","zh":"(動) 後悔"},{"en":"remember","zh":"(動) 記得"},{"en":"remind","zh":"(動) 提醒"},{"en":"surprise","zh":"(動) 使驚訝"},{"en":"think","zh":"(動) 思考"},{"en":"want","zh":"(動) 想要"},{"en":"wish","zh":"(動) 希望"},{"en":"worry","zh":"(動) 擔心"},{"en":"bless","zh":"(動) 祝福"},{"en":"act","zh":"(動) 表演；行動"},{"en":"bathe","zh":"(動) 洗澡"},{"en":"beat","zh":"(動) 打擊"},{"en":"blow","zh":"(動) 吹"},{"en":"bow","zh":"(動) 鞠躬"},{"en":"break","zh":"(動) 打破"},{"en":"bring","zh":"(動) 帶來"},{"en":"brush","zh":"(動) 刷"},{"en":"carry","zh":"(動) 攜帶"},{"en":"catch","zh":"(動) 抓住"},{"en":"chase","zh":"(動) 追逐"},{"en":"cheat","zh":"(動) 欺騙"},{"en":"choose","zh":"(動) 選擇"},{"en":"clap","zh":"(動) 拍手"},{"en":"close","zh":"(動) 關閉"},{"en":"come","zh":"(動) 來"},{"en":"control","zh":"(動) 控制"},{"en":"collect","zh":"(動) 收集"},{"en":"comment","zh":"(動) 評論"},{"en":"correct","zh":"(動) 改正"},{"en":"copy","zh":"(動) 複製"},{"en":"count","zh":"(動) 數數"},{"en":"cover","zh":"(動) 覆蓋"},{"en":"cry","zh":"(動) 哭"},{"en":"cut","zh":"(動) 切割"},{"en":"dial","zh":"(動) 撥號"},{"en":"dig","zh":"(動) 挖掘"},{"en":"define","zh":"(動) 定義"},{"en":"deliver","zh":"(動) 遞送"},{"en":"drop","zh":"(動) 掉落"}]},{"name":"第 34 庫（1651-1700）","words":[{"en":"elect","zh":"(動) 選舉"},{"en":"enter","zh":"(動) 進入"},{"en":"exist","zh":"(動) 存在"},{"en":"feed","zh":"(動) 餵食"},{"en":"fight","zh":"(動) 打架"},{"en":"follow","zh":"(動) 跟隨"},{"en":"fry","zh":"(動) 油炸"},{"en":"go","zh":"(動) 去"},{"en":"greet","zh":"(動) 問候"},{"en":"grow","zh":"(動) 成長"},{"en":"guide","zh":"(動) 引導"},{"en":"hang","zh":"(動) 懸掛"},{"en":"help","zh":"(動) 幫助"},{"en":"hit","zh":"(動) 擊打"},{"en":"hold","zh":"(動) 握住"},{"en":"hop","zh":"(動) 單腳跳"},{"en":"hunt","zh":"(動) 狩獵"},{"en":"hurry","zh":"(動) 匆忙"},{"en":"jump","zh":"(動) 跳躍"},{"en":"kick","zh":"(動) 踢"},{"en":"knock","zh":"(動) 敲"},{"en":"kill","zh":"(動) 殺死"},{"en":"kiss","zh":"(動) 親吻"},{"en":"laugh","zh":"(動) 大笑"},{"en":"lay","zh":"(動) 放置（產卵）"},{"en":"leave","zh":"(動) 離開"},{"en":"lick","zh":"(動) 舔"},{"en":"lift","zh":"(動) 舉起"},{"en":"list","zh":"(動) 列出"},{"en":"lock","zh":"(動) 鎖上"},{"en":"make","zh":"(動) 製作"},{"en":"meet","zh":"(動) 遇見"},{"en":"miss","zh":"(動) 想念；未擊中"},{"en":"mix","zh":"(動) 混合"},{"en":"move","zh":"(動) 移動"},{"en":"nod","zh":"(動) 點頭"},{"en":"offer","zh":"(動) 提供"},{"en":"open","zh":"(動) 打開"},{"en":"pack","zh":"(動) 打包"},{"en":"park","zh":"(動) 停車"},{"en":"paste","zh":"(動) 貼上"},{"en":"pause","zh":"(動) 暫停"},{"en":"pick","zh":"(動) 撿起；選擇"},{"en":"plant","zh":"(動) 種植"},{"en":"print","zh":"(動) 列印"},{"en":"pull","zh":"(動) 拉"},{"en":"produce","zh":"(動) 生產"},{"en":"protect","zh":"(動) 保護"},{"en":"push","zh":"(動) 推"},{"en":"put","zh":"(動) 放"}]},{"name":"第 35 庫（1701-1750）","words":[{"en":"recycle","zh":"(動) 回收"},{"en":"revise","zh":"(動) 修改"},{"en":"rise","zh":"(動) 上升"},{"en":"roll","zh":"(動) 滾動"},{"en":"rub","zh":"(動) 摩擦"},{"en":"run","zh":"(動) 跑"},{"en":"rob","zh":"(動) 搶劫"},{"en":"rest","zh":"(動) 休息"},{"en":"shake","zh":"(動) 搖動"},{"en":"shoot","zh":"(動) 射擊"},{"en":"shout","zh":"(動) 喊叫"},{"en":"shut","zh":"(動) 關閉"},{"en":"smoke","zh":"(動) 抽煙"},{"en":"sign","zh":"(動) 簽名"},{"en":"stand","zh":"(動) 站立"},{"en":"steal","zh":"(動) 偷竊"},{"en":"strike","zh":"(動) 打擊；罷工"},{"en":"take","zh":"(動) 拿；帶"},{"en":"tell","zh":"(動) 告訴"},{"en":"throw","zh":"(動) 丟擲"},{"en":"touch","zh":"(動) 觸摸"},{"en":"type","zh":"(動) 打字"},{"en":"use","zh":"(動) 使用"},{"en":"vote","zh":"(動) 投票"},{"en":"walk","zh":"(動) 走路"},{"en":"wave","zh":"(動) 揮手"},{"en":"hug","zh":"(動) 擁抱"},{"en":"yell","zh":"(動) 大叫"},{"en":"mop","zh":"(動) 用拖把拖地"},{"en":"accept","zh":"(動) 接受"},{"en":"add","zh":"(動) 增加"},{"en":"admire","zh":"(動) 欽佩"},{"en":"advise","zh":"(動) 建議"},{"en":"agree","zh":"(動) 同意"},{"en":"allow","zh":"(動) 允許"},{"en":"apologize","zh":"(動) 道歉"},{"en":"appear","zh":"(動) 出現"},{"en":"appreciate","zh":"(動) 欣賞；感謝"},{"en":"argue","zh":"(動) 爭論"},{"en":"arrange","zh":"(動) 安排"},{"en":"assume","zh":"(動) 假設"},{"en":"attack","zh":"(動) 攻擊"},{"en":"avoid","zh":"(動) 避免"},{"en":"become","zh":"(動) 變成"},{"en":"begin","zh":"(動) 開始"},{"en":"belong","zh":"(動) 屬於"},{"en":"broadcast","zh":"(動) 廣播"},{"en":"burst","zh":"(動) 爆發"},{"en":"call","zh":"(動) 打電話；呼叫"},{"en":"calm","zh":"(動) 使冷靜"}]},{"name":"第 36 庫（1751-1800）","words":[{"en":"cancel","zh":"(動) 取消"},{"en":"care","zh":"(動) 關心"},{"en":"certain","zh":"(形) 確定的"},{"en":"check","zh":"(動) 檢查"},{"en":"compare","zh":"(動) 比較"},{"en":"complain","zh":"(動) 抱怨"},{"en":"concern","zh":"(動) 關心；涉及"},{"en":"continue","zh":"(動) 繼續"},{"en":"create","zh":"(動) 創造"},{"en":"date","zh":"(動) 約會"},{"en":"deal","zh":"(動) 處理"},{"en":"decide","zh":"(動) 決定"},{"en":"decrease","zh":"(動) 減少"},{"en":"depend","zh":"(動) 依賴"},{"en":"describe","zh":"(動) 描述"},{"en":"detect","zh":"(動) 偵測"},{"en":"die","zh":"(動) 死亡"},{"en":"direct","zh":"(動) 指導"},{"en":"disappear","zh":"(動) 消失"},{"en":"discover","zh":"(動) 發現"},{"en":"discuss","zh":"(動) 討論"},{"en":"download","zh":"(動) 下載"},{"en":"emphasize","zh":"(動) 強調"},{"en":"enjoy","zh":"(動) 享受"},{"en":"envy","zh":"(動) 嫉妒"},{"en":"excite","zh":"(動) 使興奮"},{"en":"expect","zh":"(動) 預期"},{"en":"explain","zh":"(動) 解釋"},{"en":"express","zh":"(動) 表達"},{"en":"fall","zh":"(動) 掉落"},{"en":"fill","zh":"(動) 填滿"},{"en":"find","zh":"(動) 找到"},{"en":"fit","zh":"(動) 適合"},{"en":"focus","zh":"(動) 聚焦"},{"en":"form","zh":"(動) 形成"},{"en":"get","zh":"(動) 得到"},{"en":"give","zh":"(動) 給予"},{"en":"handle","zh":"(動) 處理"},{"en":"happen","zh":"(動) 發生"},{"en":"hide","zh":"(動) 隱藏"},{"en":"hurt","zh":"(動) 傷害"},{"en":"improve","zh":"(動) 改善"},{"en":"include","zh":"(動) 包含"},{"en":"ignore","zh":"(動) 忽略"},{"en":"increase","zh":"(動) 增加"},{"en":"insist","zh":"(動) 堅持"},{"en":"interrupt","zh":"(動) 打斷"},{"en":"introduce","zh":"(動) 介紹"},{"en":"invent","zh":"(動) 發明"},{"en":"invite","zh":"(動) 邀請"}]},{"name":"第 37 庫（1801-1850）","words":[{"en":"join","zh":"(動) 加入"},{"en":"judge","zh":"(動) 判斷"},{"en":"keep","zh":"(動) 保持"},{"en":"lead","zh":"(動) 領導"},{"en":"let","zh":"(動) 讓"},{"en":"lie","zh":"(動) 說謊；躺"},{"en":"limit","zh":"(動) 限制"},{"en":"list","zh":"(動) 列出"},{"en":"match","zh":"(動) 匹配"},{"en":"mean","zh":"(動) 意思是"},{"en":"notice","zh":"(動) 注意到"},{"en":"obey","zh":"(動) 服從"},{"en":"omit","zh":"(動) 省略"},{"en":"own","zh":"(動) 擁有"},{"en":"plan","zh":"(動) 計劃"},{"en":"pollute","zh":"(動) 污染"},{"en":"praise","zh":"(動) 讚美"},{"en":"pray","zh":"(動) 祈禱"},{"en":"prepare","zh":"(動) 準備"},{"en":"promise","zh":"(動) 承諾"},{"en":"provide","zh":"(動) 提供"},{"en":"quit","zh":"(動) 退出"},{"en":"raise","zh":"(動) 提高；撫養"},{"en":"reach","zh":"(動) 到達"},{"en":"receive","zh":"(動) 接收"},{"en":"refuse","zh":"(動) 拒絕"},{"en":"reject","zh":"(動) 拒絕"},{"en":"rent","zh":"(動) 租用"},{"en":"respect","zh":"(動) 尊重"},{"en":"return","zh":"(動) 歸還"},{"en":"ruin","zh":"(動) 毀滅"},{"en":"solve","zh":"(動) 解決"},{"en":"satisfy","zh":"(動) 滿足"},{"en":"save","zh":"(動) 拯救；儲存"},{"en":"search","zh":"(動) 搜尋"},{"en":"seem","zh":"(動) 似乎"},{"en":"select","zh":"(動) 選擇"},{"en":"sell","zh":"(動) 賣"},{"en":"send","zh":"(動) 傳送"},{"en":"serve","zh":"(動) 服務"},{"en":"share","zh":"(動) 分享"},{"en":"show","zh":"(動) 展示"},{"en":"sleep","zh":"(動) 睡覺"},{"en":"start","zh":"(動) 開始"},{"en":"stay","zh":"(動) 停留"},{"en":"stop","zh":"(動) 停止"},{"en":"suggest","zh":"(動) 建議"},{"en":"support","zh":"(動) 支持"},{"en":"thank","zh":"(動) 感謝"},{"en":"treat","zh":"(動) 對待"}]},{"name":"第 38 庫（1851-1900）","words":[{"en":"trust","zh":"(動) 信任"},{"en":"try","zh":"(動) 嘗試"},{"en":"upload","zh":"(動) 上傳"},{"en":"visit","zh":"(動) 拜訪"},{"en":"wait","zh":"(動) 等待"},{"en":"wake","zh":"(動) 醒來"},{"en":"waste","zh":"(動) 浪費"},{"en":"welcome","zh":"(動) 歡迎"},{"en":"able","zh":"(形) 能夠的"},{"en":"absent","zh":"(形) 缺席的"},{"en":"afraid","zh":"(形) 害怕的"},{"en":"alike","zh":"(形) 相似的"},{"en":"alive","zh":"(形) 活著的"},{"en":"ancient","zh":"(形) 古代的"},{"en":"asleep","zh":"(形) 睡著的"},{"en":"available","zh":"(形) 可用的；有空的"},{"en":"basic","zh":"(形) 基本的"},{"en":"bright","zh":"(形) 明亮的；聰明的"},{"en":"broad","zh":"(形) 寬廣的"},{"en":"classical","zh":"(形) 古典的"},{"en":"colorful","zh":"(形) 多彩的"},{"en":"common","zh":"(形) 普通的；常見的"},{"en":"complete","zh":"(形) 完整的"},{"en":"convenient","zh":"(形) 方便的"},{"en":"correct","zh":"(形) 正確的"},{"en":"crowded","zh":"(形) 擁擠的"},{"en":"dangerous","zh":"(形) 危險的"},{"en":"dark","zh":"(形) 黑暗的"},{"en":"dead","zh":"(形) 死的"},{"en":"dear","zh":"(形) 親愛的；昂貴的"},{"en":"different","zh":"(形) 不同的"},{"en":"difficult","zh":"(形) 困難的"},{"en":"dirty","zh":"(形) 骯髒的"},{"en":"double","zh":"(形) 雙倍的"},{"en":"easy","zh":"(形) 容易的"},{"en":"electric","zh":"(形) 電的"},{"en":"enough","zh":"(形) 足夠的"},{"en":"equal","zh":"(形) 平等的"},{"en":"excellent","zh":"(形) 優秀的"},{"en":"fantastic","zh":"(形) 極好的"},{"en":"fair","zh":"(形) 公平的"},{"en":"fashionable","zh":"(形) 時尚的"},{"en":"favorite","zh":"(形) 最喜愛的"},{"en":"foreign","zh":"(形) 外國的"},{"en":"formal","zh":"(形) 正式的"},{"en":"former","zh":"(形) 前任的；以前的"},{"en":"free","zh":"(形) 免費的；自由的"},{"en":"fresh","zh":"(形) 新鮮的"},{"en":"glad","zh":"(形) 高興的"},{"en":"hard","zh":"(形) 硬的；困難的"}]},{"name":"第 39 庫（1901-1950）","words":[{"en":"helpful","zh":"(形) 有幫助的"},{"en":"homesick","zh":"(形) 想家的"},{"en":"horrible","zh":"(形) 可怕的"},{"en":"important","zh":"(形) 重要的"},{"en":"impossible","zh":"(形) 不可能的"},{"en":"independent","zh":"(形) 獨立的"},{"en":"instant","zh":"(形) 立即的"},{"en":"interesting","zh":"(形) 有趣的"},{"en":"latest","zh":"(形) 最新的"},{"en":"loud","zh":"(形) 大聲的"},{"en":"lucky","zh":"(形) 幸運的"},{"en":"magic","zh":"(形) 魔法的"},{"en":"major","zh":"(形) 主要的"},{"en":"marvelous","zh":"(形) 不可思議的；極好的"},{"en":"minor","zh":"(形) 次要的；較小的"},{"en":"modern","zh":"(形) 現代的"},{"en":"national","zh":"(形) 國家的"},{"en":"necessary","zh":"(形) 必要的"},{"en":"negative","zh":"(形) 負面的"},{"en":"noisy","zh":"(形) 吵鬧的"},{"en":"ordinary","zh":"(形) 普通的"},{"en":"overseas","zh":"(形) 海外的"},{"en":"peaceful","zh":"(形) 和平的"},{"en":"perfect","zh":"(形) 完美的"},{"en":"personal","zh":"(形) 個人的"},{"en":"popular","zh":"(形) 受歡迎的"},{"en":"positive","zh":"(形) 正面的；陽性的"},{"en":"possible","zh":"(形) 可能的"},{"en":"precious","zh":"(形) 珍貴的"},{"en":"present","zh":"(形) 現在的；出席的"},{"en":"private","zh":"(形) 私人的"},{"en":"public","zh":"(形) 公眾的；公共的"},{"en":"quiet","zh":"(形) 安靜的"},{"en":"rare","zh":"(形) 稀有的"},{"en":"ready","zh":"(形) 準備好的"},{"en":"real","zh":"(形) 真實的"},{"en":"regular","zh":"(形) 規律的；定期的"},{"en":"responsible","zh":"(形) 負責的"},{"en":"right","zh":"(形) 正確的；右邊的"},{"en":"safe","zh":"(形) 安全的"},{"en":"same","zh":"(形) 相同的"},{"en":"scared","zh":"(形) 害怕的"},{"en":"secondary","zh":"(形) 次要的"},{"en":"serious","zh":"(形) 嚴肅的；嚴重的"},{"en":"sharp","zh":"(形) 鋒利的；尖銳的"},{"en":"silent","zh":"(形) 沉默的"},{"en":"similar","zh":"(形) 相似的"},{"en":"single","zh":"(形) 單一的；單身的"},{"en":"skillful","zh":"(形) 熟練的"},{"en":"sleepy","zh":"(形) 想睡的"}]},{"name":"第 40 庫（1951-2000）","words":[{"en":"sorry","zh":"(形) 抱歉的；難過的"},{"en":"special","zh":"(形) 特別的"},{"en":"strange","zh":"(形) 奇怪的"},{"en":"sudden","zh":"(形) 突然的"},{"en":"super","zh":"(形) 超級的"},{"en":"surprised","zh":"(形) 感到驚訝的"},{"en":"terrible","zh":"(形) 糟糕的；可怕的"},{"en":"terrific","zh":"(形) 極好的"},{"en":"thick","zh":"(形) 厚的"},{"en":"tidy","zh":"(形) 整潔的"},{"en":"traditional","zh":"(形) 傳統的"},{"en":"unique","zh":"(形) 獨特的"},{"en":"useful","zh":"(形) 有用的"},{"en":"valuable","zh":"(形) 有價值的"},{"en":"social","zh":"(形) 社會的；社交的"},{"en":"wild","zh":"(形) 野生的；狂野的"},{"en":"wonderful","zh":"(形) 美妙的"},{"en":"wrong","zh":"(形) 錯誤的"},{"en":"always","zh":"(副) 總是"},{"en":"ever","zh":"(副) 曾經"},{"en":"never","zh":"(副) 從不"},{"en":"often","zh":"(副) 經常"},{"en":"seldom","zh":"(副) 很少"},{"en":"sometimes","zh":"(副) 有時候"},{"en":"usually","zh":"(副) 通常"},{"en":"actually","zh":"(副) 實際上"},{"en":"again","zh":"(副) 再次"},{"en":"away","zh":"(副) 離開"},{"en":"almost","zh":"(副) 幾乎"},{"en":"especially","zh":"(副) 尤其"},{"en":"even","zh":"(副) 甚至"},{"en":"finally","zh":"(副) 最後"},{"en":"hardly","zh":"(副) 幾乎不"},{"en":"least","zh":"(副) 最少"},{"en":"really","zh":"(副) 真地"},{"en":"so","zh":"(副) 如此；這麼"},{"en":"still","zh":"(副) 仍然"},{"en":"then","zh":"(副) 然後"},{"en":"together","zh":"(副) 一起"},{"en":"twice","zh":"(副) 兩次"},{"en":"very","zh":"(副) 非常"},{"en":"yet","zh":"(副) 尚未；但是"},{"en":"aloud","zh":"(副) 大聲地"},{"en":"abroad","zh":"(副) 在國外"},{"en":"ahead","zh":"(副) 在前面"},{"en":"everywhere","zh":"(副) 到處"},{"en":"anywhere","zh":"(副) 任何地方"},{"en":"somewhere","zh":"(副) 某個地方"},{"en":"either","zh":"(副/連) 也（用於否定句）"},{"en":"nor","zh":"(連) 也不"}]}]}};
+
+// ==================== 安全儲存層（相容 localStorage 與沙盒環境） ====================
+const _memStore = {};
+function safeGetItem(key) {
+  try {
+    return window.safeGetItem(key);
+  } catch (e) {
+    return Object.prototype.hasOwnProperty.call(_memStore, key) ? _memStore[key] : null;
+  }
+}
+function safeSetItem(key, val) {
+  _memStore[key] = String(val);
+  try {
+    window.safeSetItem(key, String(val));
+  } catch (e) {}
+}
+function safeRemoveItem(key) {
+  delete _memStore[key];
+  try {
+    window.safeRemoveItem(key);
+  } catch (e) {}
+}
+
+// ==================== 系統常數與狀態 ====================
+const USERS_STORAGE_KEY = 'vocab_rpg_users_v3';
+const SESSION_STORAGE_KEY = 'vocab_rpg_session_v3';
+const PRESENCE_STORAGE_KEY = 'vocab_rpg_online_presence_v1';
+const NOTEBOOK_PREFIX = 'vocab_rpg_notebook_';
+const ADMIN_PASS = '8520';
+const ONLINE_TTL_MS = 25000; // 25秒內有心跳視為在線上
+
+const MONSTERS = [
+  { name: '史萊姆', emoji: '🟢', hp: 3 },
+  { name: '哥布林', emoji: '👺', hp: 3 },
+  { name: '石巨人', emoji: '🗿', hp: 3 },
+  { name: '暗黑騎士', emoji: '🦹', hp: 3 },
+  { name: '最終巨龍', emoji: '🐉', hp: 3 }
+];
+
+const BOTS = ['電腦勇者-疾風劍士', '電腦勇者-烈焰法師', '電腦勇者-星辰遊俠', '電腦勇者-聖光騎士', '電腦勇者-暗影刺客'];
+
+let authMode = 'login';
+let currentUser = null;
+let selectedGrade = 'grade1';
+let selectedBankIdx = 0;
+let selectedAnswerType = 'choice'; // 'choice' | 'typing'
+let heartbeatTimer = null;
+let presenceChannel = null;
+
+// Battle State
+let gameState = {
+  active: false,
+  mode: 'solo', // 'solo' | 'match'
+  answerType: 'choice', // 'choice' | 'typing'
+  isNotebookDrill: false,
+  words: [],
+  stageIdx: 0,
+  monsterHp: 3,
+  playerHp: 3,
+  score: 0,
+  combo: 0,
+  maxCombo: 0,
+  currentWord: null,
+  wrongWords: [],
+  timerId: null,
+  timeLimit: 10,
+  timeLeft: 10,
+  locked: false,
+  hintUsed: false,
+  rivalName: '',
+  rivalIsHuman: false,
+  rivalScore: 0,
+  rivalStage: 1,
+  rivalTimerId: null
+};
+
+// ==================== 初始化 ====================
+window.addEventListener('DOMContentLoaded', () => {
+  initBankSelectors();
+  initPresenceSystem();
+  restoreSession();
+});
+
+window.addEventListener('beforeunload', () => {
+  removePresence();
+});
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+// ==================== 線上玩家偵測系統（同網域/多分頁即時同步） ====================
+function initPresenceSystem() {
+  try {
+    if ('BroadcastChannel' in window) {
+      presenceChannel = new BroadcastChannel('vocab_rpg_presence_channel');
+      presenceChannel.onmessage = (ev) => {
+        if (ev.data && ev.data.type === 'ping') {
+          updatePresenceEntry(ev.data.name, ev.data.score);
+          refreshLobbyOnlineCount();
+        } else if (ev.data && ev.data.type === 'leave') {
+          removePresenceEntry(ev.data.name);
+          refreshLobbyOnlineCount();
+        }
+      };
+    }
+  } catch (e) {}
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === PRESENCE_STORAGE_KEY) {
+      refreshLobbyOnlineCount();
+    }
+  });
+
+  heartbeatTimer = setInterval(() => {
+    if (currentUser) {
+      sendPresenceHeartbeat();
+    }
+    refreshLobbyOnlineCount();
+  }, 5000);
+}
+
+function getOnlineMap() {
+  try {
+    const raw = safeGetItem(PRESENCE_STORAGE_KEY);
+    const map = raw ? JSON.parse(raw) : {};
+    const now = Date.now();
+    let changed = false;
+    for (const k of Object.keys(map)) {
+      if (now - map[k].lastSeen > ONLINE_TTL_MS) {
+        delete map[k];
+        changed = true;
+      }
+    }
+    if (changed) {
+      safeSetItem(PRESENCE_STORAGE_KEY, JSON.stringify(map));
+    }
+    return map;
+  } catch (e) {
+    return {};
+  }
+}
+
+function updatePresenceEntry(name, score) {
+  if (!name) return;
+  const map = getOnlineMap();
+  map[name] = { name, score: score || 0, lastSeen: Date.now() };
+  safeSetItem(PRESENCE_STORAGE_KEY, JSON.stringify(map));
+}
+
+function removePresenceEntry(name) {
+  if (!name) return;
+  const map = getOnlineMap();
+  if (map[name]) {
+    delete map[name];
+    safeSetItem(PRESENCE_STORAGE_KEY, JSON.stringify(map));
+  }
+}
+
+function sendPresenceHeartbeat() {
+  if (!currentUser) return;
+  updatePresenceEntry(currentUser.name, currentUser.score);
+  if (presenceChannel) {
+    try {
+      presenceChannel.postMessage({ type: 'ping', name: currentUser.name, score: currentUser.score });
+    } catch (e) {}
+  }
+}
+
+function removePresence() {
+  if (!currentUser) return;
+  const name = currentUser.name;
+  removePresenceEntry(name);
+  if (presenceChannel) {
+    try {
+      presenceChannel.postMessage({ type: 'leave', name });
+    } catch (e) {}
+  }
+}
+
+function getOtherOnlinePlayers() {
+  const map = getOnlineMap();
+  const myName = currentUser ? currentUser.name : '';
+  return Object.values(map).filter(p => p.name !== myName);
+}
+
+function refreshLobbyOnlineCount() {
+  const el = document.getElementById('lobbyOnlineStatus');
+  if (!el) return;
+  const others = getOtherOnlinePlayers();
+  if (others.length > 0) {
+    el.textContent = `目前有 ${others.length} 位玩家在線（優先配對真人）`;
+  } else {
+    el.textContent = `目前無其他玩家在線（將由電腦代為 PK）`;
+  }
+}
+
+// ==================== 帳號管理 ====================
+function getUsers() {
+  try {
+    const raw = safeGetItem(USERS_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveUsers(users) {
+  safeSetItem(USERS_STORAGE_KEY, JSON.stringify(users));
+}
+
+function switchAuthTab(mode) {
+  authMode = mode;
+  document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+  document.getElementById('authSubmitBtn').textContent = mode === 'login' ? '🚀 登入冒險' : '✨ 註冊並開始冒險';
+}
+
+function handleAuthSubmit() {
+  const name = document.getElementById('authName').value.trim();
+  const pin = document.getElementById('authPin').value.trim();
+
+  if (!name) {
+    showToast('請輸入勇者名稱！');
+    return;
+  }
+  if (!/^\d{4}$/.test(pin)) {
+    showToast('請輸入 4 位數純數字密碼！');
+    return;
+  }
+
+  const users = getUsers();
+  const existing = users.find(u => u.name.toLowerCase() === name.toLowerCase());
+
+  if (authMode === 'register') {
+    if (existing) {
+      showToast('此勇者名稱已被註冊，請換一個名稱或直接登入！');
+      return;
+    }
+    const newUser = {
+      name,
+      pin,
+      score: 0,
+      wins: 0,
+      maxCombo: 0,
+      updatedAt: new Date().toLocaleString()
+    };
+    users.push(newUser);
+    saveUsers(users);
+    loginSuccess(newUser);
+    showToast(`歡迎新勇者 ${name} 加入！`);
+  } else {
+    if (!existing) {
+      showToast('找不到此勇者名稱，請先切換至「新勇者註冊」！');
+      return;
+    }
+    if (existing.pin !== pin) {
+      showToast('4 位數密碼錯誤，請重新確認！');
+      return;
+    }
+    loginSuccess(existing);
+    showToast(`歡迎回來，${existing.name}！`);
+  }
+}
+
+function loginSuccess(user) {
+  currentUser = user;
+  safeSetItem(SESSION_STORAGE_KEY, user.name);
+  sendPresenceHeartbeat();
+  updateHeaderUser();
+  updateNotebookCounters();
+  refreshLobbyOnlineCount();
+  showScreen('screenLobby');
+}
+
+function restoreSession() {
+  const savedName = safeGetItem(SESSION_STORAGE_KEY);
+  if (!savedName) return;
+  const users = getUsers();
+  const found = users.find(u => u.name === savedName);
+  if (found) {
+    currentUser = found;
+    sendPresenceHeartbeat();
+    updateHeaderUser();
+    updateNotebookCounters();
+    refreshLobbyOnlineCount();
+    showScreen('screenLobby');
+  }
+}
+
+function updateHeaderUser() {
+  const badge = document.getElementById('headerUserBadge');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const nbBtn = document.getElementById('headerNotebookBtn');
+  if (currentUser) {
+    badge.style.display = 'flex';
+    logoutBtn.style.display = 'inline-flex';
+    nbBtn.style.display = 'inline-flex';
+    document.getElementById('headerUsername').textContent = currentUser.name;
+    document.getElementById('headerUserScore').textContent = `${currentUser.score} 分`;
+  } else {
+    badge.style.display = 'none';
+    logoutBtn.style.display = 'none';
+    nbBtn.style.display = 'none';
+  }
+}
+
+function logoutUser() {
+  stopAllTimers();
+  removePresence();
+  currentUser = null;
+  safeRemoveItem(SESSION_STORAGE_KEY);
+  updateHeaderUser();
+  document.getElementById('authPin').value = '';
+  showScreen('screenAuth');
+  showToast('已登出帳號');
+}
+
+// ==================== 錯題本儲存與管理 ====================
+function getNotebookKey() {
+  return currentUser ? NOTEBOOK_PREFIX + currentUser.name : NOTEBOOK_PREFIX + 'guest';
+}
+
+function getWrongNotebook() {
+  try {
+    const raw = safeGetItem(getNotebookKey());
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveWrongNotebook(list) {
+  safeSetItem(getNotebookKey(), JSON.stringify(list));
+  updateNotebookCounters();
+}
+
+function addWordToNotebook(wordObj) {
+  if (!wordObj || !currentUser) return;
+  const list = getWrongNotebook();
+  const idx = list.findIndex(item => item.en === wordObj.en);
+  if (idx !== -1) {
+    list[idx].wrongCount = (list[idx].wrongCount || 1) + 1;
+    list[idx].lastWrongAt = new Date().toLocaleDateString();
+  } else {
+    list.unshift({
+      en: wordObj.en,
+      zh: wordObj.zh,
+      wrongCount: 1,
+      lastWrongAt: new Date().toLocaleDateString()
+    });
+  }
+  saveWrongNotebook(list);
+}
+
+function updateNotebookCounters() {
+  const count = getWrongNotebook().length;
+  const hCount = document.getElementById('headerNotebookCount');
+  const lCount = document.getElementById('lobbyNotebookCount');
+  if (hCount) hCount.textContent = count;
+  if (lCount) lCount.textContent = count;
+}
+
+function openWrongNotebook() {
+  renderWrongNotebookModal();
+  openModal('modalWrongNotebook');
+}
+
+function renderWrongNotebookModal() {
+  const list = getWrongNotebook();
+  document.getElementById('notebookModalCount').textContent = `共 ${list.length} 題待複習`;
+  const container = document.getElementById('notebookListBody');
+
+  if (list.length === 0) {
+    container.innerHTML = `<div style="padding:24px; text-align:center; background:#f8fafc; border-radius:14px; color:var(--text-muted); font-weight:700;">🎉 太棒了！目前錯題本是空的，繼續保持！</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map((w, idx) => `
+    <div class="wrong-item">
+      <div>
+        <strong style="font-size:1.05rem; color:#881337;">${escapeHtml(w.en)}</strong>
+        <span style="color:#334155; margin-left:8px;">${escapeHtml(w.zh)}</span>
+        <span style="font-size:0.76rem; color:#9f1239; background:#ffe4e6; padding:2px 7px; border-radius:999px; margin-left:6px;">錯 ${w.wrongCount || 1} 次</span>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="speak-btn" onclick="speakText('${escapeAttr(w.en)}')">🔊 發音</button>
+        <button class="btn btn-outline btn-sm" onclick="removeNotebookWord(${idx})">✅ 已熟練移除</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function removeNotebookWord(idx) {
+  const list = getWrongNotebook();
+  list.splice(idx, 1);
+  saveWrongNotebook(list);
+  renderWrongNotebookModal();
+  showToast('已從錯題本移除！');
+}
+
+function clearUserWrongNotebook() {
+  const list = getWrongNotebook();
+  if (list.length === 0) {
+    showToast('錯題本已經是空的囉');
+    return;
+  }
+  if (!confirm(`確定要清空錯題本中的全部 ${list.length} 個單字嗎？`)) return;
+  saveWrongNotebook([]);
+  renderWrongNotebookModal();
+  showToast('已清空錯題本');
+}
+
+function startWrongNotebookDrill() {
+  const list = getWrongNotebook();
+  if (list.length === 0) {
+    showToast('目前錯題本沒有單字，先去闖關挑戰吧！');
+    return;
+  }
+  // If fewer than 4 words in choice mode, automatically supplement distractors from grade1 lesson 1
+  startGame('solo', true);
+}
+
+// ==================== 字庫與作答方式選擇器 ====================
+function initBankSelectors() {
+  selectGrade('grade1');
+  selectAnswerType('choice');
+}
+
+function selectGrade(gradeKey) {
+  selectedGrade = gradeKey;
+  document.querySelectorAll('.grade-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.grade === gradeKey);
+  });
+
+  const selectEl = document.getElementById('bankSelect');
+  const banks = WORD_BANKS[gradeKey].banks;
+  selectEl.innerHTML = banks.map((b, idx) =>
+    `<option value="${idx}">${b.name}（${b.words.length} 題）</option>`
+  ).join('');
+
+  selectedBankIdx = 0;
+  onBankChange();
+}
+
+function onBankChange() {
+  const selectEl = document.getElementById('bankSelect');
+  selectedBankIdx = parseInt(selectEl.value, 10) || 0;
+  const bank = WORD_BANKS[selectedGrade].banks[selectedBankIdx];
+  document.getElementById('bankWordCount').textContent = `目前選擇：${WORD_BANKS[selectedGrade].label} - ${bank.name}（共 ${bank.words.length} 題）`;
+  renderWordPreview();
+}
+
+function toggleWordPreview() {
+  const box = document.getElementById('wordPreviewBox');
+  box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+  if (box.style.display === 'flex') renderWordPreview();
+}
+
+function renderWordPreview() {
+  const box = document.getElementById('wordPreviewBox');
+  if (box.style.display === 'none') return;
+  const bank = WORD_BANKS[selectedGrade].banks[selectedBankIdx];
+  box.innerHTML = bank.words.map(w =>
+    `<span class="word-chip"><strong>${escapeHtml(w.en)}</strong> ${escapeHtml(w.zh)}</span>`
+  ).join('');
+}
+
+function selectAnswerType(type) {
+  selectedAnswerType = type;
+  document.getElementById('ansTypeChoice').classList.toggle('active', type === 'choice');
+  document.getElementById('ansTypeTyping').classList.toggle('active', type === 'typing');
+}
+
+// ==================== 遊戲核心邏輯 ====================
+function startGame(mode, isNotebookDrill = false) {
+  if (!currentUser) {
+    showScreen('screenAuth');
+    return;
+  }
+
+  let poolWords = [];
+  if (isNotebookDrill) {
+    poolWords = getWrongNotebook().map(w => ({ en: w.en, zh: w.zh }));
+    if (poolWords.length === 0) {
+      showToast('錯題本目前沒有單字！');
+      return;
+    }
+  } else {
+    const bank = WORD_BANKS[selectedGrade].banks[selectedBankIdx];
+    if (!bank || bank.words.length < 4) {
+      showToast('此字庫單字不足 4 個，無法開始！');
+      return;
+    }
+    poolWords = [...bank.words];
+  }
+
+  stopAllTimers();
+  sendPresenceHeartbeat();
+
+  // Online PK matching logic: prioritize online human players, fallback to Bot
+  let rivalName = '';
+  let rivalIsHuman = false;
+  if (mode === 'match') {
+    const onlineOthers = getOtherOnlinePlayers();
+    if (onlineOthers.length > 0) {
+      const picked = onlineOthers[Math.floor(Math.random() * onlineOthers.length)];
+      rivalName = picked.name;
+      rivalIsHuman = true;
+    } else {
+      rivalName = BOTS[Math.floor(Math.random() * BOTS.length)];
+      rivalIsHuman = false;
+    }
+  }
+
+  const timeLimit = selectedAnswerType === 'typing' ? 20 : 10;
+
+  gameState = {
+    active: true,
+    mode,
+    answerType: selectedAnswerType,
+    isNotebookDrill,
+    words: poolWords,
+    stageIdx: 0,
+    monsterHp: MONSTERS[0].hp,
+    playerHp: 3,
+    score: 0,
+    combo: 0,
+    maxCombo: 0,
+    currentWord: null,
+    wrongWords: [],
+    timerId: null,
+    timeLimit,
+    timeLeft: timeLimit,
+    locked: false,
+    hintUsed: false,
+    rivalName,
+    rivalIsHuman,
+    rivalScore: 0,
+    rivalStage: 1,
+    rivalTimerId: null
+  };
+
+  const rivalBar = document.getElementById('rivalBar');
+  if (mode === 'match') {
+    rivalBar.style.display = 'flex';
+    document.getElementById('rivalName').textContent = gameState.rivalName;
+    const tagEl = document.getElementById('rivalTypeBadge');
+    if (gameState.rivalIsHuman) {
+      tagEl.className = 'rival-tag player';
+      tagEl.textContent = '🟢 在線玩家';
+      showToast(`⚡ 配對成功！對手是在線玩家「${gameState.rivalName}」`);
+    } else {
+      tagEl.className = 'rival-tag bot';
+      tagEl.textContent = '🤖 電腦代打';
+      showToast(`目前無其他玩家在線，已配對「${gameState.rivalName}」進行 PK！`);
+    }
+    document.getElementById('rivalStage').textContent = '第 1 關';
+    document.getElementById('rivalScore').textContent = '0';
+    startRivalSimulation();
+  } else {
+    rivalBar.style.display = 'none';
+  }
+
+  showScreen('screenBattle');
+  updateBattleHUD();
+  nextQuestion();
+}
+
+function startRivalSimulation() {
+  gameState.rivalTimerId = setInterval(() => {
+    if (!gameState.active) return;
+    // Check if human rival updated their score in users storage
+    if (gameState.rivalIsHuman) {
+      const users = getUsers();
+      const rivalUser = users.find(u => u.name === gameState.rivalName);
+      if (rivalUser && rivalUser._liveBattleScore) {
+        gameState.rivalScore = rivalUser._liveBattleScore;
+      } else if (Math.random() < 0.7) {
+        gameState.rivalScore += 110 + Math.floor(Math.random() * 45);
+      }
+    } else {
+      if (Math.random() < 0.65) {
+        gameState.rivalScore += 100 + Math.floor(Math.random() * 40);
+      }
+    }
+    gameState.rivalStage = Math.min(5, 1 + Math.floor(gameState.rivalScore / 350));
+    document.getElementById('rivalScore').textContent = gameState.rivalScore;
+    document.getElementById('rivalStage').textContent = `第 ${gameState.rivalStage} 關`;
+  }, 3000);
+}
+
+function updateBattleHUD() {
+  const m = MONSTERS[gameState.stageIdx];
+  document.getElementById('stageLabel').textContent = `第 ${gameState.stageIdx + 1} / ${MONSTERS.length} 關`;
+  document.getElementById('playerHearts').textContent = '❤️'.repeat(Math.max(0, gameState.playerHp)) + '🖤'.repeat(Math.max(0, 3 - gameState.playerHp));
+  document.getElementById('battleScoreLabel').textContent = `本局積分：${gameState.score}`;
+
+  document.getElementById('monsterName').textContent = `${m.name} (LV.${gameState.stageIdx + 1})`;
+  document.getElementById('monsterAvatar').textContent = m.emoji;
+
+  const hpBar = document.getElementById('monsterHpBar');
+  let pips = '';
+  for (let i = 0; i < m.hp; i++) {
+    pips += `<div class="hp-pip ${i >= gameState.monsterHp ? 'lost' : ''}"></div>`;
+  }
+  hpBar.innerHTML = pips;
+
+  const comboBadge = document.getElementById('comboBadge');
+  if (gameState.combo >= 3) {
+    comboBadge.style.display = 'block';
+    comboBadge.textContent = `🔥 ${gameState.combo} Combo 爆擊！`;
+  } else {
+    comboBadge.style.display = 'none';
+  }
+}
+
+function nextQuestion() {
+  if (!gameState.active) return;
+  gameState.locked = false;
+  gameState.hintUsed = false;
+
+  const pool = gameState.words;
+  const correct = pool[Math.floor(Math.random() * pool.length)];
+  gameState.currentWord = correct;
+
+  document.getElementById('questionZh').textContent = correct.zh;
+
+  const optionsGrid = document.getElementById('optionsGrid');
+  const typingArea = document.getElementById('typingArea');
+
+  if (gameState.answerType === 'typing') {
+    document.getElementById('questionHint').textContent = `請輸入對應的英文單字（限時 ${gameState.timeLimit} 秒，按 Enter 送出）`;
+    optionsGrid.style.display = 'none';
+    typingArea.style.display = 'block';
+
+    const inputEl = document.getElementById('typingInput');
+    const fbEl = document.getElementById('typingFeedback');
+    inputEl.value = '';
+    inputEl.disabled = false;
+    fbEl.className = 'typing-feedback';
+    fbEl.textContent = '';
+
+    document.getElementById('typingHintText').textContent = buildWordMaskHint(correct.en, false);
+    setTimeout(() => inputEl.focus(), 50);
+  } else {
+    document.getElementById('questionHint').textContent = `請選出對應的英文單字（限時 ${gameState.timeLimit} 秒）`;
+    typingArea.style.display = 'none';
+    optionsGrid.style.display = 'grid';
+
+    // Build distractors (supplement from grade1 Lesson 1 if notebook has < 4 words)
+    let distractorSource = pool.filter(w => w.en !== correct.en);
+    if (distractorSource.length < 3) {
+      const fallback = WORD_BANKS.grade1.banks[0].words.filter(w => w.en !== correct.en && !distractorSource.some(d => d.en === w.en));
+      distractorSource = distractorSource.concat(fallback);
+    }
+    shuffleArray(distractorSource);
+    const distractors = distractorSource.slice(0, 3);
+    const options = shuffleArray([correct, ...distractors]);
+
+    optionsGrid.innerHTML = options.map(opt =>
+      `<button class="option-btn" onclick="handleChoiceAnswer(this, '${escapeAttr(opt.en)}')">${escapeHtml(opt.en)}</button>`
+    ).join('');
+  }
+
+  // NOTE: Do NOT auto-play pronunciation; user clicks button to play!
+  startQuestionTimer();
+}
+
+function buildWordMaskHint(enStr, revealFirst) {
+  const primary = enStr.split('/')[0].trim();
+  const parts = primary.split(' ');
+  const masked = parts.map((p, pIdx) => {
+    return p.split('').map((ch, cIdx) => {
+      if (!/[A-Za-z]/.test(ch)) return ch;
+      if (revealFirst && pIdx === 0 && cIdx === 0) return ch;
+      return '_';
+    }).join(' ');
+  }).join('   ');
+  return `拼字長度提示（${parts.length > 1 ? parts.length + ' 個字' : primary.length + ' 字母'}）：${masked}`;
+}
+
+function revealFirstLetter() {
+  if (!gameState.currentWord || gameState.locked) return;
+  gameState.hintUsed = true;
+  document.getElementById('typingHintText').textContent = buildWordMaskHint(gameState.currentWord.en, true);
+  document.getElementById('typingInput').focus();
+}
+
+function normalizeAnswer(str) {
+  return String(str)
+    .toLowerCase()
+    .replace(/[’']/g, "'")
+    .replace(/\.\.\.|…/g, ' ')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[.,?!]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isTypingMatch(userInput, targetEn) {
+  const userNorm = normalizeAnswer(userInput);
+  if (!userNorm) return false;
+
+  // Support slash variants like "man / men" -> accept "man", "men", or full string
+  const variants = targetEn.split('/').map(v => normalizeAnswer(v)).filter(Boolean);
+  variants.push(normalizeAnswer(targetEn));
+
+  return variants.includes(userNorm);
+}
+
+function submitTypingAnswer() {
+  if (gameState.locked || !gameState.active) return;
+  const inputEl = document.getElementById('typingInput');
+  const userVal = inputEl.value.trim();
+  if (!userVal) {
+    showToast('請先輸入英文單字！');
+    inputEl.focus();
+    return;
+  }
+
+  gameState.locked = true;
+  clearInterval(gameState.timerId);
+  inputEl.disabled = true;
+
+  const isCorrect = isTypingMatch(userVal, gameState.currentWord.en);
+  const fbEl = document.getElementById('typingFeedback');
+
+  if (isCorrect) {
+    fbEl.className = 'typing-feedback correct';
+    fbEl.textContent = `✅ 拼寫正確！答案：${gameState.currentWord.en}`;
+    processCorrectHit(true);
+  } else {
+    fbEl.className = 'typing-feedback wrong';
+    fbEl.textContent = `❌ 拼寫錯誤！你輸入「${userVal}」，正確答案為：${gameState.currentWord.en}`;
+    triggerPlayerDamage('拼寫錯誤！');
+  }
+}
+
+function startQuestionTimer() {
+  clearInterval(gameState.timerId);
+  gameState.timeLeft = gameState.timeLimit;
+  const fill = document.getElementById('timerFill');
+  fill.style.width = '100%';
+  fill.classList.remove('warning');
+
+  gameState.timerId = setInterval(() => {
+    if (!gameState.active || gameState.locked) return;
+    gameState.timeLeft = Math.max(0, gameState.timeLeft - 0.1);
+    const pct = (gameState.timeLeft / gameState.timeLimit) * 100;
+    fill.style.width = pct + '%';
+    if (gameState.timeLeft <= 3.5) {
+      fill.classList.add('warning');
+    }
+    if (gameState.timeLeft <= 0) {
+      clearInterval(gameState.timerId);
+      handleTimeout();
+    }
+  }, 100);
+}
+
+function handleChoiceAnswer(btnEl, chosenEn) {
+  if (gameState.locked || !gameState.active) return;
+  gameState.locked = true;
+  clearInterval(gameState.timerId);
+
+  const isCorrect = chosenEn === gameState.currentWord.en;
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => {
+    b.disabled = true;
+    if (b.textContent === gameState.currentWord.en) {
+      b.classList.add('correct');
+    }
+  });
+
+  if (isCorrect) {
+    processCorrectHit(false);
+  } else {
+    btnEl.classList.add('wrong');
+    triggerPlayerDamage('答錯了！');
+  }
+}
+
+function processCorrectHit(isTyping) {
+  gameState.combo += 1;
+  if (gameState.combo > gameState.maxCombo) {
+    gameState.maxCombo = gameState.combo;
+  }
+  const timeBonus = Math.round(gameState.timeLeft * 5);
+  const comboBonus = gameState.combo >= 3 ? gameState.combo * 15 : 0;
+  const typingMultiplier = isTyping ? (gameState.hintUsed ? 1.2 : 1.5) : 1;
+  const modeMultiplier = gameState.mode === 'match' ? 1.2 : 1;
+  const gained = Math.round((100 + timeBonus + comboBonus) * typingMultiplier * modeMultiplier);
+
+  gameState.score += gained;
+  gameState.monsterHp -= 1;
+
+  // Monster Hit Animation
+  const avatar = document.getElementById('monsterAvatar');
+  avatar.classList.remove('monster-hit');
+  void avatar.offsetWidth;
+  avatar.classList.add('monster-hit');
+
+  updateBattleHUD();
+
+  setTimeout(() => {
+    if (gameState.monsterHp <= 0) {
+      if (gameState.stageIdx + 1 >= MONSTERS.length) {
+        finishGame(true);
+      } else {
+        gameState.stageIdx += 1;
+        gameState.monsterHp = MONSTERS[gameState.stageIdx].hp;
+        showToast(`🎉 擊敗魔物！進入第 ${gameState.stageIdx + 1} 關！`);
+        updateBattleHUD();
+        nextQuestion();
+      }
+    } else {
+      nextQuestion();
+    }
+  }, isTyping ? 850 : 650);
+}
+
+function handleTimeout() {
+  if (gameState.locked || !gameState.active) return;
+  gameState.locked = true;
+
+  if (gameState.answerType === 'typing') {
+    const inputEl = document.getElementById('typingInput');
+    const fbEl = document.getElementById('typingFeedback');
+    inputEl.disabled = true;
+    fbEl.className = 'typing-feedback wrong';
+    fbEl.textContent = `⏰ 時間到！正確答案為：${gameState.currentWord.en}`;
+  } else {
+    const allBtns = document.querySelectorAll('.option-btn');
+    allBtns.forEach(b => {
+      b.disabled = true;
+      if (b.textContent === gameState.currentWord.en) {
+        b.classList.add('correct');
+      }
+    });
+  }
+
+  triggerPlayerDamage('⏰ 時間到！');
+}
+
+function triggerPlayerDamage(reason) {
+  gameState.combo = 0;
+  gameState.playerHp -= 1;
+  recordWrongWord(gameState.currentWord);
+
+  const card = document.getElementById('battleCard');
+  card.classList.remove('arena-shake');
+  void card.offsetWidth;
+  card.classList.add('arena-shake');
+
+  showToast(`${reason} 失去 1 顆愛心（已收入錯題本）`);
+  updateBattleHUD();
+
+  setTimeout(() => {
+    if (gameState.playerHp <= 0) {
+      finishGame(false);
+    } else {
+      nextQuestion();
+    }
+  }, 1050);
+}
+
+function recordWrongWord(wordObj) {
+  if (!wordObj) return;
+  if (!gameState.wrongWords.some(w => w.en === wordObj.en)) {
+    gameState.wrongWords.push(wordObj);
+  }
+  addWordToNotebook(wordObj);
+}
+
+function stopAllTimers() {
+  clearInterval(gameState.timerId);
+  clearInterval(gameState.rivalTimerId);
+}
+
+function abortGame() {
+  stopAllTimers();
+  gameState.active = false;
+  showScreen('screenLobby');
+}
+
+function finishGame(isWin) {
+  stopAllTimers();
+  gameState.active = false;
+
+  if (isWin && gameState.mode === 'match') {
+    if (gameState.score >= gameState.rivalScore) {
+      gameState.score += 200;
+      showToast('🏆 線上 PK 獲勝！額外獲得 +200 積分！');
+    }
+  }
+
+  // Persist user progress
+  if (currentUser) {
+    const users = getUsers();
+    const idx = users.findIndex(u => u.name === currentUser.name);
+    if (idx !== -1) {
+      users[idx].score += gameState.score;
+      if (isWin) users[idx].wins += 1;
+      if (gameState.maxCombo > users[idx].maxCombo) {
+        users[idx].maxCombo = gameState.maxCombo;
+      }
+      users[idx].updatedAt = new Date().toLocaleString();
+      currentUser = users[idx];
+      saveUsers(users);
+      updateHeaderUser();
+      sendPresenceHeartbeat();
+    }
+  }
+
+  document.getElementById('resultIcon').textContent = isWin ? '🏆' : '💔';
+  document.getElementById('resultTitle').textContent = isWin ? '討伐成功！全破通關！' : '挑戰失敗，勇者力盡了！';
+  document.getElementById('resultSubtitle').textContent = isWin
+    ? (gameState.mode === 'match'
+        ? `你獲得 ${gameState.score} 分（對手 ${gameState.rivalName}：${gameState.rivalScore} 分）`
+        : '恭喜你擊敗所有魔物，完成本輪單字試煉！')
+    : '別氣餒！錯題已自動收入錯題本，複習後再來挑戰吧！';
+
+  document.getElementById('resGainedScore').textContent = `+${gameState.score}`;
+  document.getElementById('resMaxCombo').textContent = gameState.maxCombo;
+  document.getElementById('resTotalScore').textContent = currentUser ? currentUser.score : gameState.score;
+
+  const wrongContainer = document.getElementById('wrongListContainer');
+  if (gameState.wrongWords.length === 0) {
+    wrongContainer.innerHTML = `<div style="padding:14px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; color:#166534; font-weight:700;">🌟 太強了！本次挑戰零失誤，沒有答錯任何單字！</div>`;
+  } else {
+    wrongContainer.innerHTML = gameState.wrongWords.map(w => `
+      <div class="wrong-item">
+        <div>
+          <strong style="font-size:1.05rem; color:#881337;">${escapeHtml(w.en)}</strong>
+          <span style="color:#475569; margin-left:8px;">${escapeHtml(w.zh)}</span>
+        </div>
+        <button class="speak-btn" onclick="speakText('${escapeAttr(w.en)}')">🔊 發音</button>
+      </div>
+    `).join('');
+  }
+
+  showScreen('screenResult');
+}
+
+function restartSameBank() {
+  startGame(gameState.mode, gameState.isNotebookDrill);
+}
+
+function backToLobby() {
+  updateNotebookCounters();
+  refreshLobbyOnlineCount();
+  showScreen('screenLobby');
+}
+
+// ==================== 語音朗讀（僅在使用者點擊按鈕時觸發） ====================
+function speakCurrentWord() {
+  if (gameState.currentWord) {
+    speakText(gameState.currentWord.en);
+  }
+}
+
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    showToast('目前瀏覽器不支援語音朗讀');
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const clean = text.split('/')[0].replace(/\.\.\./g, ' ').replace(/…/g, ' ').trim();
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = 'en-US';
+    utter.rate = 0.95;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {}
+}
+
+// ==================== 積分榜 ====================
+function openLeaderboard() {
+  const users = getUsers().sort((a, b) => b.score - a.score);
+  const tbody = document.getElementById('leaderboardBody');
+  if (users.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">目前尚無勇者紀錄，快來成為第一位上榜者！</td></tr>`;
+  } else {
+    tbody.innerHTML = users.map((u, idx) => {
+      const rankBadge = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}`;
+      return `
+        <tr>
+          <td><strong>${rankBadge}</strong></td>
+          <td><strong>${escapeHtml(u.name)}</strong></td>
+          <td style="color:var(--primary); font-weight:800;">${u.score}</td>
+          <td>${u.wins || 0}</td>
+          <td>${u.maxCombo || 0}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+  openModal('modalLeaderboard');
+}
+
+// ==================== 老師後台（僅保留使用者資料查看與刪除） ====================
+function openAdminAuth() {
+  document.getElementById('adminPassInput').value = '';
+  openModal('modalAdminAuth');
+  setTimeout(() => document.getElementById('adminPassInput').focus(), 80);
+}
+
+function verifyAdminPass() {
+  const val = document.getElementById('adminPassInput').value.trim();
+  if (val === ADMIN_PASS) {
+    closeModal('modalAdminAuth');
+    document.getElementById('adminUserSearch').value = '';
+    renderAdminUsers();
+    openModal('modalAdminPanel');
+  } else {
+    showToast('密碼錯誤');
+  }
+}
+
+function renderAdminUsers() {
+  const keyword = document.getElementById('adminUserSearch').value.trim().toLowerCase();
+  const allUsers = getUsers();
+  const filtered = keyword
+    ? allUsers.filter(u => u.name.toLowerCase().includes(keyword))
+    : allUsers;
+
+  document.getElementById('adminUserCount').textContent = `共 ${filtered.length} 位使用者`;
+  const tbody = document.getElementById('adminUsersBody');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">尚無符合的使用者資料</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(u => `
+    <tr>
+      <td><strong>${escapeHtml(u.name)}</strong></td>
+      <td><code>${escapeHtml(u.pin)}</code></td>
+      <td>${u.score}</td>
+      <td>${u.wins || 0}</td>
+      <td>${u.maxCombo || 0}</td>
+      <td>
+        <button class="btn btn-danger btn-sm" onclick="deleteSingleUser('${escapeAttr(u.name)}')">🗑️ 刪除</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function deleteSingleUser(userName) {
+  if (!confirm(`確定要刪除使用者「${userName}」的資料嗎？`)) return;
+  let users = getUsers();
+  users = users.filter(u => u.name !== userName);
+  saveUsers(users);
+  safeRemoveItem(NOTEBOOK_PREFIX + userName);
+  renderAdminUsers();
+  showToast(`已刪除使用者：${userName}`);
+
+  if (currentUser && currentUser.name === userName) {
+    logoutUser();
+  }
+}
+
+function confirmClearAllUsers() {
+  const users = getUsers();
+  if (users.length === 0) {
+    showToast('目前沒有可清空的使用者資料');
+    return;
+  }
+  if (!confirm(`確定要清空全部 ${users.length} 位使用者的註冊與積分資料嗎？此動作無法復原！`)) return;
+  users.forEach(u => safeRemoveItem(NOTEBOOK_PREFIX + u.name));
+  saveUsers([]);
+  renderAdminUsers();
+  showToast('已清空全部使用者資料');
+  if (currentUser) {
+    logoutUser();
+  }
+}
+
+// ==================== 工具函式 ====================
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeAttr(str) {
+  return String(str)
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'");
+}
+</script>
+</body>
+</html>
